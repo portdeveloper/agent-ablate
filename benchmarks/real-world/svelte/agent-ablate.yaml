@@ -1,0 +1,77 @@
+# Reproducible PR-replay eval suite for sveltejs/svelte (Dec 2026 commits).
+# Setup:
+#   git clone --depth=150 https://github.com/sveltejs/svelte.git ./repo
+#   cd repo && pnpm install --frozen-lockfile --ignore-scripts
+# Note: pnpm workspaces use `setup: pnpm install --offline --prefer-offline --ignore-scripts`
+# per worktree so workspace:* links resolve inside the detached worktree.
+name: real-sveltejs-svelte
+repo: ./repo
+ref: HEAD
+setup: "pnpm install --offline --prefer-offline --ignore-scripts"
+trials: 1
+concurrency: 2
+timeoutSec: 240
+
+variants:
+  baseline: {}
+  agents-md:
+    agentsMd: ./repo/AGENTS.md
+
+tasks:
+  - id: svelte-opaque-url-pathname
+    ref: f4fcbc40^
+    prompt: |
+      Bug report: When a reactive `SvelteURL` has an opaque path (e.g. `new SvelteURL('data:text/plain,hello   ?x=1#fragment')`), clearing `url.hash = ''` or `url.search = ''` (or mutating `searchParams`) can cause the underlying WHATWG `URL` parser to change `super.pathname` (stripping trailing whitespace from the opaque path), but `SvelteURL`'s reactive pathname signal stays stale and effects reading `url.pathname` do not re-run.
+      Fix `packages/svelte/src/reactivity/url.js` so `SvelteURL` keeps its reactive pathname synchronized when `hash` or `search` changes.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/svelte/src/reactivity/url.test.ts' EXIT
+      git show f4fcbc40:packages/svelte/src/reactivity/url.test.ts > packages/svelte/src/reactivity/url.test.ts
+      ./node_modules/.bin/vitest run packages/svelte/src/reactivity/url.test.ts
+
+  - id: svelte-keyframes-whitespace
+    ref: 2e9604e8^
+    prompt: |
+      Bug report: Svelte's CSS transformer in `packages/svelte/src/compiler/phases/3-transform/css/index.js` mis-scopes `@keyframes` (and `@-webkit-keyframes`) when whitespace other than a literal space (such as a tab or newline) precedes the keyframe name (including `-global-` names), and fails to rewrite `animation` / `animation-name` declarations when whitespace appears between the property name and the colon (e.g. `animation :fade 1s`).
+      Fix `packages/svelte/src/compiler/phases/3-transform/css/index.js` so non-space whitespace around keyframe names and before colons in animation declarations is handled cleanly.
+    verify: |
+      set -e
+      trap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT
+      git archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x
+      ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t "keyframes-(whitespace|declaration-whitespace)"
+
+  - id: svelte-html-entity-whitespace-trim
+    ref: 9c010fdc^
+    prompt: |
+      Bug report: In Svelte's template whitespace normalization (`clean_nodes` in `packages/svelte/src/compiler/phases/3-transform/utils.js` and `packages/svelte/src/compiler/phases/patterns.js`), `data` (decoded) and `raw` (source) are both trimmed with `[ \t\r\n]` patterns. When whitespace is written as HTML character references (e.g. `&#32;`, `&#x20;`, `&Tab;`, `&NewLine;`, with/without leading zeros or semicolons, without matching longer codes like `&#325;`), `data` is trimmed/collapsed (matching SSR) while `raw` is left untouched in client HTML templates (e.g. `<span>&#32;Hello,&#32;</span>` renders `' Hello, '` on client mount instead of `'Hello,'`). Also, client `RegularElement` handling (`packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js`) should not trim/clean text inside lowercase `<style>` elements (matching `<script>` and SSR).
+      Fix client template whitespace trimming for character references while preserving `<style>` text and `&nbsp;`.
+    verify: |
+      set -e
+      trap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT
+      git archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x
+      FILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts
+
+  - id: svelte-derived-store-32-inputs
+    ref: 086d44cc^
+    prompt: |
+      Bug report: `derived()` in `packages/svelte/src/store/shared/index.js` uses a 32-bit bitmask (`pending |= 1 << i`) to track pending input stores. When a `derived` store depends on more than 32 input stores, `1 << 32` wraps around to `1 << 0`, causing glitches where intermediate values are emitted before all inputs finish updating.
+      Fix `packages/svelte/src/store/shared/index.js` so `derived()` works glitch-free with more than 32 input stores without degrading normal single-store update behavior.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/svelte/tests/store/test.ts' EXIT
+      git show 086d44cc:packages/svelte/tests/store/test.ts > packages/svelte/tests/store/test.ts
+      ./node_modules/.bin/vitest run packages/svelte/tests/store/test.ts
+
+  - id: svelte-css-invalid-escape
+    ref: 86e9674d^
+    prompt: |
+      Bug report: `read_identifier` in `packages/svelte/src/compiler/phases/1-parse/read/style.js` calls `String.fromCodePoint(parseInt(sequence.slice(1), 16))` on CSS Unicode escape sequences without validating the code point. Per the CSS Syntax spec, code point `0`, surrogate code points (`0xD800`–`0xDFFF`), and code points greater than `0x10FFFF` (like `\ffffff` or `\110000`) must decode to the replacement character `U+FFFD` (`\ufffd`) instead of crashing with `RangeError` or emitting invalid characters.
+      Fix `packages/svelte/src/compiler/phases/1-parse/read/style.js` to handle invalid/out-of-range CSS Unicode escapes cleanly.
+    verify: |
+      set -e
+      trap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT
+      git archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x
+      git show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte
+      git show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte
+      FILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts
+      FILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts

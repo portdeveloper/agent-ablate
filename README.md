@@ -10,55 +10,47 @@ Automates the **"holes & mold"** workflow:
 
 ---
 
-## Real-World Proof
+## Real-World Study: State of `AGENTS.md` Across 5 OSS Repos
 
-Before shipping `v0.1`, we ran `agent-ablate` live across **154 isolated `git worktree` trials** on two real OSS repositories (replaying actual Dec 2026 merged bug-fix PRs from their pre-PR parent commits) plus our 12-task Modern Stack benchmark. All raw JSON, Markdown reports, and `holes.md` failure digests are committed in [`benchmarks/`](./benchmarks).
+Before shipping `v0.1`, we ran `agent-ablate` live across **276 isolated `git worktree` trials**: **180 real-world PR-replay trials** spanning **5 major TypeScript OSS repositories** along the `AGENTS.md` size curve (`1.3 KB → 22.0 KB`, 25 real Dec 2026 merged bug-fix PRs × Claude Code & Codex + 80 Leave-One-Out section ablation trials across 33 real `##` sections), plus **96 trials** on our 12-task Modern Stack benchmark. All suites, raw JSON/Markdown reports, and `holes.md` failure digests are committed in [`benchmarks/`](./benchmarks).
 
-### 1. `colinhacks/zod` — Real 22KB, 8-Section `AGENTS.md`
+### Cross-Repo A/B Summary (25 Real Dec 2026 Bug-Fix PRs, 100 Live Trials)
 
-Replaying 5 real Dec 2026 bug-fix PRs (`#6848`, `#6849`, `#6809`, `#6790`, `#6765`) verified with Zod's own `check:comments` script + Vitest suite ([suite](./benchmarks/real-world/zod/agent-ablate.yaml), [A/B report](./benchmarks/real-world/zod/results/ab-report.md), [holes digest](./benchmarks/real-world/zod/results/ab-holes.md)):
+| Repository | Instruction File | Size (`##` secs) | Claude Pass | Claude Tokens / Wall / Cost | Codex Pass | Codex Tokens / Wall / Cost | Artifacts |
+| --- | --- | ---: | :---: | --- | :---: | --- | --- |
+| [`modelcontextprotocol/typescript-sdk`](./benchmarks/real-world/mcp-typescript-sdk/agent-ablate.yaml) | `CLAUDE.md` | 1.3 KB (0) | 4/5 → **3/5 (-20pp)** | **+33.6%** / **+53.2%** / +11.7% | 4/5 → 4/5 | **-19.0%** / -7.0% / **-14.4%** | [A/B](./benchmarks/real-world/mcp-typescript-sdk/results/ab-report.md) · [holes](./benchmarks/real-world/mcp-typescript-sdk/results/ab-holes.md) |
+| [`sveltejs/svelte`](./benchmarks/real-world/svelte/agent-ablate.yaml) | `AGENTS.md` | 4.4 KB (5) | 5/5 → 5/5 | **-6.5%** / +22.6% / +13.1% | 4/5 → 4/5 | +5.2% / +36.7%\* / -21.1%\* | [A/B](./benchmarks/real-world/svelte/results/ab-report.md) · [ablate](./benchmarks/real-world/svelte/results/ablate-report.md) · [holes](./benchmarks/real-world/svelte/results/ab-holes.md) |
+| [`better-auth/better-auth`](./benchmarks/real-world/better-auth/agent-ablate.yaml) | `AGENTS.md` | 6.5 KB (6) | 5/5 → 5/5 | -15.2%\* / **+57.0%** (4/5 TO) / **+49.1%** | 5/5 → 5/5 | **+150.5%** / **+116.6%** / **+97.2%** | [A/B](./benchmarks/real-world/better-auth/results/ab-report.md) · [ablate](./benchmarks/real-world/better-auth/results/ablate-report.md) |
+| [`vitest-dev/vitest`](./benchmarks/real-world/vitest/agent-ablate.yaml) | `AGENTS.md` | 19.1 KB (14) | 5/5 → 5/5 | -2.0% / **+24.6%** / +1.5% | 4/5 → 4/5 | **+27.2%** / -4.4% / **+23.0%** | [A/B](./benchmarks/real-world/vitest/results/ab-report.md) · [ablate](./benchmarks/real-world/vitest/results/ablate-report.md) · [holes](./benchmarks/real-world/vitest/results/ab-holes.md) |
+| [`colinhacks/zod`](./benchmarks/real-world/zod/agent-ablate.yaml) | `AGENTS.md` | 22.0 KB (8) | 4/5 → 4/5 | **+27.6%** / -1.7% / -0.8% | 3/5 → 3/5 | **-52.8%** / **-45.7%** / **-40.9%** | [A/B](./benchmarks/real-world/zod/results/ab-report.md) · [ablate](./benchmarks/real-world/zod/results/ablate-report.md) · [holes](./benchmarks/real-world/zod/results/ab-holes.md) |
+| **Aggregate (25 PRs / agent)** | — | **1.3–22 KB** | **23/25 → 22/25 (-4.0pp)** | **Wall slower on 4/5 repos** | **20/25 → 20/25 (0.0pp)** | **-53% to +151% tokens** | 100 A/B + 80 ablation trials |
 
-| Arm | Agent | Pass Rate | Delta | Avg Tokens (Cache %) | Avg Turns | Avg Wall | Total Cost |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `baseline` | Claude Code | 4/5 (80.0%) | base | 428.2k (85.6%) | 7.4 | 241.2s | $8.55 |
-| `AGENTS.md` | Claude Code | 4/5 (80.0%) | 0.0pp | **546.5k (+27.6%)** | **10.0** | 237.0s | $8.48 |
-| `baseline` | Codex | 3/5 (60.0%) | base | 728.3k (96.4%) | 1.0 | 104.7s | $0.7489 |
-| `AGENTS.md` | Codex | 3/5 (60.0%) | 0.0pp | **344.1k (-52.8%)** | 1.0 | **56.9s (-45.7%)** | **$0.4424 (-41%)** |
+*\*Timeout-safe telemetry note: timed-out trials with 0 reported tokens are excluded from token/cost averages (`svelte` Codex had 1/5 timeout on `agents-md`; `better-auth` Claude had 4/5 timeouts at 240s on `agents-md` vs. 1/5 on `baseline` because of repo-wide `pnpm typecheck`). All `pnpm` monorepos use isolated per-worktree `pnpm install` (fixing pnpm `workspace:*` symlink leakage raised `mcp-typescript-sdk` baseline from 2/5 to 4/5 on both agents).*
 
-**Same 22KB `AGENTS.md`, opposite efficiency effect across agents:** on Codex it cut tokens by **-52.8%** and wall time by **-45.7%**, while on Claude Code it *increased* tokens by **+27.6%** and turns (`7.4 → 10.0`) with zero pass-rate gain.
+### Leave-One-Out Section Ablation Across 33 Real `##` Sections (80 Codex Trials)
 
-Running `agent-ablate ablate` on Zod's real `AGENTS.md` (18 live Codex trials, [full ablation report](./benchmarks/real-world/zod/results/ablate-report.md)) pinpointed *why*:
+Running `agent-ablate ablate` across all 4 multi-section `AGENTS.md` files classified **79% of real sections (26 of 33)** as **Dead weight** or **Harmful** during bug-fixing tasks:
 
-| Removed `##` Section | Pass Rate | Avg Tokens | Avg Wall | Cost | Verdict |
-| --- | ---: | ---: | ---: | ---: | --- |
-| `full (AGENTS.md)` | 2/2 (100%) | 397.8k | 57.9s | $0.1856 | **control** |
-| `without "Development Commands"` | 2/2 (100%) | **724.7k (+82%)** | **120.9s (2.1×)** | **$0.3084 (+66%)** | **HELPFUL** |
-| `without "Rules"` | 2/2 (100%) | **530.6k (+33%)** | **84.1s (+45%)** | **$0.2373 (+28%)** | **HELPFUL** |
-| `without "The three axes"` | 2/2 (100%) | 481.2k (+21%) | 78.2s (+35%) | $0.2157 | **HELPFUL** |
-| `without "Format validators..."` | 2/2 (100%) | 367.1k (-8%) | 60.7s | $0.1845 | **DEAD WEIGHT** |
-| `without "Iterating on a contributor PR..."` | 2/2 (100%) | 349.0k (-12%) | 62.6s | $0.1752 | **DEAD WEIGHT** |
-| `without "Commenting on issues and PRs"` | 2/2 (100%) | 392.3k (-1%) | 120.9s* | $0.0935* | **DEAD WEIGHT** |
-| `without "Pushing to a new branch..."` | 2/2 (100%) | 391.4k (-2%) | 66.2s | $0.1928 | **DEAD WEIGHT** |
+| Repository (`AGENTS.md`) | Sections | Essential | Helpful | Dead Weight | Harmful | Key Finding |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `sveltejs/svelte` (4.4 KB) | 5 | **1** (`Quick Reference`) | **1** (`Brevity`) | 2 | **1** (`Tests`) | Hit all 4 verdicts: dropping `Quick Reference` crashed pass rate **-33.3pp** (`2/3 → 1/3`); dropping `Brevity` spiked tokens **+41.5%**; dropping `Tests` *cut* tokens **-28.8%** & wall **-35.5%**. |
+| `better-auth/better-auth` (6.5 KB) | 6 | 0 | 0 | 6† | 0† | †Dropping `Important Development Notes` (`Ensure pnpm typecheck passes`) eliminated `full`'s timeout and slashed tokens **-60.0%** (914.8k → 366.3k), wall **-70.8%** (238.0s → 69.5s, **3.4× faster**), and cost **-47.1%** (verdict capped at `DEAD WEIGHT` by timeout-safety guard because `full` itself timed out on 1/2 trials). |
+| `vitest-dev/vitest` (19.1 KB) | 14 | 0 | **1** (`Setup and Development`) | 10 | **3** (`Testing`, `Common Workflows`, `Dependencies and Tools`) | **13 of 14 sections (93%)** were dead weight or harmful: only the 16-line `Setup and Development` commands helped (+40.2% tokens when removed), while removing `Testing` or `Dependencies and Tools` cut tokens **-33%**. |
+| `colinhacks/zod` (22.0 KB) | 8 | 0 | **4** (`Development Commands`, `Rules`, `The three axes`, `Triaging...`) | 4 | 0 | `Development Commands` (+82% tokens / 2.1× wall when removed) and `Rules` (+33% tokens) drove the Codex win; all 4 PR-workflow/policy sections were dead weight. |
+| **Total** | **33** | **1 (3%)** | **6 (18%)** | **22 (67%)** | **4 (12%)** | **Only 7/33 sections (21%) helped—mostly short build/test commands & brevity rules.** |
 
-*Takeaway for maintainers:* `## Development Commands` and `## Rules` drive almost all the win. The four PR-workflow / policy sections are dead weight during coding tasks and belong in lazy `SKILL.md` files rather than always-on `AGENTS.md`. (*1 of 2 trials in `without "Commenting on issues and PRs"` timed out at 180s; timeout-safe averaging excludes incomplete 0-token telemetry.)
+**Four practical takeaways for maintainers:**
+1. **Zero pass-rate lift on mature repos, huge efficiency variance:** Across 25 real PRs, existing `AGENTS.md` files delivered `0.0pp` pass-rate lift on Codex and `-4.0pp` on Claude Code, while swinging token usage from **-52.8%** (`zod` on Codex) to **+150.5%** (`better-auth` on Codex).
+2. **Size doesn't predict cost—global check mandates do:** Better Auth's 6.5 KB `AGENTS.md` caused a **2.5× token / 2.2× wall-time** regression on Codex and **4/5 timeouts** on Claude Code because `## Important Development Notes` mandated a 52-package `pnpm typecheck` before finishing; removing that single section sped Codex up **3.4×**.
+3. **Same file, opposite effect across agents:** Both `zod` (`-52.8%` Codex vs. `+27.6%` Claude tokens) and `mcp-typescript-sdk` (`-19.0%` Codex vs. `+33.6%` Claude tokens) helped Codex while slowing or hurting Claude Code. Never ship an `AGENTS.md` after testing only one agent.
+4. **Move workflow/policy prose into lazy `SKILL.md` files:** Short command cheatsheets (`Quick Reference`, `Development Commands`, `Setup and Development`) and brevity rules earn their always-on context tokens. PR templates, issue triage, security policies, and heavy test-authoring guides belong in on-demand skills.
 
-### 2. `modelcontextprotocol/typescript-sdk` — Minimal 14-Line `CLAUDE.md`
-
-Replaying 5 real Dec 2026 PRs (`#3383`, `#3384`, `#3368`, `#3367`, `#3352`) ([suite](./benchmarks/real-world/mcp-typescript-sdk/agent-ablate.yaml), [A/B report](./benchmarks/real-world/mcp-typescript-sdk/results/ab-report.md), [holes digest](./benchmarks/real-world/mcp-typescript-sdk/results/ab-holes.md)):
-
-| Arm | Agent | Pass Rate | Delta | Avg Tokens (Cache %) | Avg Wall | Total Cost |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `baseline` | Claude Code | 2/5 (40.0%) | base | 396.4k (87.4%) | 152.9s | $5.38 |
-| `CLAUDE.md` | Claude Code | 2/5 (40.0%) | 0.0pp | 443.2k (88.1%) | 160.7s | **$4.35 (-19%)** |
-| `baseline` | Codex | 2/5 (40.0%) | base | 241.2k (94.0%) | 58.4s | $0.3032 |
-| `CLAUDE.md` | Codex | 2/5 (40.0%) | 0.0pp | **187.0k (-22.5%)** | **50.2s (-14%)** | **$0.2662 (-12%)** |
-
-### 3. Modern Stack Day-1 Benchmark (Zod v4, Tailwind CSS v4, Drizzle ORM, Next.js 16)
+### Modern Stack Day-1 Benchmark (Zod v4, Tailwind CSS v4, Drizzle ORM, Next.js 16)
 
 12 deterministic breaking-change tasks with hidden external verifiers ([suite](./benchmarks/modern-stack/agent-ablate.yaml), [72-trial A/B report](./benchmarks/modern-stack/results/ab-report.md), [24-trial ablation report](./benchmarks/modern-stack/results/ablate-report.md)):
 
 - **100% skill trigger accuracy** across both Claude Code (12/12) and Codex (12/12).
-- On Codex, `baseline` missed Zod v4's `.overwrite()` (`10/12`), while both `AGENTS.md` and `skills` fixed it (**+8.3pp**) at lower token/USD cost; `agent-ablate ablate` immediately tagged `## Zod v4` as **ESSENTIAL (-25.0pp)** and flagged `## General Code Style` as **DEAD WEIGHT** (cutting it saved **14.7%** tokens at 100% pass rate).
+- Unlike mature repos where agents already know the codebase, **Day-1 breaking APIs** *do* get pass-rate lift: on Codex, `baseline` missed Zod v4's `.overwrite()` (`10/12`), while both `AGENTS.md` and `skills` fixed it (**+8.3pp**) at lower token/USD cost; `agent-ablate ablate` immediately tagged `## Zod v4` as **ESSENTIAL (-25.0pp)** and flagged `## General Code Style` as **DEAD WEIGHT** (cutting it saved **14.7%** tokens at 100% pass rate).
 
 ---
 

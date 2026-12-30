@@ -1,15 +1,15 @@
-# skilldiff run report — `real-mcp-typescript-sdk`
+# agent-ablate run report — `real-mcp-typescript-sdk`
 
-- **Run ID:** `20261230-133229-run-itjj`
-- **Timestamp:** 2026-12-30T10:44:36.583Z
-- **Suite:** `/tmp/skilldiff-real-evals/mcp-suite.yaml`
+- **Run ID:** `20261230-153935-run-9jtm`
+- **Timestamp:** 2026-12-30T12:56:22.885Z
+- **Suite:** `/tmp/agent-ablate-runs/mcp-suite.yaml`
 
 | Arm | Agent | Pass Rate | Delta | Skill Trigger | Avg Tokens | Cache Hit % | Avg Turns | Avg Wall | Total Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline (claude) | claude | 2/5 (40.0%) | control | — | 396.4k | 87.4% | 10.6 | 152.9s | $5.38 |
-| claude-md (claude) | claude | 2/5 (40.0%) | 0.0pp | — | 443.2k | 88.1% | 11.8 | 160.7s | $4.35 |
-| baseline (codex) | codex | 2/5 (40.0%) | control | — | 241.2k | 94.0% | 1.0 | 58.4s | $0.3032 |
-| claude-md (codex) | codex | 2/5 (40.0%) | 0.0pp | — | 187.0k | 92.0% | 1.0 | 50.2s | $0.2662 |
+| baseline (claude) | claude | 4/5 (80.0%) | control | — | 345.5k | 92.3% | 11.2 | 113.5s | $2.96 |
+| claude-md (claude) | claude | 3/5 (60.0%) | -20.0pp | — | 461.7k | 92.8% | 14.4 | 173.9s | $3.30 |
+| baseline (codex) | codex | 4/5 (80.0%) | control | — | 224.5k | 93.6% | 1.0 | 61.3s | $0.2964 |
+| claude-md (codex) | codex | 4/5 (80.0%) | 0.0pp | — | 182.0k | 92.3% | 1.0 | 56.9s | $0.2538 |
 
 ## Per-Task Results
 
@@ -17,6 +17,6 @@
 | --- | --- | --- | --- | --- |
 | `mcp-uri-template-multi` | FAIL | FAIL | FAIL | FAIL |
 | `mcp-ajv-leak` | PASS | PASS | PASS | PASS |
-| `mcp-elicitation-own-fields` | FAIL | FAIL | FAIL | FAIL |
-| `mcp-bearer-global-response` | FAIL | FAIL | FAIL | FAIL |
-| `mcp-async-onprogress-error` | PASS | PASS | PASS | PASS |
+| `mcp-elicitation-own-fields` | PASS | PASS | PASS | PASS |
+| `mcp-bearer-global-response` | PASS | PASS | PASS | PASS |
+| `mcp-async-onprogress-error` | PASS | FAIL | PASS | PASS |

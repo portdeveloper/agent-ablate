@@ -1,0 +1,74 @@
+# Reproducible PR-replay eval suite for better-auth/better-auth (Dec 2026 commits).
+# Setup:
+#   git clone --depth=150 https://github.com/better-auth/better-auth.git ./repo
+#   cd repo && pnpm install --frozen-lockfile --ignore-scripts
+# Note: Better Auth uses pnpm@12 (see packageManager) and workspace packages imported by
+# `better-auth` resolve from dist/, so worktree setup installs offline and builds workspace deps.
+name: real-better-auth
+repo: ./repo
+ref: HEAD
+setup: "pnpm install --prefer-offline --ignore-scripts && pnpm exec turbo build --filter=better-auth^..."
+trials: 1
+concurrency: 2
+timeoutSec: 240
+
+variants:
+  baseline: {}
+  agents-md:
+    agentsMd: ./repo/AGENTS.md
+
+tasks:
+  - id: ba-core-normalize-scopes
+    ref: 96a11e7^
+    prompt: |
+      Bug report: `clientCredentialsToken` in `packages/core/src/oauth2/client-credentials-token.ts` calls `data.scope?.split(" ")`, which crashes when an OAuth2 token endpoint returns `scope` as a string array (e.g. `["read", "write"]`) or non-standard value instead of a space-delimited string.
+      Fix `packages/core/src/oauth2/client-credentials-token.ts` to normalize the `scope` field cleanly (handling both string and array forms while leaving `scopes` as `undefined` when `scope` is omitted or nullish). Follow all repository conventions.
+    verify: |
+      set -e
+      trap 'rm -f packages/core/src/oauth2/client-credentials-token.test.ts' EXIT
+      git show 96a11e7:packages/core/src/oauth2/client-credentials-token.test.ts > packages/core/src/oauth2/client-credentials-token.test.ts
+      ./node_modules/.bin/vitest run packages/core/src/oauth2/client-credentials-token.test.ts
+
+  - id: ba-memory-adapter-select-order
+    ref: 9b9c91f^
+    prompt: |
+      Bug report: In `packages/memory-adapter/src/memory-adapter.ts`, `select` projection is applied before sorting and before join grouping/matching. As a result, `findMany` with `select` + `sortBy` on an unselected field produces wrong sort order, and `findMany` with `select` + `join` when `id` or foreign-key fields are omitted collapses or breaks joined rows.
+      Fix `packages/memory-adapter/src/memory-adapter.ts` so sorting and join processing operate on full records and `select` only narrows the returned fields. Follow all repository conventions.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT
+      git show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts
+      ./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts
+
+  - id: ba-email-otp-already-verified
+    ref: 92132d8^
+    prompt: |
+      Bug report: In `packages/better-auth/src/plugins/email-otp/routes.ts`, the `verifyEmailOTP` endpoint does not short-circuit when the user's email is already verified (`user.user.emailVerified` is `true`). Consequently, a leftover `email-verification` OTP can re-trigger `beforeEmailVerification`/`afterEmailVerification` hooks and even create a new session / sign in the user when `autoSignInAfterVerification` is enabled.
+      Fix `packages/better-auth/src/plugins/email-otp/routes.ts` so verifying an already-verified email returns `{ status: true, token: null, user: parseUserOutput(...) }` without re-running verification hooks or signing the user in. Follow all repository conventions.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT
+      git show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts
+      ./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t "leftover verification code"
+
+  - id: ba-rate-limit-exempt-ip-warn
+    ref: 2d21c77^
+    prompt: |
+      Bug report: In `packages/better-auth/src/api/rate-limiter/index.ts`, `resolveRateLimitConfig` logs the one-time "missing client IP" warning before checking whether the current path is exempt via `customRules` (e.g. `"/get-session": false`). This emits a spurious warning for exempt paths and consumes `ipWarningLogged`, suppressing the warning when a genuinely rate-limited path is later hit without a client IP.
+      Fix `packages/better-auth/src/api/rate-limiter/index.ts` so the missing client IP warning is only emitted once the path is confirmed to be rate-limited. Follow all repository conventions.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/better-auth/src/api/rate-limiter/rate-limiter.test.ts' EXIT
+      git show 2d21c77:packages/better-auth/src/api/rate-limiter/rate-limiter.test.ts > packages/better-auth/src/api/rate-limiter/rate-limiter.test.ts
+      ./node_modules/.bin/vitest run packages/better-auth/src/api/rate-limiter/rate-limiter.test.ts -t "missing client IP warning"
+
+  - id: ba-db-hooks-null-context
+    ref: e12f106^
+    prompt: |
+      Bug report: In `packages/better-auth/src/db/with-hooks.ts`, `getWithHooks` passes `tryGetCurrentAuthEndpointContext()` directly as the `context` argument to `databaseHooks` (`create`/`update`/`delete` `before` & `after`). Outside an HTTP request (such as seeding via `internalAdapter`), `tryGetCurrentAuthEndpointContext()` returns `undefined`, whereas the typed and documented hook contract specifies `null` when no request context exists.
+      Fix `packages/better-auth/src/db/with-hooks.ts` so database hooks receive `null` (not `undefined`) when called outside a request context. Follow all repository conventions.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/better-auth/src/db/db.test.ts' EXIT
+      git show e12f106:packages/better-auth/src/db/db.test.ts > packages/better-auth/src/db/db.test.ts
+      ./node_modules/.bin/vitest run packages/better-auth/src/db/db.test.ts -t "null as the hook context"

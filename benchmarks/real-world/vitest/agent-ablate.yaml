@@ -1,0 +1,79 @@
+# Reproducible PR-replay eval suite for vitest-dev/vitest (Dec 2026 commits).
+# Setup:
+#   git clone --depth=150 https://github.com/vitest-dev/vitest.git ./repo
+#   cd repo && pnpm install --frozen-lockfile --ignore-scripts
+# Note: Vitest tests execute built dist/ output; worktree setup installs offline and builds
+# the core workspace packages (~10s).
+name: real-vitest-dev-vitest
+repo: ./repo
+ref: HEAD
+setup: "pnpm install --prefer-offline --ignore-scripts && pnpm --filter @vitest/pretty-format --filter @vitest/spy --filter @vitest/utils --filter @vitest/snapshot --filter @vitest/mocker --filter @vitest/expect --filter vitest build"
+trials: 1
+concurrency: 2
+timeoutSec: 240
+
+variants:
+  baseline: {}
+  agents-md:
+    agentsMd: ./repo/AGENTS.md
+
+tasks:
+  - id: vitest-mocker-evict-url-id
+    ref: b2ffa06^
+    prompt: |
+      Bug report: In `packages/mocker/src/registry.ts`, `MockerRegistry.delete(url)` only removes the entry from `registryByUrl` without deleting it from `registryById` (leaving a stale entry in `registryById`), and `deleteById(id)` only removes from `registryById` without removing from `registryByUrl`. In addition, manual mocks (`mock.type === 'manual'`) retain `mock.cache` across `delete`, `deleteById`, and `clear()`, `BareModuleMocker.reset()` in `packages/vitest/src/runtime/moduleRunner/bareModuleMocker.ts` does not call `registry.clear()`, and `VitestMocker` in `packages/vitest/src/runtime/moduleRunner/moduleMocker.ts` can assign `node.exports` for an evicted mock.
+      Fix `packages/mocker/src/registry.ts`, `packages/vitest/src/runtime/moduleRunner/bareModuleMocker.ts`, and `packages/vitest/src/runtime/moduleRunner/moduleMocker.ts` so mocks are evicted cleanly from both maps and manual mock caches are cleared.
+    verify: |
+      set -e
+      trap 'rm -f test/unit/test/mocking/mocker-registry.test.ts' EXIT
+      git show b2ffa06:test/unit/test/mocking/mocker-registry.test.ts > test/unit/test/mocking/mocker-registry.test.ts
+      pnpm --filter @vitest/mocker --filter vitest build
+      CI=true pnpm --dir test/unit test mocking/mocker-registry.test.ts
+
+  - id: vitest-random-float-max-value
+    ref: 7f7707d^
+    prompt: |
+      Bug report: `SeededRandom.float(min, max)` in `packages/utils/src/random-source.ts` throws a `RangeError` whenever `max - min` overflows to `Infinity` (e.g. `random.float(-Number.MAX_VALUE, Number.MAX_VALUE)`).
+      Fix `packages/utils/src/random-source.ts` so `random.float()` supports finite `min`/`max` ranges whose span exceeds `Number.MAX_VALUE` without overflowing to `Infinity` or `NaN` while preserving uniform distribution and bounds.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- test/unit/test/random-source.test.ts' EXIT
+      git show 7f7707d:test/unit/test/random-source.test.ts > test/unit/test/random-source.test.ts
+      pnpm --filter @vitest/utils build
+      CI=true pnpm --dir test/unit test random-source.test.ts
+
+  - id: vitest-runner-retention
+    ref: 67ef71f^
+    prompt: |
+      Bug report: In `packages/vitest/src/runtime/runner/run.ts`, `sendTasksUpdateThrottled` schedules a trailing `setTimeout` that holds onto the `runner` argument (and its test context / provided context). When a file finishes while a throttled update is pending, `finishSendTasksUpdate(runner)` sends an update without cancelling the pending timer, causing the finished runner and provided context from the previous file to be retained in memory until the throttle timer fires.
+      Fix `packages/vitest/src/runtime/runner/run.ts` so `throttle` supports cancellation, clears pending arguments/timers when cancelled or flushed, and `finishSendTasksUpdate` cancels any pending throttled call before flushing.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- test/e2e/test/provided-context-retention.test.ts' EXIT
+      git show 67ef71f:test/e2e/test/provided-context-retention.test.ts > test/e2e/test/provided-context-retention.test.ts
+      pnpm --filter vitest build
+      CI=true pnpm --dir test/e2e test provided-context-retention.test.ts
+
+  - id: vitest-virtual-module-cache
+    ref: 3179116^
+    prompt: |
+      Bug report: In `packages/vitest/src/node/cache/dependencies.ts`, `DependenciesCache.intern` records every module ID returned by the module graph—including virtual modules whose IDs look like absolute paths (e.g. `/@vite/client` or `/@virtual`) that do not exist on disk. Because those files do not exist on disk, `--since-last-run` treats them as missing/changed and fails to skip unaffected tests on subsequent runs.
+      Fix `packages/vitest/src/node/cache/dependencies.ts` so `intern()` only records paths that exist on disk (and bump `DEPENDENCIES_VERSION` if needed).
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- test/e2e/test/vcs-mtime.test.ts' EXIT
+      git show 3179116:test/e2e/test/vcs-mtime.test.ts > test/e2e/test/vcs-mtime.test.ts
+      pnpm --filter vitest build
+      CI=true pnpm --dir test/e2e test vcs-mtime.test.ts -t "ignores virtual modules"
+
+  - id: vitest-preparse-skipif-runif
+    ref: cd736f1^
+    prompt: |
+      Bug report: With `preParse: true`, `getTestCall` in `packages/vitest/src/node/testCalls.ts` unconditionally marks `skipIf` and `runIf` test/suite calls with `mode = 'skip'`, preventing them from being executed at runtime (and breaking chains like `test.skip.skipIf(false)`, `test.skipIf(false).skip`, or `test.only.skipIf(false)` across files). Meanwhile, type tests (`pool === 'typescript'` in `packages/vitest/src/node/ast-collect.ts`) are never executed at runtime so conditional tests there should still be marked `'skip'`.
+      Fix `packages/vitest/src/node/testCalls.ts` and `packages/vitest/src/node/ast-collect.ts` so `skipIf`/`runIf` conditions are evaluated at runtime under `preParse: true` while keeping `pool === 'typescript'` conditional tests skipped.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- test/e2e/test/pre-parse.test.ts' EXIT
+      git show cd736f1:test/e2e/test/pre-parse.test.ts > test/e2e/test/pre-parse.test.ts
+      pnpm --filter vitest build
+      CI=true pnpm --dir test/e2e test pre-parse.test.ts -t "skipIf"
