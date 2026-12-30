@@ -17,7 +17,7 @@ import { formatTerminalReport } from "./report.js";
 import { executeSuite, generateRunId } from "./runner.js";
 import type { AdapterId, ArmSpec, RunOptions } from "./types.js";
 
-const VERSION = "0.2.1";
+const VERSION = "0.2.2";
 
 const HELP_TEXT = `agent-ablate v${VERSION} — Deterministic A/B and ablation eval CLI for AGENTS.md & SKILL.md
 
@@ -197,19 +197,37 @@ export async function main(argv: string[] = process.argv.slice(2), cwd: string =
     if (values.json) {
       process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
     } else {
-      const relOut = path.relative(cwd, res.outPath) || res.outPath;
+      const realCwd = (() => {
+        try {
+          return fs.realpathSync(cwd);
+        } catch {
+          return cwd;
+        }
+      })();
+      const realOut = (() => {
+        try {
+          return fs.realpathSync(res.outPath);
+        } catch {
+          return res.outPath;
+        }
+      })();
+      const relOut = path.relative(realCwd, realOut) || res.outPath;
+      const primaryInstruction = res.instructionFiles[0];
+      const relInstruction = primaryInstruction
+        ? path.relative(realCwd, path.join(res.repoDir, primaryInstruction)) || primaryInstruction
+        : "";
       process.stdout.write(
         [
           `Created ${relOut} (${res.tasksGenerated} PR-replay task${res.tasksGenerated === 1 ? "" : "s"})`,
           `  Repo:        ${res.repoDir}`,
           `  Test runner: ${res.testRunner}${res.isPnpmWorkspace ? " (pnpm workspace -> offline setup)" : ""}`,
-          `  Variants:    baseline${res.instructionFiles.length ? `, ${res.instructionFiles.join(", ")}` : ""}${res.skillDirs.length ? `, skills (${res.skillDirs[0]})` : ""}`,
+          `  Variants:    baseline${primaryInstruction ? `, ${primaryInstruction}` : ""}${res.skillDirs.length ? `, skills (${res.skillDirs[0]})` : ""}`,
           "",
           "Next steps:",
           `  npx agent-ablate run ${relOut} --agent claude,codex`,
-          ...(res.instructionFiles.length
+          ...(primaryInstruction
             ? [
-                `  npx agent-ablate ablate ${relOut} --target ${path.relative(cwd, path.join(res.repoDir, res.instructionFiles[0])) || res.instructionFiles[0]} --agent codex`,
+                `  npx agent-ablate ablate ${relOut} --target ${relInstruction} --agent codex`,
               ]
             : []),
           "",
@@ -294,6 +312,11 @@ export async function main(argv: string[] = process.argv.slice(2), cwd: string =
     }
     controlArmId = arms[0].id;
   } else if (command === "compare") {
+    if (agents.length > 1) {
+      throw new Error(
+        `\`agent-ablate compare\` takes a single default \`--agent\` (got "${agents.join(",")}"). To compare agents, use \`--a claude --b codex\` or \`agent-ablate run --agent claude,codex\`.`,
+      );
+    }
     const aSpec = values.a as string | undefined;
     const bSpec = values.b as string | undefined;
     const extraVariantNames = positionals.slice(2);
@@ -328,6 +351,11 @@ export async function main(argv: string[] = process.argv.slice(2), cwd: string =
     }
     controlArmId = arms[0].id;
   } else if (command === "ablate") {
+    if (agents.length > 1) {
+      throw new Error(
+        `\`agent-ablate ablate\` supports a single \`--agent\` per run (got "${agents.join(",")}"). Run \`ablate\` separately per agent.`,
+      );
+    }
     const headingLevel =
       parseOptionalNumber(values["heading-level"] as string | undefined, "heading-level") ?? 2;
     const plan = buildAblationPlan({

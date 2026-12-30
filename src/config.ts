@@ -150,6 +150,10 @@ export function loadSuiteConfig(suitePathInput: string): SuiteConfig {
     ? obj.symlinkPaths.filter((s): s is string => typeof s === "string" && s.trim().length > 0)
     : [];
   const setup = typeof obj.setup === "string" && obj.setup.trim() ? obj.setup.trim() : undefined;
+  const setupTimeoutSec =
+    typeof obj.setupTimeoutSec === "number" && obj.setupTimeoutSec >= 1
+      ? obj.setupTimeoutSec
+      : undefined;
   if (
     symlinkPaths.some((p) => p.includes("node_modules")) &&
     fs.existsSync(path.join(repo, "pnpm-workspace.yaml"))
@@ -296,6 +300,7 @@ export function loadSuiteConfig(suitePathInput: string): SuiteConfig {
     ref,
     symlinkPaths,
     setup,
+    setupTimeoutSec,
     trials,
     concurrency,
     timeoutSec,

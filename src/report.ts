@@ -46,6 +46,15 @@ function fmtVerdict(arm: ArmSummary): string {
   }
 }
 
+function escapeMdCell(text: string): string {
+  return text.replace(/\|/g, "\\|");
+}
+
+function fmtPassRateCell(a: ArmSummary): string {
+  const base = `${a.passedTrials}/${a.totalTrials} (${pct(a.passRate)})`;
+  return a.timedOutTrials > 0 ? `${base} [${a.timedOutTrials} TO]` : base;
+}
+
 function padCell(text: string, width: number, align: "left" | "right" = "left"): string {
   if (text.length >= width) return text;
   const pad = " ".repeat(width - text.length);
@@ -63,14 +72,14 @@ export function formatTerminalReport(report: ReportData): string {
     "Tokens (Cache)",
     "Turns",
     "Wall",
-    "Cost",
+    "Avg Cost",
     ...(isAblate ? ["Verdict"] : []),
   ];
 
   const rows = report.arms.map((a) => [
     a.label,
     a.model ? `${a.agent}:${a.model}` : a.agent,
-    `${a.passedTrials}/${a.totalTrials} (${pct(a.passRate)})`,
+    fmtPassRateCell(a),
     a.armId === report.controlArmId || a.deltaPassRate === undefined
       ? "base"
       : signedPct(a.deltaPassRate),
@@ -78,7 +87,7 @@ export function formatTerminalReport(report: ReportData): string {
     `${fmtTokens(a.avgTotalTokens)} (${pct(a.cacheHitRate)})`,
     a.avgTurns.toFixed(1),
     fmtSec(a.avgWallTimeMs),
-    fmtUsd(a.totalCostUsd),
+    fmtUsd(a.avgCostUsd),
     ...(isAblate ? [fmtVerdict(a)] : []),
   ]);
 
@@ -133,7 +142,7 @@ export function formatMarkdownReport(report: ReportData): string {
     "Cache Hit %",
     "Avg Turns",
     "Avg Wall",
-    "Total Cost",
+    "Avg Cost",
     ...(isAblate ? ["Verdict"] : []),
   ];
   lines.push(`| ${headers.join(" | ")} |`);
@@ -141,9 +150,9 @@ export function formatMarkdownReport(report: ReportData): string {
 
   for (const a of report.arms) {
     const cells = [
-      a.label,
-      a.model ? `${a.agent} (\`${a.model}\`)` : a.agent,
-      `${a.passedTrials}/${a.totalTrials} (${pct(a.passRate)})`,
+      escapeMdCell(a.label),
+      escapeMdCell(a.model ? `${a.agent} (\`${a.model}\`)` : a.agent),
+      fmtPassRateCell(a),
       a.armId === report.controlArmId || a.deltaPassRate === undefined
         ? "control"
         : signedPct(a.deltaPassRate),
@@ -152,7 +161,7 @@ export function formatMarkdownReport(report: ReportData): string {
       pct(a.cacheHitRate),
       a.avgTurns.toFixed(1),
       fmtSec(a.avgWallTimeMs),
-      fmtUsd(a.totalCostUsd),
+      fmtUsd(a.avgCostUsd),
       ...(isAblate ? [`**${fmtVerdict(a)}**`] : []),
     ];
     lines.push(`| ${cells.join(" | ")} |`);
@@ -163,7 +172,7 @@ export function formatMarkdownReport(report: ReportData): string {
   lines.push("");
   lines.push("## Per-Task Results");
   lines.push("");
-  lines.push(`| Task | ${report.arms.map((a) => a.label).join(" | ")} |`);
+  lines.push(`| Task | ${report.arms.map((a) => escapeMdCell(a.label)).join(" | ")} |`);
   lines.push(`| --- | ${report.arms.map(() => "---").join(" | ")} |`);
 
   for (const taskId of taskIds) {
@@ -328,8 +337,13 @@ export function saveFailureBundle(outDir: string, trial: TrialResult): string {
   return relDir;
 }
 
-export function writeReportArtifacts(report: ReportData, suite: SuiteConfig): void {
-  fs.mkdirSync(report.outDir, { recursive: true });
+export function writeReportArtifacts(
+  report: ReportData,
+  suite: SuiteConfig,
+  outDirOverride?: string,
+): void {
+  const targetOutDir = outDirOverride ?? report.outDir;
+  fs.mkdirSync(targetOutDir, { recursive: true });
 
   // Strip potentially huge rawEvents/gitDiff from report.json? Keep gitDiff/rawEvents out of top-level JSON
   // only if saved to failure bundles, or keep compact telemetry in report.json so report.json stays fast to parse!
@@ -346,10 +360,10 @@ export function writeReportArtifacts(report: ReportData, suite: SuiteConfig): vo
   };
 
   fs.writeFileSync(
-    path.join(report.outDir, "report.json"),
+    path.join(targetOutDir, "report.json"),
     `${JSON.stringify(jsonReport, null, 2)}\n`,
     "utf8",
   );
-  fs.writeFileSync(path.join(report.outDir, "report.md"), formatMarkdownReport(report), "utf8");
-  fs.writeFileSync(path.join(report.outDir, "holes.md"), formatHolesDigest(report, suite), "utf8");
+  fs.writeFileSync(path.join(targetOutDir, "report.md"), formatMarkdownReport(report), "utf8");
+  fs.writeFileSync(path.join(targetOutDir, "holes.md"), formatHolesDigest(report, suite), "utf8");
 }

@@ -6,11 +6,16 @@ import type { ModelPricing, TokenUsage } from "./types.js";
  * Can be overridden per-suite via `pricing:` in agent-ablate.yaml.
  */
 export const DEFAULT_MODEL_PRICING: Record<string, ModelPricing> = {
-  // Anthropic Claude
+  // Anthropic Claude (Opus 4.5+ / 5.x billed at $5/$0.50/$25 per 1M; Opus 4.0/4.1 at $15/$1.50/$75)
+  "claude-opus-5": { inputPerMillion: 5, cachedInputPerMillion: 0.5, outputPerMillion: 25 },
+  "claude-opus-4-6": { inputPerMillion: 5, cachedInputPerMillion: 0.5, outputPerMillion: 25 },
+  "claude-opus-4-5": { inputPerMillion: 5, cachedInputPerMillion: 0.5, outputPerMillion: 25 },
+  "claude-opus-4-1": { inputPerMillion: 15, cachedInputPerMillion: 1.5, outputPerMillion: 75 },
+  "claude-opus-4-0": { inputPerMillion: 15, cachedInputPerMillion: 1.5, outputPerMillion: 75 },
   "claude-opus-4": { inputPerMillion: 15, cachedInputPerMillion: 1.5, outputPerMillion: 75 },
   "claude-sonnet-4": { inputPerMillion: 3, cachedInputPerMillion: 0.3, outputPerMillion: 15 },
   "claude-haiku-4": { inputPerMillion: 0.8, cachedInputPerMillion: 0.08, outputPerMillion: 4 },
-  opus: { inputPerMillion: 15, cachedInputPerMillion: 1.5, outputPerMillion: 75 },
+  opus: { inputPerMillion: 5, cachedInputPerMillion: 0.5, outputPerMillion: 25 },
   sonnet: { inputPerMillion: 3, cachedInputPerMillion: 0.3, outputPerMillion: 15 },
   haiku: { inputPerMillion: 0.8, cachedInputPerMillion: 0.08, outputPerMillion: 4 },
 

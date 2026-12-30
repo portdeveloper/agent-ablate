@@ -1,10 +1,10 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.2",
   "command": "ablate",
-  "runId": "20261230-160720-ablate-guv3",
-  "timestamp": "2026-12-30T13:35:57.589Z",
+  "runId": "20261230-213841-ablate-uldr",
+  "timestamp": "2026-12-30T18:56:44.353Z",
   "suiteName": "real-better-auth",
-  "suitePath": "/tmp/agent-ablate-runs/better-auth-suite.yaml",
+  "suitePath": "benchmarks/real-world/better-auth/agent-ablate.yaml",
   "controlArmId": "full",
   "arms": [
     {
@@ -14,20 +14,21 @@
       "hasSkills": false,
       "totalTrials": 2,
       "passedTrials": 2,
-      "timedOutTrials": 1,
+      "timedOutTrials": 0,
+      "telemetryCount": 2,
       "passRate": 1,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 23654,
-      "avgOutputTokens": 3353,
-      "avgCachedInputTokens": 887745,
-      "avgTotalTokens": 914752,
-      "cacheHitRate": 0.9740464933580133,
+      "avgInputTokens": 33225,
+      "avgOutputTokens": 3481,
+      "avgCachedInputTokens": 779947,
+      "avgTotalTokens": 816653,
+      "cacheHitRate": 0.9591414854421942,
       "avgTurns": 1,
-      "avgWallTimeMs": 237961,
-      "totalCostUsd": 0.348131,
-      "avgCostUsd": 0.174065
+      "avgWallTimeMs": 144180,
+      "totalCostUsd": 0.347669,
+      "avgCostUsd": 0.173835
     },
     {
       "armId": "without-project-structure",
@@ -36,25 +37,26 @@
       "hasSkills": false,
       "totalTrials": 2,
       "passedTrials": 2,
-      "timedOutTrials": 1,
+      "timedOutTrials": 0,
+      "telemetryCount": 2,
       "passRate": 1,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 24336.5,
-      "avgOutputTokens": 4303.5,
-      "avgCachedInputTokens": 1040658.5,
-      "avgTotalTokens": 1069298.5,
-      "cacheHitRate": 0.9771487190080704,
+      "avgInputTokens": 34850,
+      "avgOutputTokens": 3375.5,
+      "avgCachedInputTokens": 740067,
+      "avgTotalTokens": 778292.5,
+      "cacheHitRate": 0.9550274416485894,
       "avgTurns": 1,
-      "avgWallTimeMs": 239534.5,
-      "totalCostUsd": 0.407076,
-      "avgCostUsd": 0.203538,
+      "avgWallTimeMs": 131423,
+      "totalCostUsd": 0.339652,
+      "avgCostUsd": 0.169826,
       "ablationUnit": "Project Structure",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": 154546.5,
-      "deltaCostUsd": 0.029473,
+      "deltaTokens": -38360.5,
+      "deltaCostUsd": -0.004009,
       "ablationVerdict": "dead-weight"
     },
     {
@@ -64,25 +66,26 @@
       "hasSkills": false,
       "totalTrials": 2,
       "passedTrials": 2,
-      "timedOutTrials": 1,
+      "timedOutTrials": 0,
+      "telemetryCount": 2,
       "passRate": 1,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 27454,
-      "avgOutputTokens": 3841,
-      "avgCachedInputTokens": 744718,
-      "avgTotalTokens": 776013,
-      "cacheHitRate": 0.9644457452484679,
+      "avgInputTokens": 35441.5,
+      "avgOutputTokens": 3465,
+      "avgCachedInputTokens": 838226.5,
+      "avgTotalTokens": 877133,
+      "cacheHitRate": 0.9594336750344524,
       "avgTurns": 1,
-      "avgWallTimeMs": 204401,
-      "totalCostUsd": 0.165817,
-      "avgCostUsd": 0.165817,
+      "avgWallTimeMs": 145630,
+      "totalCostUsd": 0.36746,
+      "avgCostUsd": 0.18373,
       "ablationUnit": "Commands",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": -138739,
-      "deltaCostUsd": -0.008248,
+      "deltaTokens": 60480,
+      "deltaCostUsd": 0.009895,
       "ablationVerdict": "dead-weight"
     },
     {
@@ -93,24 +96,25 @@
       "totalTrials": 2,
       "passedTrials": 2,
       "timedOutTrials": 0,
+      "telemetryCount": 2,
       "passRate": 1,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 23642,
-      "avgOutputTokens": 3664.5,
-      "avgCachedInputTokens": 953065.5,
-      "avgTotalTokens": 980372,
-      "cacheHitRate": 0.975794186079251,
+      "avgInputTokens": 33483.5,
+      "avgOutputTokens": 3300,
+      "avgCachedInputTokens": 823986.5,
+      "avgTotalTokens": 860770,
+      "cacheHitRate": 0.9609508204368666,
       "avgTurns": 1,
-      "avgWallTimeMs": 198284,
-      "totalCostUsd": 0.370662,
-      "avgCostUsd": 0.185331,
+      "avgWallTimeMs": 142558.5,
+      "totalCostUsd": 0.355705,
+      "avgCostUsd": 0.177852,
       "ablationUnit": "Writing Code",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": 65620,
-      "deltaCostUsd": 0.011266,
+      "deltaTokens": 44117,
+      "deltaCostUsd": 0.004017,
       "ablationVerdict": "dead-weight"
     },
     {
@@ -120,25 +124,26 @@
       "hasSkills": false,
       "totalTrials": 2,
       "passedTrials": 2,
-      "timedOutTrials": 1,
+      "timedOutTrials": 0,
+      "telemetryCount": 2,
       "passRate": 1,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 20479,
-      "avgOutputTokens": 3699,
-      "avgCachedInputTokens": 653332,
-      "avgTotalTokens": 677510,
-      "cacheHitRate": 0.9696072043941105,
+      "avgInputTokens": 33890,
+      "avgOutputTokens": 3442.5,
+      "avgCachedInputTokens": 776695,
+      "avgTotalTokens": 814027.5,
+      "cacheHitRate": 0.9581906894403425,
       "avgTurns": 1,
-      "avgWallTimeMs": 205120.5,
-      "totalCostUsd": 0.144255,
-      "avgCostUsd": 0.144255,
+      "avgWallTimeMs": 143500.5,
+      "totalCostUsd": 0.347748,
+      "avgCostUsd": 0.173874,
       "ablationUnit": "Issue Triage and Architecture",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": -237242,
-      "deltaCostUsd": -0.02981,
+      "deltaTokens": -2625.5,
+      "deltaCostUsd": 0.000039,
       "ablationVerdict": "dead-weight"
     },
     {
@@ -149,24 +154,25 @@
       "totalTrials": 2,
       "passedTrials": 2,
       "timedOutTrials": 0,
+      "telemetryCount": 2,
       "passRate": 1,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 24891,
-      "avgOutputTokens": 3360.5,
-      "avgCachedInputTokens": 731048,
-      "avgTotalTokens": 759299.5,
-      "cacheHitRate": 0.9670727399962167,
+      "avgInputTokens": 34232.5,
+      "avgOutputTokens": 3254.5,
+      "avgCachedInputTokens": 749215,
+      "avgTotalTokens": 786702,
+      "cacheHitRate": 0.9563053044396721,
       "avgTurns": 1,
-      "avgWallTimeMs": 149595.5,
-      "totalCostUsd": 0.3122,
-      "avgCostUsd": 0.1561,
+      "avgWallTimeMs": 131812.5,
+      "totalCostUsd": 0.337975,
+      "avgCostUsd": 0.168988,
       "ablationUnit": "Testing",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": -155452.5,
-      "deltaCostUsd": -0.017965,
+      "deltaTokens": -29951,
+      "deltaCostUsd": -0.004847,
       "ablationVerdict": "dead-weight"
     },
     {
@@ -177,25 +183,26 @@
       "totalTrials": 2,
       "passedTrials": 2,
       "timedOutTrials": 0,
+      "telemetryCount": 2,
       "passRate": 1,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 18600.5,
-      "avgOutputTokens": 2558.5,
-      "avgCachedInputTokens": 345156.5,
-      "avgTotalTokens": 366315.5,
-      "cacheHitRate": 0.948865588840902,
+      "avgInputTokens": 26578.5,
+      "avgOutputTokens": 2540,
+      "avgCachedInputTokens": 267738,
+      "avgTotalTokens": 296856.5,
+      "cacheHitRate": 0.9096941557812763,
       "avgTurns": 1,
-      "avgWallTimeMs": 69463,
-      "totalCostUsd": 0.18396,
-      "avgCostUsd": 0.09198,
+      "avgWallTimeMs": 53783.5,
+      "totalCostUsd": 0.184181,
+      "avgCostUsd": 0.09209,
       "ablationUnit": "Important Development Notes",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": -548436.5,
-      "deltaCostUsd": -0.082085,
-      "ablationVerdict": "dead-weight"
+      "deltaTokens": -519796.5,
+      "deltaCostUsd": -0.081745,
+      "ablationVerdict": "harmful"
     }
   ],
   "trials": [
@@ -211,18 +218,18 @@
       "expectedSkillMatched": null,
       "adapter": {
         "exitCode": 0,
-        "timedOut": true,
-        "wallTimeMs": 263712,
+        "timedOut": false,
+        "wallTimeMs": 153708,
         "turns": 1,
         "usage": {
-          "inputTokens": 28787,
-          "cachedInputTokens": 1050669,
+          "inputTokens": 33509,
+          "cachedInputTokens": 750334,
           "cacheCreationTokens": 0,
-          "outputTokens": 3559,
-          "totalTokens": 1083015,
-          "cacheHitRate": 0.9733
+          "outputTokens": 3532,
+          "totalTokens": 787375,
+          "cacheHitRate": 0.9573
         },
-        "costUsd": 0.202907,
+        "costUsd": 0.170998,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -232,10 +239,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 3023,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/full-ba-memory-adapter-select-order-t1-39vgqp\u001b[39m\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 18\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:12:02\n\u001b[2m   Duration \u001b[22m 883ms\u001b[2m (transform 85%, import 12%, tests 3%)\u001b[22m"
+        "wallTimeMs": 1934,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:41:22\n\u001b[2m   Duration \u001b[22m 666ms\u001b[2m (transform 63%, import 31%, tests 5%, worker 1%)\u001b[22m"
       },
-      "diffStat": ".changeset/memory-select-order.md             |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 62 ++++++++++++---------------\n 2 files changed, 33 insertions(+), 34 deletions(-)",
+      "diffStat": ".changeset/memory-select-order.md             |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 45 ++++++++++++++-------------\n 2 files changed, 28 insertions(+), 22 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -251,17 +258,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 212210,
+        "wallTimeMs": 134652,
         "turns": 1,
         "usage": {
-          "inputTokens": 18521,
-          "cachedInputTokens": 724821,
+          "inputTokens": 32941,
+          "cachedInputTokens": 809560,
           "cacheCreationTokens": 0,
-          "outputTokens": 3147,
-          "totalTokens": 746489,
-          "cacheHitRate": 0.9751
+          "outputTokens": 3430,
+          "totalTokens": 845931,
+          "cacheHitRate": 0.9609
         },
-        "costUsd": 0.145224,
+        "costUsd": 0.176671,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -271,10 +278,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 9565,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/full-ba-email-otp-already-verified-t1-zb45ch\u001b[39m\n\n(node:17308) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:17.990Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.075Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.106Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.132Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.141Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.150Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.167Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.181Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.192Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.203Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.208Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.231Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.248Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.261Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.268Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:11:18.275Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 56\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:11:11\n\u001b[2m   Duration \u001b[22m 7.27s\u001b[2m (transform 82%, import 17%, tests 1%)\u001b[22m"
+        "wallTimeMs": 2045,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n(node:7997) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.053Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.081Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.085Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.090Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.092Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.095Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.097Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.099Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.102Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.104Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.106Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.109Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.111Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.112Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.114Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:41:05.117Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:41:04\n\u001b[2m   Duration \u001b[22m 1.12s\u001b[2m (transform 65%, import 33%, tests 2%)\u001b[22m"
       },
-      "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 2 files changed, 12 insertions(+)",
+      "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n docs/content/docs/plugins/email-otp.mdx              | 2 +-\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 3 files changed, 13 insertions(+), 1 deletion(-)",
       "gitDiff": ""
     },
     {
@@ -290,30 +297,30 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 225097,
+        "wallTimeMs": 133244,
         "turns": 1,
         "usage": {
-          "inputTokens": 25233,
-          "cachedInputTokens": 968277,
+          "inputTokens": 38178,
+          "cachedInputTokens": 721144,
           "cacheCreationTokens": 0,
-          "outputTokens": 4526,
-          "totalTokens": 998036,
-          "cacheHitRate": 0.9746
+          "outputTokens": 3175,
+          "totalTokens": 762497,
+          "cacheHitRate": 0.9497
         },
-        "costUsd": 0.197836,
+        "costUsd": 0.169616,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
-        "stderr": "Reading additional input from stdin...\n2026-12-30T13:12:33.636863Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n"
+        "stderr": "Reading additional input from stdin...\n"
       },
       "verify": {
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 2155,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-project-structure-ba-memory-adapter-select-order-t1-z571e0\u001b[39m\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:16:14\n\u001b[2m   Duration \u001b[22m 463ms\u001b[2m (transform 63%, import 29%, tests 7%, worker 1%)\u001b[22m"
+        "wallTimeMs": 1037,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:43:54\n\u001b[2m   Duration \u001b[22m 233ms\u001b[2m (transform 56%, import 36%, tests 7%, worker 1%)\u001b[22m"
       },
-      "diffStat": ".changeset/memory-select-order.md             |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 48 ++++++++++++++-------------\n 2 files changed, 30 insertions(+), 23 deletions(-)",
+      "diffStat": ".changeset/fresh-memory-projection.md         |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 64 +++++++++++++--------------\n 2 files changed, 35 insertions(+), 34 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -328,18 +335,18 @@
       "expectedSkillMatched": null,
       "adapter": {
         "exitCode": 0,
-        "timedOut": true,
-        "wallTimeMs": 253972,
+        "timedOut": false,
+        "wallTimeMs": 129602,
         "turns": 1,
         "usage": {
-          "inputTokens": 23440,
-          "cachedInputTokens": 1113040,
+          "inputTokens": 31522,
+          "cachedInputTokens": 758990,
           "cacheCreationTokens": 0,
-          "outputTokens": 4081,
-          "totalTokens": 1140561,
-          "cacheHitRate": 0.9794
+          "outputTokens": 3576,
+          "totalTokens": 794088,
+          "cacheHitRate": 0.9601
         },
-        "costUsd": 0.20924,
+        "costUsd": 0.170036,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -349,8 +356,8 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 17271,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-project-structure-ba-email-otp-already-verified-t1-h9csch\u001b[39m\n\n(node:29457) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:09.852Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:09.929Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:09.957Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:09.993Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.005Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.020Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.090Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.103Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.109Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.115Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.120Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.138Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.159Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.164Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.169Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:17:10.213Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 61\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:16:57\n\u001b[2m   Duration \u001b[22m 12.55s\u001b[2m (transform 87%, import 13%, tests 1%)\u001b[22m"
+        "wallTimeMs": 13094,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n(node:8920) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.944Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.969Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.973Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.978Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.981Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.984Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.986Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.988Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.991Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.993Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.995Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:55.998Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:56.000Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:56.002Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:56.004Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:43:56.007Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:43:54\n\u001b[2m   Duration \u001b[22m 1.23s\u001b[2m (transform 68%, import 30%, tests 2%)\u001b[22m"
       },
       "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n docs/content/docs/plugins/email-otp.mdx              | 2 ++\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 3 files changed, 14 insertions(+)",
       "gitDiff": ""
@@ -368,17 +375,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 168772,
+        "wallTimeMs": 155010,
         "turns": 1,
         "usage": {
-          "inputTokens": 27454,
-          "cachedInputTokens": 744718,
+          "inputTokens": 39008,
+          "cachedInputTokens": 893432,
           "cacheCreationTokens": 0,
-          "outputTokens": 3841,
-          "totalTokens": 776013,
-          "cacheHitRate": 0.9644
+          "outputTokens": 3583,
+          "totalTokens": 936023,
+          "cacheHitRate": 0.9582
         },
-        "costUsd": 0.165817,
+        "costUsd": 0.196269,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -388,91 +395,91 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 2489,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-commands-ba-memory-adapter-select-order-t1-3yoca0\u001b[39m\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 22\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:20:00\n\u001b[2m   Duration \u001b[22m 611ms\u001b[2m (transform 66%, import 27%, tests 5%, worker 1%)\u001b[22m"
-      },
-      "diffStat": ".changeset/memory-select-order.md             |  4 ++\n packages/memory-adapter/src/memory-adapter.ts | 63 ++++++++++++---------------\n 2 files changed, 33 insertions(+), 34 deletions(-)",
-      "gitDiff": ""
-    },
-    {
-      "armId": "without-commands",
-      "taskId": "ba-email-otp-already-verified",
-      "trial": 1,
-      "agent": "codex",
-      "passed": true,
-      "expectedSkills": [],
-      "triggeredSkills": [],
-      "anySkillTriggered": false,
-      "expectedSkillMatched": null,
-      "adapter": {
-        "exitCode": 0,
-        "timedOut": true,
-        "wallTimeMs": 240030,
-        "turns": 1,
-        "usage": {
-          "inputTokens": 0,
-          "cachedInputTokens": 0,
-          "cacheCreationTokens": 0,
-          "outputTokens": 0,
-          "totalTokens": 0,
-          "cacheHitRate": 0
-        },
-        "costUsd": 0,
-        "costEstimated": true,
-        "triggeredSkills": [],
-        "rawEvents": "",
-        "stderr": "Reading additional input from stdin...\n"
-      },
-      "verify": {
-        "passed": true,
-        "exitCode": 0,
-        "timedOut": false,
-        "wallTimeMs": 3287,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-commands-ba-email-otp-already-verified-t1-01anko\u001b[39m\n\n(node:42630) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.835Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.870Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.876Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.885Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.892Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.895Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.898Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.901Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.904Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.909Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.912Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.917Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.920Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.922Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.925Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:22:25.929Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 23\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:22:23\n\u001b[2m   Duration \u001b[22m 2.05s\u001b[2m (transform 69%, import 30%, tests 1%)\u001b[22m"
-      },
-      "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n docs/content/docs/plugins/email-otp.mdx              | 2 ++\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 3 files changed, 14 insertions(+)",
-      "gitDiff": ""
-    },
-    {
-      "armId": "without-writing-code",
-      "taskId": "ba-memory-adapter-select-order",
-      "trial": 1,
-      "agent": "codex",
-      "passed": true,
-      "expectedSkills": [],
-      "triggeredSkills": [],
-      "anySkillTriggered": false,
-      "expectedSkillMatched": null,
-      "adapter": {
-        "exitCode": 0,
-        "timedOut": false,
-        "wallTimeMs": 169669,
-        "turns": 1,
-        "usage": {
-          "inputTokens": 24530,
-          "cachedInputTokens": 770897,
-          "cacheCreationTokens": 0,
-          "outputTokens": 3270,
-          "totalTokens": 798697,
-          "cacheHitRate": 0.9692
-        },
-        "costUsd": 0.159725,
-        "costEstimated": true,
-        "triggeredSkills": [],
-        "rawEvents": "",
-        "stderr": "Reading additional input from stdin...\n"
-      },
-      "verify": {
-        "passed": true,
-        "exitCode": 0,
-        "timedOut": false,
-        "wallTimeMs": 2875,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-writing-code-ba-memory-adapter-select-order-t1-vpzcnz\u001b[39m\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 20\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:24:17\n\u001b[2m   Duration \u001b[22m 584ms\u001b[2m (transform 62%, import 33%, tests 5%, worker 1%)\u001b[22m"
+        "wallTimeMs": 1967,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:46:57\n\u001b[2m   Duration \u001b[22m 497ms\u001b[2m (transform 77%, import 18%, tests 3%, worker 1%)\u001b[22m"
       },
       "diffStat": ".changeset/memory-select-order.md             |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 63 ++++++++++++---------------\n 2 files changed, 34 insertions(+), 34 deletions(-)",
       "gitDiff": ""
     },
     {
+      "armId": "without-commands",
+      "taskId": "ba-email-otp-already-verified",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 136250,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 31875,
+          "cachedInputTokens": 783021,
+          "cacheCreationTokens": 0,
+          "outputTokens": 3347,
+          "totalTokens": 818243,
+          "cacheHitRate": 0.9609
+        },
+        "costUsd": 0.171191,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 2240,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n(node:10051) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.291Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.316Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.321Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.325Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.330Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.334Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.336Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.339Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.341Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.344Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.347Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.350Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.351Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.354Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.356Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:46:44.359Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:46:43\n\u001b[2m   Duration \u001b[22m 1.29s\u001b[2m (transform 68%, import 30%, tests 1%)\u001b[22m"
+      },
+      "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n docs/content/docs/plugins/email-otp.mdx              | 2 ++\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 3 files changed, 14 insertions(+)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-writing-code",
+      "taskId": "ba-memory-adapter-select-order",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 155942,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 33123,
+          "cachedInputTokens": 885899,
+          "cacheCreationTokens": 0,
+          "outputTokens": 3296,
+          "totalTokens": 922318,
+          "cacheHitRate": 0.964
+        },
+        "costUsd": 0.185101,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 808,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:49:49\n\u001b[2m   Duration \u001b[22m 223ms\u001b[2m (transform 57%, import 34%, tests 8%, worker 2%)\u001b[22m"
+      },
+      "diffStat": ".changeset/tidy-memory-projection.md          |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 49 +++++++++++++++------------\n 2 files changed, 32 insertions(+), 22 deletions(-)",
+      "gitDiff": ""
+    },
+    {
       "armId": "without-writing-code",
       "taskId": "ba-email-otp-already-verified",
       "trial": 1,
@@ -485,17 +492,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 226899,
+        "wallTimeMs": 129175,
         "turns": 1,
         "usage": {
-          "inputTokens": 22754,
-          "cachedInputTokens": 1135234,
+          "inputTokens": 33844,
+          "cachedInputTokens": 762074,
           "cacheCreationTokens": 0,
-          "outputTokens": 4059,
-          "totalTokens": 1162047,
-          "cacheHitRate": 0.9804
+          "outputTokens": 3304,
+          "totalTokens": 799222,
+          "cacheHitRate": 0.9575
         },
-        "costUsd": 0.210937,
+        "costUsd": 0.170604,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -505,10 +512,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 9375,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-writing-code-ba-email-otp-already-verified-t1-u586cm\u001b[39m\n\n(node:53998) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.411Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.512Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.537Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.550Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.563Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.568Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.573Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.579Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.586Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.592Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.597Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.608Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.614Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.620Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.625Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:27:14.631Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 42\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:27:06\n\u001b[2m   Duration \u001b[22m 7.72s\u001b[2m (transform 84%, import 15%, tests 1%)\u001b[22m"
+        "wallTimeMs": 2367,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n(node:11030) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.756Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.783Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.789Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.794Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.798Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.801Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.803Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.805Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.808Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.811Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.814Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.818Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.823Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.826Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.827Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:49:27.830Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:49:26\n\u001b[2m   Duration \u001b[22m 1.36s\u001b[2m (transform 67%, import 31%, tests 2%)\u001b[22m"
       },
-      "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 2 files changed, 12 insertions(+)",
+      "diffStat": ".changeset/tidy-otps-verified.md                     | 5 +++++\n docs/content/docs/plugins/email-otp.mdx              | 1 +\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 3 files changed, 13 insertions(+)",
       "gitDiff": ""
     },
     {
@@ -523,18 +530,18 @@
       "expectedSkillMatched": null,
       "adapter": {
         "exitCode": 0,
-        "timedOut": true,
-        "wallTimeMs": 240092,
+        "timedOut": false,
+        "wallTimeMs": 141510,
         "turns": 1,
         "usage": {
-          "inputTokens": 0,
-          "cachedInputTokens": 0,
+          "inputTokens": 37069,
+          "cachedInputTokens": 739744,
           "cacheCreationTokens": 0,
-          "outputTokens": 0,
-          "totalTokens": 0,
-          "cacheHitRate": 0
+          "outputTokens": 3517,
+          "totalTokens": 780330,
+          "cacheHitRate": 0.9523
         },
-        "costUsd": 0,
+        "costUsd": 0.173974,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -544,10 +551,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 1983,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-issue-triage-and-architecture-ba-memory-adapter-select-order-t1-ix0ie9\u001b[39m\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 15\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:29:22\n\u001b[2m   Duration \u001b[22m 533ms\u001b[2m (transform 74%, import 21%, tests 4%, worker 1%)\u001b[22m"
+        "wallTimeMs": 1273,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:52:08\n\u001b[2m   Duration \u001b[22m 259ms\u001b[2m (transform 58%, import 34%, tests 7%, worker 1%)\u001b[22m"
       },
-      "diffStat": ".changeset/memory-select-order.md             |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 46 +++++++++++++--------------\n 2 files changed, 28 insertions(+), 23 deletions(-)",
+      "diffStat": ".changeset/memory-select-order.md             |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 64 +++++++++++++--------------\n 2 files changed, 35 insertions(+), 34 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -563,17 +570,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 170149,
+        "wallTimeMs": 145491,
         "turns": 1,
         "usage": {
-          "inputTokens": 20479,
-          "cachedInputTokens": 653332,
+          "inputTokens": 30711,
+          "cachedInputTokens": 813646,
           "cacheCreationTokens": 0,
-          "outputTokens": 3699,
-          "totalTokens": 677510,
-          "cacheHitRate": 0.9696
+          "outputTokens": 3368,
+          "totalTokens": 847725,
+          "cacheHitRate": 0.9636
         },
-        "costUsd": 0.144255,
+        "costUsd": 0.173774,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -583,8 +590,8 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 2584,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-issue-triage-and-architecture-ba-email-otp-already-verified-t1-zaebwr\u001b[39m\n\n(node:62642) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:04.945Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:04.976Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:04.981Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:04.989Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:04.993Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:04.996Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:04.999Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.002Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.005Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.008Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.011Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.015Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.019Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.022Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.025Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:31:05.030Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:31:03\n\u001b[2m   Duration \u001b[22m 1.60s\u001b[2m (transform 67%, import 31%, tests 1%)\u001b[22m"
+        "wallTimeMs": 2882,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n(node:12820) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.629Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.658Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.667Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.673Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.676Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.679Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.682Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.685Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.689Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.692Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.694Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.699Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.702Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.704Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.706Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:52:34.708Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:52:32\n\u001b[2m   Duration \u001b[22m 2.03s\u001b[2m (transform 76%, import 22%, tests 1%)\u001b[22m"
       },
       "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 2 files changed, 12 insertions(+)",
       "gitDiff": ""
@@ -602,17 +609,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 163941,
+        "wallTimeMs": 141425,
         "turns": 1,
         "usage": {
-          "inputTokens": 26867,
-          "cachedInputTokens": 811288,
+          "inputTokens": 37355,
+          "cachedInputTokens": 872954,
           "cacheCreationTokens": 0,
-          "outputTokens": 3576,
-          "totalTokens": 841731,
-          "cacheHitRate": 0.9679
+          "outputTokens": 3484,
+          "totalTokens": 913793,
+          "cacheHitRate": 0.959
         },
-        "costUsd": 0.170755,
+        "costUsd": 0.190653,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -622,10 +629,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 1516,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-testing-ba-memory-adapter-select-order-t1-ed4jpv\u001b[39m\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:32:40\n\u001b[2m   Duration \u001b[22m 272ms\u001b[2m (transform 56%, import 36%, tests 7%, worker 1%)\u001b[22m"
+        "wallTimeMs": 1837,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:55:11\n\u001b[2m   Duration \u001b[22m 605ms\u001b[2m (transform 78%, import 18%, tests 3%, worker 1%)\u001b[22m"
       },
-      "diffStat": ".changeset/memory-select-order.md             |  5 +++\n packages/memory-adapter/src/memory-adapter.ts | 62 ++++++++++++---------------\n 2 files changed, 33 insertions(+), 34 deletions(-)",
+      "diffStat": ".changeset/memory-select-order.md             |  4 ++\n packages/memory-adapter/src/memory-adapter.ts | 65 +++++++++++++--------------\n 2 files changed, 34 insertions(+), 35 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -641,17 +648,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 135250,
+        "wallTimeMs": 122200,
         "turns": 1,
         "usage": {
-          "inputTokens": 22915,
-          "cachedInputTokens": 650808,
+          "inputTokens": 31110,
+          "cachedInputTokens": 625476,
           "cacheCreationTokens": 0,
-          "outputTokens": 3145,
-          "totalTokens": 676868,
-          "cacheHitRate": 0.966
+          "outputTokens": 3025,
+          "totalTokens": 659611,
+          "cacheHitRate": 0.9526
         },
-        "costUsd": 0.141445,
+        "costUsd": 0.147322,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -661,10 +668,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 2297,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-testing-ba-email-otp-already-verified-t1-mb1af6\u001b[39m\n\n(node:67916) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.681Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.708Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.713Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.719Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.724Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.727Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.729Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.730Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.733Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.737Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.739Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.743Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.745Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.747Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.749Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:33:52.752Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:33:51\n\u001b[2m   Duration \u001b[22m 1.57s\u001b[2m (transform 71%, import 27%, tests 1%)\u001b[22m"
+        "wallTimeMs": 2030,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n(node:13655) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.654Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.673Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.678Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.685Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.690Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.693Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.695Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.697Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.699Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.702Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.704Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.707Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.709Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.711Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.713Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:54:57.716Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:54:56\n\u001b[2m   Duration \u001b[22m 1.12s\u001b[2m (transform 69%, import 29%, tests 2%)\u001b[22m"
       },
-      "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 2 files changed, 12 insertions(+)",
+      "diffStat": ".changeset/email-otp-already-verified.md             | 5 +++++\n docs/content/docs/plugins/email-otp.mdx              | 1 +\n packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 3 files changed, 13 insertions(+)",
       "gitDiff": ""
     },
     {
@@ -680,17 +687,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 67205,
+        "wallTimeMs": 64421,
         "turns": 1,
         "usage": {
-          "inputTokens": 19917,
-          "cachedInputTokens": 298785,
+          "inputTokens": 29554,
+          "cachedInputTokens": 328733,
           "cacheCreationTokens": 0,
-          "outputTokens": 2789,
-          "totalTokens": 321491,
-          "cacheHitRate": 0.9375
+          "outputTokens": 3205,
+          "totalTokens": 361492,
+          "cacheHitRate": 0.9175
         },
-        "costUsd": 0.090134,
+        "costUsd": 0.110084,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -700,10 +707,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 1240,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-important-development-notes-ba-memory-adapter-select-order-t1-ds8q3b\u001b[39m\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:34:10\n\u001b[2m   Duration \u001b[22m 406ms\u001b[2m (transform 76%, import 20%, tests 4%, worker 1%)\u001b[22m"
+        "wallTimeMs": 737,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/memory-adapter/src/memory-adapter.test.ts' EXIT\ngit show 9b9c91f:packages/memory-adapter/src/memory-adapter.test.ts > packages/memory-adapter/src/memory-adapter.test.ts\n./node_modules/.bin/vitest run packages/memory-adapter/src/memory-adapter.test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[42m @better-auth/memory-adapter \u001b[49m\u001b[39m src/memory-adapter.test.ts \u001b[2m(\u001b[22m\u001b[2m29 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m29 passed\u001b[39m\u001b[22m\u001b[90m (29)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:56:31\n\u001b[2m   Duration \u001b[22m 207ms\u001b[2m (transform 61%, import 29%, tests 9%, worker 1%)\u001b[22m"
       },
-      "diffStat": "packages/memory-adapter/src/memory-adapter.ts | 47 ++++++++++++++-------------\n 1 file changed, 25 insertions(+), 22 deletions(-)",
+      "diffStat": "packages/memory-adapter/src/memory-adapter.ts | 65 +++++++++++++--------------\n 1 file changed, 30 insertions(+), 35 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -719,17 +726,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 71721,
+        "wallTimeMs": 43146,
         "turns": 1,
         "usage": {
-          "inputTokens": 17284,
-          "cachedInputTokens": 391528,
+          "inputTokens": 23603,
+          "cachedInputTokens": 206743,
           "cacheCreationTokens": 0,
-          "outputTokens": 2328,
-          "totalTokens": 411140,
-          "cacheHitRate": 0.9577
+          "outputTokens": 1875,
+          "totalTokens": 232221,
+          "cacheHitRate": 0.8975
         },
-        "costUsd": 0.093826,
+        "costUsd": 0.074097,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -739,13 +746,13 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 1944,
-        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160720-ablate-guv3/without-important-development-notes-ba-email-otp-already-verified-t1-03rji0\u001b[39m\n\n(node:69155) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.091Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.111Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.116Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.123Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.128Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.131Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.133Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.135Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.138Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.142Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.144Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.148Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.150Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.152Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.154Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T13:35:40.157Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:35:38\n\u001b[2m   Duration \u001b[22m 1.21s\u001b[2m (transform 70%, import 28%, tests 1%)\u001b[22m"
+        "wallTimeMs": 2258,
+        "output": "$ set -e\ntrap 'git checkout HEAD -- packages/better-auth/src/plugins/email-otp/email-otp.test.ts' EXIT\ngit show 92132d8:packages/better-auth/src/plugins/email-otp/email-otp.test.ts > packages/better-auth/src/plugins/email-otp/email-otp.test.ts\n./node_modules/.bin/vitest run packages/better-auth/src/plugins/email-otp/email-otp.test.ts -t \"leftover verification code\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.0 \u001b[39m\u001b[90m<worktree>\n\n(node:14433) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.101Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.120Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.125Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.132Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.137Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.140Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.142Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.144Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.147Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.149Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.152Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.155Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.157Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.159Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.162Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n\u001b[90mstdout\u001b[2m | src/plugins/email-otp/email-otp.test.ts\n\u001b[22m\u001b[39m2026-12-30T18:56:16.164Z DEBUG [Better Auth]: [Kysely Adapter] - Using provided transaction implementation.\n\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m better-auth \u001b[49m\u001b[39m src/plugins/email-otp/email-otp.test.ts \u001b[2m(\u001b[22m\u001b[2m119 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m118 skipped\u001b[39m\u001b[90m (119)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:56:15\n\u001b[2m   Duration \u001b[22m 1.19s\u001b[2m (transform 70%, import 28%, tests 2%)\u001b[22m"
       },
       "diffStat": "packages/better-auth/src/plugins/email-otp/routes.ts | 7 +++++++\n 1 file changed, 7 insertions(+)",
       "gitDiff": ""
     }
   ],
-  "ablationTarget": "/tmp/agent-ablate-repos/better-auth/AGENTS.md",
-  "outDir": "/tmp/agent-ablate-runs/better-auth-ablate"
+  "ablationTarget": "repo/AGENTS.md",
+  "outDir": "benchmarks/real-world/better-auth/results"
 }

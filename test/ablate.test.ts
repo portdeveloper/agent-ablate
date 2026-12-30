@@ -53,7 +53,7 @@ test("sliceMarkdownSections preserves YAML frontmatter, H1 preamble, and ignores
 });
 
 test("buildAblationPlan auto-selects per-skill LOO for skill bundles and section LOO for single files", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "skilldiff-ablate-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-ablate-"));
   try {
     const skillsDir = path.join(tmp, "skills");
     fs.mkdirSync(path.join(skillsDir, "alpha"), { recursive: true });
@@ -134,5 +134,29 @@ test("classifyAblationVerdict tags Essential, Helpful, Dead weight, Harmful, and
   assert.equal(
     classifyAblationVerdict(base, { ...base, passRate: 0.75, avgTotalTokens: 5000, timedOutTrials: 1 }),
     "dead-weight",
+  );
+});
+
+test("sliceMarkdownSections tracks fence length so 4-backtick fences do not close on inner 3-backtick fences", () => {
+  const md = [
+    "# Doc",
+    "",
+    "## Real Section 1",
+    "````markdown",
+    "```bash",
+    "echo hi",
+    "```",
+    "## Not A Real Heading Inside 4-Backtick Fence",
+    "````",
+    "",
+    "## Real Section 2",
+    "Done.",
+    "",
+  ].join("\n");
+
+  const sliced = sliceMarkdownSections(md, 2);
+  assert.deepEqual(
+    sliced.sections.map((s) => s.name),
+    ["Real Section 1", "Real Section 2"],
   );
 });

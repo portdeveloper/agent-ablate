@@ -74,6 +74,7 @@ export class ClaudeCodeAdapter implements AgentAdapter {
     let assistantTurns = 0;
     let nativeCostUsd: number | null = null;
     let resultError: string | undefined;
+    let permissionDenials = 0;
 
     // Aggregated usage from final `result` event (preferred when present)
     let finalUsage: {
@@ -108,6 +109,13 @@ export class ClaudeCodeAdapter implements AgentAdapter {
         if (typeof event.model === "string" && event.model) {
           modelUsed = event.model;
         }
+        if (event.subtype === "permission_denied") {
+          permissionDenials += 1;
+        }
+      }
+
+      if (type === "permission_denied") {
+        permissionDenials += 1;
       }
 
       if (type === "assistant" && event.message && typeof event.message === "object") {
@@ -185,6 +193,9 @@ export class ClaudeCodeAdapter implements AgentAdapter {
             output: num(u.output_tokens),
           };
         }
+        if (Array.isArray(event.permission_denials) && event.permission_denials.length > 0) {
+          permissionDenials = Math.max(permissionDenials, event.permission_denials.length);
+        }
         if (!modelUsed && event.modelUsage && typeof event.modelUsage === "object") {
           const firstModel = Object.keys(event.modelUsage as Record<string, unknown>)[0];
           if (firstModel) modelUsed = firstModel;
@@ -212,9 +223,12 @@ export class ClaudeCodeAdapter implements AgentAdapter {
     const costUsd = nativeCostUsd !== null ? nativeCostUsd : estimated;
     const costEstimated = nativeCostUsd === null && estimated !== null;
 
+    // Clear timeout race if process exited cleanly and reported final aggregated result usage
+    const effectiveTimedOut = context.timedOut && !(context.exitCode === 0 && finalUsage !== null);
+
     return {
       exitCode: context.exitCode,
-      timedOut: context.timedOut,
+      timedOut: effectiveTimedOut,
       wallTimeMs: context.wallTimeMs,
       turns: resultTurns ?? assistantTurns,
       usage,
@@ -222,6 +236,7 @@ export class ClaudeCodeAdapter implements AgentAdapter {
       costEstimated,
       modelUsed,
       triggeredSkills: Array.from(triggered).sort(),
+      ...(permissionDenials > 0 ? { permissionDenials } : {}),
       rawEvents: stdout,
       stderr,
       error: resultError,

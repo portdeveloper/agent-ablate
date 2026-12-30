@@ -12,12 +12,12 @@ const MOCK_CLAUDE = path.join(FIXTURES_DIR, "mock-claude.mjs");
 const MOCK_CODEX = path.join(FIXTURES_DIR, "mock-codex.mjs");
 
 function setupWorkspace() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "skilldiff-e2e-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-e2e-"));
   const repo = path.join(dir, "repo");
   fs.mkdirSync(repo, { recursive: true });
   execFileSync("git", ["init", "-q"], { cwd: repo });
-  execFileSync("git", ["config", "user.email", "test@skilldiff.dev"], { cwd: repo });
-  execFileSync("git", ["config", "user.name", "skilldiff test"], { cwd: repo });
+  execFileSync("git", ["config", "user.email", "test@agent-ablate.dev"], { cwd: repo });
+  execFileSync("git", ["config", "user.name", "agent-ablate test"], { cwd: repo });
   fs.writeFileSync(path.join(repo, "solution.txt"), "INITIAL\n", "utf8");
   execFileSync("git", ["add", "."], { cwd: repo });
   execFileSync("git", ["commit", "-q", "-m", "init"], { cwd: repo });
@@ -60,7 +60,7 @@ function setupWorkspace() {
     "utf8",
   );
 
-  const suitePath = path.join(dir, "skilldiff.yaml");
+  const suitePath = path.join(dir, "agent-ablate.yaml");
   fs.writeFileSync(
     suitePath,
     [

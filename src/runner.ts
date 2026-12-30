@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import { classifyAblationVerdict } from "./ablate.js";
 import { getAdapter } from "./adapters/index.js";
 import { injectArmIntoWorktree } from "./inject.js";
@@ -75,10 +76,10 @@ export function aggregateArmSummaries(
         ? expectedTrials.filter((t) => t.expectedSkillMatched === true).length / expectedTrials.length
         : null;
 
-    // Exclude timed-out trials that reported 0 tokens from token/cost averages so incomplete
-    // telemetry cannot make a timed-out arm look cheaper than a completed arm.
+    // Exclude timed-out trials with incomplete telemetry (non-zero exit or 0 tokens) from
+    // token/cost averages so killed runs with partial streaming telemetry cannot distort averages.
     const telemetryTrials = armTrials.filter(
-      (t) => !(t.adapter.timedOut && t.adapter.usage.totalTokens === 0),
+      (t) => !(t.adapter.timedOut && (t.adapter.exitCode !== 0 || t.adapter.usage.totalTokens === 0)),
     );
     const telemetryCount = telemetryTrials.length;
 
@@ -106,6 +107,7 @@ export function aggregateArmSummaries(
       totalTrials,
       passedTrials,
       timedOutTrials,
+      telemetryCount,
       passRate,
       skillTriggerCount,
       skillTriggerRate,
@@ -224,22 +226,32 @@ export async function executeSuite(params: ExecuteSuiteParams): Promise<ReportDa
     }
   }
 
+  const sanitizeReportPath = (p: string | undefined): string | undefined => {
+    if (!p) return undefined;
+    if (!path.isAbsolute(p)) return p;
+    const rel = path.relative(process.cwd(), p);
+    if (rel && !rel.startsWith("..") && !path.isAbsolute(rel)) {
+      return rel.split(path.sep).join("/");
+    }
+    return p;
+  };
+
   const armSummaries = aggregateArmSummaries(arms, results, controlArmId, command);
   const report: ReportData = {
-    version: "0.2.1",
+    version: "0.2.2",
     command,
     runId,
     timestamp: new Date().toISOString(),
     suiteName: suite.name,
-    suitePath: suite.suitePath,
+    suitePath: sanitizeReportPath(suite.suitePath) ?? suite.suitePath,
     controlArmId,
     arms: armSummaries,
     trials: results,
-    ablationTarget: params.ablationTarget,
-    outDir: options.outDir,
+    ablationTarget: sanitizeReportPath(params.ablationTarget),
+    outDir: sanitizeReportPath(options.outDir) ?? options.outDir,
   };
 
-  writeReportArtifacts(report, suite);
+  writeReportArtifacts(report, suite, options.outDir);
   return report;
 }
 
@@ -260,12 +272,14 @@ async function executeSingleTrial(params: {
     label: `${arm.id}-${task.id}-t${trial}`,
     symlinkPaths: suite.symlinkPaths,
     setupCommand: suite.setup,
+    setupTimeoutMs: suite.setupTimeoutSec ? suite.setupTimeoutSec * 1000 : undefined,
   });
 
   try {
     const injection = injectArmIntoWorktree(wt.dir, arm, {
       rawPaths: options.rawPaths,
       stripExisting: true,
+      worktreeRoot: wt.worktreeRoot,
     });
 
     const adapter = getAdapter(arm.agent);

@@ -38,18 +38,23 @@ export function sliceMarkdownSections(markdown: string, headingLevel = 2): Slice
   let current: { name: string; headingLine: string; lines: string[] } | null = null;
   let inFence = false;
   let fenceChar = "";
+  let openFenceLen = 0;
 
   for (const line of lines) {
     const trimmed = line.trimStart();
-    const fenceMatch = trimmed.match(/^(`{3,}|~{3,})/);
+    const fenceMatch = trimmed.match(/^(`{3,}|~{3,})(.*)$/);
     if (fenceMatch) {
       const marker = fenceMatch[1][0];
+      const fenceLen = fenceMatch[1].length;
+      const rest = fenceMatch[2] ?? "";
       if (!inFence) {
         inFence = true;
         fenceChar = marker;
-      } else if (marker === fenceChar) {
+        openFenceLen = fenceLen;
+      } else if (marker === fenceChar && fenceLen >= openFenceLen && rest.trim() === "") {
         inFence = false;
         fenceChar = "";
+        openFenceLen = 0;
       }
     }
 

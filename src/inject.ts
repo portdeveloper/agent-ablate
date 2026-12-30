@@ -13,11 +13,72 @@ export interface InjectionResult {
 
 const HERMETIC_STRIP_PATHS = [
   "AGENTS.md",
+  "AGENTS.override.md",
   "CLAUDE.md",
+  "CLAUDE.local.md",
   ".claude/CLAUDE.md",
+  ".claude/rules",
+  ".claude/commands",
+  ".claude/agents",
+  ".claude/settings.json",
+  ".claude/settings.local.json",
   ".claude/skills",
   ".agents/skills",
+  ".codex/skills",
 ];
+
+const NESTED_INSTRUCTION_NAMES = new Set([
+  "AGENTS.md",
+  "AGENTS.override.md",
+  "CLAUDE.md",
+  "CLAUDE.local.md",
+]);
+
+const SKIP_WALK_DIRS = new Set([
+  ".git",
+  "node_modules",
+  ".pnpm",
+  ".next",
+  "dist",
+  "build",
+  "coverage",
+  ".turbo",
+]);
+
+function pathExistsEvenIfDanglingSymlink(fullPath: string): boolean {
+  try {
+    fs.lstatSync(fullPath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function stripNestedInstructionFiles(
+  rootDir: string,
+  currentDir: string,
+  stripped: Set<string>,
+): void {
+  let entries: fs.Dirent[];
+  try {
+    entries = fs.readdirSync(currentDir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+
+  for (const entry of entries) {
+    const full = path.join(currentDir, entry.name);
+    if (entry.isDirectory()) {
+      if (SKIP_WALK_DIRS.has(entry.name)) continue;
+      stripNestedInstructionFiles(rootDir, full, stripped);
+    } else if ((entry.isFile() || entry.isSymbolicLink()) && NESTED_INSTRUCTION_NAMES.has(entry.name)) {
+      const rel = toPosix(path.relative(rootDir, full));
+      if (!rel || stripped.has(rel)) continue;
+      fs.rmSync(full, { recursive: true, force: true });
+      stripped.add(rel);
+    }
+  }
+}
 
 function toPosix(relPath: string): string {
   return relPath.split(path.sep).join("/");
@@ -78,7 +139,7 @@ function materializeSkill(worktreeDir: string, skillsRoot: string, skill: SkillI
 export function injectArmIntoWorktree(
   worktreeDir: string,
   arm: ArmSpec,
-  options: { rawPaths: boolean; stripExisting?: boolean },
+  options: { rawPaths: boolean; stripExisting?: boolean; worktreeRoot?: string },
 ): InjectionResult {
   const stripExisting = options.stripExisting ?? true;
   const strippedPaths: string[] = [];
@@ -86,11 +147,37 @@ export function injectArmIntoWorktree(
   const skillFilePaths: Record<string, string> = {};
 
   if (stripExisting) {
+    const strippedSet = new Set<string>();
     for (const rel of HERMETIC_STRIP_PATHS) {
       const full = path.join(worktreeDir, rel);
-      if (fs.existsSync(full)) {
+      if (pathExistsEvenIfDanglingSymlink(full)) {
         fs.rmSync(full, { recursive: true, force: true });
-        strippedPaths.push(rel);
+        strippedSet.add(rel);
+      }
+    }
+    stripNestedInstructionFiles(worktreeDir, worktreeDir, strippedSet);
+    strippedPaths.push(...Array.from(strippedSet).sort());
+
+    // When `repo` is a subdirectory inside a larger git repo, agents walk up to the git root
+    // looking for AGENTS.md / CLAUDE.md / skills. Strip ancestor instruction files up to worktreeRoot.
+    if (options.worktreeRoot) {
+      const absDir = path.resolve(worktreeDir);
+      const absRoot = path.resolve(options.worktreeRoot);
+      const relToRoot = path.relative(absRoot, absDir);
+      if (relToRoot && !relToRoot.startsWith("..") && !path.isAbsolute(relToRoot)) {
+        let cur = path.dirname(absDir);
+        while (true) {
+          for (const rel of HERMETIC_STRIP_PATHS) {
+            const full = path.join(cur, rel);
+            if (pathExistsEvenIfDanglingSymlink(full)) {
+              fs.rmSync(full, { recursive: true, force: true });
+            }
+          }
+          if (cur === absRoot) break;
+          const parent = path.dirname(cur);
+          if (parent === cur) break;
+          cur = parent;
+        }
       }
     }
   }

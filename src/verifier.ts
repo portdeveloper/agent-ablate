@@ -1,4 +1,9 @@
 import { spawn } from "node:child_process";
+import {
+  killProcessTree,
+  registerChildProcess,
+  unregisterChildProcess,
+} from "./process-group.js";
 import type { VerifyResult } from "./types.js";
 
 export async function runVerifier(
@@ -45,9 +50,11 @@ function runSingleCommand(
   return new Promise((resolve) => {
     const child = spawn("/bin/sh", ["-c", command], {
       cwd,
+      detached: process.platform !== "win32",
       env: { ...process.env, ...extraEnv, CI: "1", FORCE_COLOR: "0" },
       stdio: ["ignore", "pipe", "pipe"],
     });
+    registerChildProcess(child);
 
     let output = "";
     let timedOut = false;
@@ -61,12 +68,13 @@ function runSingleCommand(
 
     const timer = setTimeout(() => {
       timedOut = true;
-      child.kill("SIGTERM");
-      setTimeout(() => child.kill("SIGKILL"), 2_000).unref();
+      killProcessTree(child, "SIGTERM");
+      setTimeout(() => killProcessTree(child, "SIGKILL"), 2_000).unref();
     }, timeoutMs);
 
     child.on("error", (err) => {
       clearTimeout(timer);
+      unregisterChildProcess(child);
       resolve({
         exitCode: 1,
         timedOut,
@@ -76,6 +84,7 @@ function runSingleCommand(
 
     child.on("close", (code) => {
       clearTimeout(timer);
+      unregisterChildProcess(child);
       resolve({
         exitCode: code ?? (timedOut ? 124 : 1),
         timedOut,

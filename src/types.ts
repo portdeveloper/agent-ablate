@@ -57,6 +57,7 @@ export interface SuiteConfig {
   ref: string;
   symlinkPaths: string[];
   setup?: string;
+  setupTimeoutSec?: number;
   trials: number;
   concurrency: number;
   timeoutSec: number;
@@ -98,6 +99,7 @@ export interface AdapterRunResult {
   costEstimated: boolean;
   modelUsed?: string;
   triggeredSkills: string[];
+  permissionDenials?: number;
   rawEvents: string;
   stderr: string;
   error?: string;
@@ -139,6 +141,7 @@ export interface ArmSummary {
   totalTrials: number;
   passedTrials: number;
   timedOutTrials: number;
+  telemetryCount?: number;
   passRate: number;
   skillTriggerCount: number;
   skillTriggerRate: number | null;

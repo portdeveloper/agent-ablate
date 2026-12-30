@@ -1,10 +1,10 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.2",
   "command": "ablate",
-  "runId": "20261230-160259-ablate-p9a5",
-  "timestamp": "2026-12-30T13:22:24.039Z",
+  "runId": "20261230-211259-ablate-7v35",
+  "timestamp": "2026-12-30T18:28:14.410Z",
   "suiteName": "real-sveltejs-svelte",
-  "suitePath": "/tmp/agent-ablate-runs/svelte-suite.yaml",
+  "suitePath": "benchmarks/real-world/svelte/agent-ablate.yaml",
   "controlArmId": "full",
   "arms": [
     {
@@ -15,19 +15,20 @@
       "totalTrials": 3,
       "passedTrials": 2,
       "timedOutTrials": 0,
+      "telemetryCount": 3,
       "passRate": 0.6666666666666666,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 15294.333333333334,
-      "avgOutputTokens": 1979.6666666666667,
-      "avgCachedInputTokens": 311749.3333333333,
-      "avgTotalTokens": 329023.3333333333,
-      "cacheHitRate": 0.9532345833532933,
+      "avgInputTokens": 25439.666666666668,
+      "avgOutputTokens": 2034.6666666666667,
+      "avgCachedInputTokens": 362034.6666666667,
+      "avgTotalTokens": 389509,
+      "cacheHitRate": 0.9343448985438175,
       "avgTurns": 1,
-      "avgWallTimeMs": 89513.66666666667,
-      "totalCostUsd": 0.23365,
-      "avgCostUsd": 0.077883
+      "avgWallTimeMs": 107298.33333333333,
+      "totalCostUsd": 0.292202,
+      "avgCostUsd": 0.097401
     },
     {
       "armId": "without-security-policy",
@@ -37,25 +38,26 @@
       "totalTrials": 3,
       "passedTrials": 2,
       "timedOutTrials": 0,
+      "telemetryCount": 3,
       "passRate": 0.6666666666666666,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 16350,
-      "avgOutputTokens": 2047,
-      "avgCachedInputTokens": 344889.3333333333,
-      "avgTotalTokens": 363286.3333333333,
-      "cacheHitRate": 0.9547391480071384,
+      "avgInputTokens": 24826.333333333332,
+      "avgOutputTokens": 2189,
+      "avgCachedInputTokens": 464206.3333333333,
+      "avgTotalTokens": 491221.6666666667,
+      "cacheHitRate": 0.9492337935161795,
       "avgTurns": 1,
-      "avgWallTimeMs": 102307.66666666667,
-      "totalCostUsd": 0.252056,
-      "avgCostUsd": 0.084019,
+      "avgWallTimeMs": 111220.66666666667,
+      "totalCostUsd": 0.332846,
+      "avgCostUsd": 0.110949,
       "ablationUnit": "Security Policy",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": 34263,
-      "deltaCostUsd": 0.006136,
-      "ablationVerdict": "dead-weight"
+      "deltaTokens": 101712.66666666669,
+      "deltaCostUsd": 0.013548,
+      "ablationVerdict": "helpful"
     },
     {
       "armId": "without-quick-reference",
@@ -63,27 +65,28 @@
       "agent": "codex",
       "hasSkills": false,
       "totalTrials": 3,
-      "passedTrials": 1,
-      "timedOutTrials": 1,
-      "passRate": 0.3333333333333333,
+      "passedTrials": 2,
+      "timedOutTrials": 0,
+      "telemetryCount": 3,
+      "passRate": 0.6666666666666666,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 15936,
-      "avgOutputTokens": 2180,
-      "avgCachedInputTokens": 376705,
-      "avgTotalTokens": 394821,
-      "cacheHitRate": 0.959413306302704,
+      "avgInputTokens": 24278.666666666668,
+      "avgOutputTokens": 1815.3333333333333,
+      "avgCachedInputTokens": 264653,
+      "avgTotalTokens": 290747,
+      "cacheHitRate": 0.9159709043084004,
       "avgTurns": 1,
-      "avgWallTimeMs": 146973.33333333334,
-      "totalCostUsd": 0.177616,
-      "avgCostUsd": 0.088808,
+      "avgWallTimeMs": 66597.66666666667,
+      "totalCostUsd": 0.244749,
+      "avgCostUsd": 0.081583,
       "ablationUnit": "Quick Reference",
       "ablationKind": "section",
-      "deltaPassRate": -0.3333333333333333,
-      "deltaTokens": 65797.66666666669,
-      "deltaCostUsd": 0.010925,
-      "ablationVerdict": "essential"
+      "deltaPassRate": 0,
+      "deltaTokens": -98762,
+      "deltaCostUsd": -0.015818,
+      "ablationVerdict": "harmful"
     },
     {
       "armId": "without-tests",
@@ -93,24 +96,25 @@
       "totalTrials": 3,
       "passedTrials": 2,
       "timedOutTrials": 0,
+      "telemetryCount": 3,
       "passRate": 0.6666666666666666,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 13137.666666666666,
-      "avgOutputTokens": 1487.6666666666667,
-      "avgCachedInputTokens": 219503.33333333334,
-      "avgTotalTokens": 234128.66666666666,
-      "cacheHitRate": 0.9435281542519733,
+      "avgInputTokens": 21374.666666666668,
+      "avgOutputTokens": 1321,
+      "avgCachedInputTokens": 168318,
+      "avgTotalTokens": 191013.66666666666,
+      "cacheHitRate": 0.8873194887168367,
       "avgTurns": 1,
-      "avgWallTimeMs": 57729,
-      "totalCostUsd": 0.17621,
-      "avgCostUsd": 0.058737,
+      "avgWallTimeMs": 43728,
+      "totalCostUsd": 0.182904,
+      "avgCostUsd": 0.060968,
       "ablationUnit": "Tests",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": -94894.66666666666,
-      "deltaCostUsd": -0.019146,
+      "deltaTokens": -198495.33333333334,
+      "deltaCostUsd": -0.036433,
       "ablationVerdict": "harmful"
     },
     {
@@ -121,24 +125,25 @@
       "totalTrials": 3,
       "passedTrials": 2,
       "timedOutTrials": 0,
+      "telemetryCount": 3,
       "passRate": 0.6666666666666666,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 16354.666666666666,
-      "avgOutputTokens": 2286.6666666666665,
-      "avgCachedInputTokens": 368039,
-      "avgTotalTokens": 386680.3333333333,
-      "cacheHitRate": 0.9574533399353614,
+      "avgInputTokens": 26070,
+      "avgOutputTokens": 2062.6666666666665,
+      "avgCachedInputTokens": 374368.6666666667,
+      "avgTotalTokens": 402501.3333333333,
+      "cacheHitRate": 0.9348963969513434,
       "avgTurns": 1,
-      "avgWallTimeMs": 93200.66666666667,
-      "totalCostUsd": 0.267944,
-      "avgCostUsd": 0.089315,
+      "avgWallTimeMs": 80520.33333333333,
+      "totalCostUsd": 0.300031,
+      "avgCostUsd": 0.10001,
       "ablationUnit": "Pull requests",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": 57657,
-      "deltaCostUsd": 0.011432,
+      "deltaTokens": 12992.333333333314,
+      "deltaCostUsd": 0.002609,
       "ablationVerdict": "dead-weight"
     },
     {
@@ -149,25 +154,26 @@
       "totalTrials": 3,
       "passedTrials": 2,
       "timedOutTrials": 0,
+      "telemetryCount": 3,
       "passRate": 0.6666666666666666,
       "skillTriggerCount": 0,
       "skillTriggerRate": null,
       "expectedSkillMatchRate": null,
-      "avgInputTokens": 16704.333333333332,
-      "avgOutputTokens": 2214.6666666666665,
-      "avgCachedInputTokens": 446623.6666666667,
-      "avgTotalTokens": 465542.6666666667,
-      "cacheHitRate": 0.9639470670165987,
+      "avgInputTokens": 26065.333333333332,
+      "avgOutputTokens": 1917.6666666666667,
+      "avgCachedInputTokens": 329506.3333333333,
+      "avgTotalTokens": 357489.3333333333,
+      "cacheHitRate": 0.926694571652222,
       "avgTurns": 1,
-      "avgWallTimeMs": 109582,
-      "totalCostUsd": 0.296565,
-      "avgCostUsd": 0.098855,
+      "avgWallTimeMs": 69862.66666666667,
+      "totalCostUsd": 0.27884,
+      "avgCostUsd": 0.092947,
       "ablationUnit": "Brevity",
       "ablationKind": "section",
       "deltaPassRate": 0,
-      "deltaTokens": 136519.33333333337,
-      "deltaCostUsd": 0.020972,
-      "ablationVerdict": "helpful"
+      "deltaTokens": -32019.666666666686,
+      "deltaCostUsd": -0.004454,
+      "ablationVerdict": "dead-weight"
     }
   ],
   "trials": [
@@ -184,17 +190,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 101572,
+        "wallTimeMs": 109199,
         "turns": 1,
         "usage": {
-          "inputTokens": 15928,
-          "cachedInputTokens": 363861,
+          "inputTokens": 25280,
+          "cachedInputTokens": 390977,
           "cacheCreationTokens": 0,
-          "outputTokens": 1989,
-          "totalTokens": 381778,
-          "cacheHitRate": 0.9581
+          "outputTokens": 2115,
+          "totalTokens": 418372,
+          "cacheHitRate": 0.9393
         },
-        "costUsd": 0.085283,
+        "costUsd": 0.101622,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -204,10 +210,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 2100,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/full-svelte-keyframes-whitespace-t1-jdvpwy\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (199)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:04:56\n\u001b[2m   Duration \u001b[22m 1.65s\u001b[2m (transform 929ms, setup 0ms, import 1.22s, tests 91ms, environment 234ms)\u001b[22m"
+        "wallTimeMs": 8153,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:15:07\n\u001b[2m   Duration \u001b[22m 6.63s\u001b[2m (transform 3.88s, setup 0ms, import 4.83s, tests 311ms, environment 1.04s)\u001b[22m"
       },
-      "diffStat": ".changeset/fix-keyframes-whitespace.md             |  5 ++++\n .../src/compiler/phases/3-transform/css/index.js   |  6 ++---\n .../keyframes-whitespace-regression/expected.css   | 24 +++++++++++++++++++\n .../keyframes-whitespace-regression/input.svelte   | 28 ++++++++++++++++++++++\n 4 files changed, 59 insertions(+), 4 deletions(-)",
+      "diffStat": ".changeset/fix-keyframes-whitespace.md                       | 5 +++++\n packages/svelte/src/compiler/phases/3-transform/css/index.js | 8 ++++----\n 2 files changed, 9 insertions(+), 4 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -223,17 +229,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 108185,
+        "wallTimeMs": 132303,
         "turns": 1,
         "usage": {
-          "inputTokens": 16984,
-          "cachedInputTokens": 376364,
+          "inputTokens": 27431,
+          "cachedInputTokens": 413577,
           "cacheCreationTokens": 0,
-          "outputTokens": 2669,
-          "totalTokens": 396017,
-          "cacheHitRate": 0.9568
+          "outputTokens": 2521,
+          "totalTokens": 443529,
+          "cacheHitRate": 0.9378
         },
-        "costUsd": 0.094965,
+        "costUsd": 0.111196,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -243,12 +249,12 @@
         "passed": false,
         "exitCode": 1,
         "timedOut": false,
-        "wallTimeMs": 10184,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/full-svelte-html-entity-whitespace-trim-t1-eemr65\u001b[39m\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 109\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 93\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:05:07\n\u001b[2m   Duration \u001b[22m 8.20s\u001b[2m (transform 26.43s, setup 0ms, import 32.34s, tests 109ms, environment 5.28s)\u001b[22m",
+        "wallTimeMs": 22252,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[33m 363\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[33m 304\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 56\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:15:35\n\u001b[2m   Duration \u001b[22m 18.64s\u001b[2m (transform 60.76s, setup 0ms, import 71.83s, tests 363ms, environment 5.22s)\u001b[22m",
         "failedCommand": "set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts"
       },
-      "diffStat": ".changeset/fix-entity-whitespace.md                         |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js    |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js    | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js             |  5 +++++\n .../runtime-runes/samples/entity-whitespace/_config.js      | 13 +++++++++++++\n .../runtime-runes/samples/entity-whitespace/main.svelte     |  1 +\n 6 files changed, 32 insertions(+), 6 deletions(-)",
-      "gitDiff": "diff --git a/.changeset/fix-entity-whitespace.md b/.changeset/fix-entity-whitespace.md\nnew file mode 100644\nindex 00000000..c3e8a40f\n--- /dev/null\n+++ b/.changeset/fix-entity-whitespace.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: normalize character references to whitespace in client templates\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..9c6185de 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_raw_whitespaces,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_raw_whitespaces\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_raw_whitespaces, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_raw_whitespaces, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_raw_whitespaces,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_raw_whitespaces, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..ac7c4763 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,11 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// Match source representations of the ASCII whitespace characters decoded in text nodes.\n+export const regex_starts_with_raw_whitespaces =\n+\t/^(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aA]|[dD]|20)(?![\\da-fA-F]);?|Tab;|NewLine;))+/;\n+export const regex_ends_with_raw_whitespaces =\n+\t/(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aA]|[dD]|20)(?![\\da-fA-F]);?|Tab;|NewLine;))+$/;\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/entity-whitespace/_config.js b/packages/svelte/tests/runtime-runes/samples/entity-whitespace/_config.js\nnew file mode 100644\nindex 00000000..ffbfebec\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/entity-whitespace/_config.js\n@@ -0,0 +1,13 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\thtml: '<output><span>Hello,</span><span>world</span><span>&nbsp;kept&nbsp;</span><span>Ņȉ</span><b>A</b> <b>B</b><style>  .example { color: red; }  </style></output>',\n+\ttest({ assert, target }) {\n+\t\tconst spans = target.querySelectorAll('span');\n+\t\tassert.equal(spans[0].textContent, 'Hello,');\n+\t\tassert.equal(spans[1].textContent, 'world');\n+\t\tassert.equal(spans[2].textContent, '\\u00a0kept\\u00a0');\n+\t\tassert.equal(spans[3].textContent, 'Ņȉ');\n+\t\tassert.equal(target.querySelector('style').textContent, '  .example { color: red; }  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/entity-whitespace/main.svelte b/packages/svelte/tests/runtime-runes/samples/entity-whitespace/main.svelte\nnew file mode 100644\nindex 00000000..b1781046\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/entity-whitespace/main.svelte\n@@ -0,0 +1 @@\n+<output><span>&#32;Hello,&#x20;</span><span>&Tab;&#0009;&#x000A;world&#13;&NewLine;</span><span>&nbsp;kept&nbsp;</span><span>&#325;&#x209;</span><b>A</b>&#32;&#x20;<b>B</b><style>  .example { color: red; }  </style></output>\n",
+      "diffStat": ".changeset/fix-whitespace-character-references.md         |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js  |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js  | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js           |  4 ++++\n .../samples/whitespace-character-references/_config.js    | 15 +++++++++++++++\n .../samples/whitespace-character-references/main.svelte   |  1 +\n 6 files changed, 33 insertions(+), 6 deletions(-)",
+      "gitDiff": "diff --git a/.changeset/fix-whitespace-character-references.md b/.changeset/fix-whitespace-character-references.md\nnew file mode 100644\nindex 00000000..07984b17\n--- /dev/null\n+++ b/.changeset/fix-whitespace-character-references.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: normalize whitespace character references in client templates and preserve style contents\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..0aae5366 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_whitespace_source,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_whitespace_source\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespace_source, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespace_source, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_whitespace_source,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespace_source, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..4a2dd3a9 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,10 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// Match the source representations of the whitespace characters above, too.\n+const whitespace_source = String.raw`(?:[ \\t\\r\\n]|&(?:Tab;|NewLine;|#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![a-fA-F0-9]);?))`;\n+export const regex_starts_with_whitespace_source = new RegExp(`^${whitespace_source}+`);\n+export const regex_ends_with_whitespace_source = new RegExp(`${whitespace_source}+$`);\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js\nnew file mode 100644\nindex 00000000..43ce037f\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js\n@@ -0,0 +1,15 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\ttest({ assert, target }) {\n+\t\tconst [output] = target.querySelectorAll('output');\n+\t\tconst spans = output.querySelectorAll('span');\n+\t\tassert.equal(spans[0].textContent, 'Hello,');\n+\t\tassert.equal(spans[1].textContent, 'A');\n+\t\tassert.equal(spans[2].textContent, 'A');\n+\t\tassert.equal(spans[3].textContent, 'ŅBȅ');\n+\t\tassert.equal(spans[4].textContent, '\\u00a0C\\u00a0');\n+\t\tassert.equal(spans[5].textContent, 'A B C');\n+\t\tassert.equal(output.querySelector('style').textContent, '  .example { color: red; }  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte\nnew file mode 100644\nindex 00000000..446245f6\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte\n@@ -0,0 +1 @@\n+<output><span>&#32;Hello,&#32;</span><span>&#00032;&#x00020;A&Tab;&NewLine;</span><span>&#32 A&#x20</span><span>&#325;B&#x205;</span><span>&nbsp;C&nbsp;</span><span>A&#32;<b>B</b>&#x20;C</span><style>  .example { color: red; }  </style></output>\n",
       "failureDir": "failures/full/svelte-html-entity-whitespace-trim-trial-1"
     },
     {
@@ -264,17 +270,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 58784,
+        "wallTimeMs": 80393,
         "turns": 1,
         "usage": {
-          "inputTokens": 12971,
-          "cachedInputTokens": 195023,
+          "inputTokens": 23608,
+          "cachedInputTokens": 281550,
           "cacheCreationTokens": 0,
-          "outputTokens": 1281,
-          "totalTokens": 209275,
-          "cacheHitRate": 0.9376
+          "outputTokens": 1468,
+          "totalTokens": 306626,
+          "cacheHitRate": 0.9226
         },
-        "costUsd": 0.053402,
+        "costUsd": 0.079384,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -284,10 +290,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 6834,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/full-svelte-css-invalid-escape-t1-sg4p8a\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:06:10\n\u001b[2m   Duration \u001b[22m 3.00s\u001b[2m (transform 1.76s, setup 0ms, import 2.23s, tests 139ms, environment 511ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/full-svelte-css-invalid-escape-t1-sg4p8a\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:06:13\n\u001b[2m   Duration \u001b[22m 1.03s\u001b[2m (transform 595ms, setup 0ms, import 823ms, tests 13ms, environment 0ms)\u001b[22m"
+        "wallTimeMs": 12399,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:16:58\n\u001b[2m   Duration \u001b[22m 6.06s\u001b[2m (transform 3.92s, setup 0ms, import 4.85s, tests 185ms, environment 733ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:17:06\n\u001b[2m   Duration \u001b[22m 3.16s\u001b[2m (transform 2.18s, setup 0ms, import 2.85s, tests 27ms, environment 0ms)\u001b[22m"
       },
-      "diffStat": ".changeset/fix-css-invalid-unicode-escapes.md      |  5 +++++\n .../src/compiler/phases/1-parse/read/style.js      |  8 ++++++-\n packages/svelte/tests/css-parse.test.ts            | 25 ++++++++++++++++++++++\n 3 files changed, 37 insertions(+), 1 deletion(-)",
+      "diffStat": ".changeset/soft-escapes-replace.md                 |  5 +++++\n .../src/compiler/phases/1-parse/read/style.js      |  8 +++++++-\n packages/svelte/tests/css-parse.test.ts            | 23 ++++++++++++++++++++++\n 3 files changed, 35 insertions(+), 1 deletion(-)",
       "gitDiff": ""
     },
     {
@@ -303,17 +309,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 122842,
+        "wallTimeMs": 111069,
         "turns": 1,
         "usage": {
-          "inputTokens": 17577,
-          "cachedInputTokens": 439311,
+          "inputTokens": 24770,
+          "cachedInputTokens": 496711,
           "cacheCreationTokens": 0,
-          "outputTokens": 2101,
-          "totalTokens": 458989,
-          "cacheHitRate": 0.9615
+          "outputTokens": 2131,
+          "totalTokens": 523612,
+          "cacheHitRate": 0.9525
         },
-        "costUsd": 0.097895,
+        "costUsd": 0.114361,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -323,10 +329,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 6112,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-security-policy-svelte-keyframes-whitespace-t1-zk0aor\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:07:43\n\u001b[2m   Duration \u001b[22m 5.47s\u001b[2m (transform 3.25s, setup 0ms, import 4.24s, tests 81ms, environment 954ms)\u001b[22m"
+        "wallTimeMs": 7859,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (199)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:18:12\n\u001b[2m   Duration \u001b[22m 6.47s\u001b[2m (transform 4.51s, setup 0ms, import 5.48s, tests 181ms, environment 557ms)\u001b[22m"
       },
-      "diffStat": ".changeset/fix-keyframes-whitespace.md                       | 5 +++++\n packages/svelte/src/compiler/phases/3-transform/css/index.js | 6 ++----\n 2 files changed, 7 insertions(+), 4 deletions(-)",
+      "diffStat": ".changeset/fix-keyframes-whitespace.md             |  5 ++++\n .../src/compiler/phases/3-transform/css/index.js   |  6 ++---\n .../keyframes-whitespace-regression/expected.css   | 26 +++++++++++++++++++\n .../keyframes-whitespace-regression/input.svelte   | 30 ++++++++++++++++++++++\n 4 files changed, 63 insertions(+), 4 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -342,17 +348,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 123850,
+        "wallTimeMs": 172563,
         "turns": 1,
         "usage": {
-          "inputTokens": 18179,
-          "cachedInputTokens": 447692,
+          "inputTokens": 29072,
+          "cachedInputTokens": 758308,
           "cacheCreationTokens": 0,
-          "outputTokens": 2845,
-          "totalTokens": 468716,
-          "cacheHitRate": 0.961
+          "outputTokens": 3327,
+          "totalTokens": 790707,
+          "cacheHitRate": 0.9631
         },
-        "costUsd": 0.107135,
+        "costUsd": 0.164399,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -362,12 +368,12 @@
         "passed": false,
         "exitCode": 1,
         "timedOut": false,
-        "wallTimeMs": 7664,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-security-policy-svelte-html-entity-whitespace-trim-t1-03cabr\u001b[39m\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 121\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 95\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 23\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:08:41\n\u001b[2m   Duration \u001b[22m 6.73s\u001b[2m (transform 23.23s, setup 0ms, import 28.57s, tests 121ms, environment 2.88s)\u001b[22m",
+        "wallTimeMs": 3329,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 51\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 43\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 7\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:20:29\n\u001b[2m   Duration \u001b[22m 2.90s\u001b[2m (transform 9.78s, setup 0ms, import 12.34s, tests 51ms, environment 1.30s)\u001b[22m",
         "failedCommand": "set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts"
       },
-      "diffStat": ".changeset/fix-entity-whitespace.md                         |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js    |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js    | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js             |  5 +++++\n .../samples/entity-whitespace-normalization/_config.js      | 13 +++++++++++++\n .../samples/entity-whitespace-normalization/main.svelte     |  8 ++++++++\n 6 files changed, 39 insertions(+), 6 deletions(-)",
-      "gitDiff": "diff --git a/.changeset/fix-entity-whitespace.md b/.changeset/fix-entity-whitespace.md\nnew file mode 100644\nindex 00000000..f901d704\n--- /dev/null\n+++ b/.changeset/fix-entity-whitespace.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: normalize character references for whitespace in client templates and preserve style text\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..9c6185de 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_raw_whitespaces,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_raw_whitespaces\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_raw_whitespaces, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_raw_whitespaces, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_raw_whitespaces,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_raw_whitespaces, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..94689562 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,11 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// Numeric references must consume the entire number, even when the semicolon is omitted.\n+const raw_whitespace =\n+\t'(?:[ \\t\\r\\n]|&(?:Tab;|NewLine;|#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?))';\n+export const regex_starts_with_raw_whitespaces = new RegExp(`^${raw_whitespace}+`);\n+export const regex_ends_with_raw_whitespaces = new RegExp(`${raw_whitespace}+$`);\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/entity-whitespace-normalization/_config.js b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-normalization/_config.js\nnew file mode 100644\nindex 00000000..9e7db73d\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-normalization/_config.js\n@@ -0,0 +1,13 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\ttest({ assert, target }) {\n+\t\tconst spans = target.querySelectorAll('span');\n+\t\tassert.deepEqual(\n+\t\t\tArray.from(spans, (span) => span.textContent),\n+\t\t\t['Hello,', 'Hello', 'Hello', 'Hello', '\\u00a0Hello\\u00a0', 'ŅHelloȅ']\n+\t\t);\n+\t\tassert.equal(target.querySelector('div').textContent, 'before middle after');\n+\t\tassert.equal(target.querySelector('style').textContent, '  .example { color: red; }  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/entity-whitespace-normalization/main.svelte b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-normalization/main.svelte\nnew file mode 100644\nindex 00000000..92789538\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-normalization/main.svelte\n@@ -0,0 +1,8 @@\n+<span>&#32;Hello,&#32;</span>\n+<span>&#x00020;Hello&#00032;</span>\n+<span>&Tab;&NewLine;Hello&#9;&#13;</span>\n+<span>&#32Hello&#x20</span>\n+<span>&nbsp;Hello&nbsp;</span>\n+<span>&#325;Hello&#x205;</span>\n+<div>before&#32;<b>middle</b>&Tab;after</div>\n+<section><style>  .example { color: red; }  </style></section>\n",
+      "diffStat": ".changeset/fix-entity-whitespace.md                        |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js   |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js   | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js            |  5 +++++\n .../samples/entity-whitespace-trim/_config.js              | 14 ++++++++++++++\n .../samples/entity-whitespace-trim/main.svelte             |  9 +++++++++\n 6 files changed, 41 insertions(+), 6 deletions(-)",
+      "gitDiff": "diff --git a/.changeset/fix-entity-whitespace.md b/.changeset/fix-entity-whitespace.md\nnew file mode 100644\nindex 00000000..55f5dbb2\n--- /dev/null\n+++ b/.changeset/fix-entity-whitespace.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: normalize whitespace character references consistently in client templates\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..1b033ccd 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_whitespaces_raw,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_whitespaces_raw\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces_raw, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces_raw, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_whitespaces_raw,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces_raw, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..5103f410 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -2,6 +2,11 @@ export const regex_whitespaces = /\\s+/;\n export const regex_starts_with_newline = /^\\r?\\n/;\n export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n+// Raw text may encode the same whitespace as HTML character references.\n+export const regex_starts_with_whitespaces_raw =\n+\t/^(?:[ \\t\\r\\n]|&#0*(?:9|10|13|32)(?![0-9]);?|&#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?|&(?:Tab|NewLine);)+/;\n+export const regex_ends_with_whitespaces_raw =\n+\t/(?:[ \\t\\r\\n]|&#0*(?:9|10|13|32)(?![0-9]);?|&#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?|&(?:Tab|NewLine);)+$/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/_config.js b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/_config.js\nnew file mode 100644\nindex 00000000..66411e01\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/_config.js\n@@ -0,0 +1,14 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\ttest({ assert, target }) {\n+\t\tconst spans = target.querySelectorAll('span');\n+\t\tassert.equal(spans[0].textContent, 'Hello,');\n+\t\tassert.equal(spans[1].textContent, 'Hello');\n+\t\tassert.equal(spans[2].textContent, 'Hello');\n+\t\tassert.equal(spans[3].textContent, 'ŅHelloȅ');\n+\t\tassert.equal(spans[4].textContent, '\\u00a0Hello\\u00a0');\n+\t\tassert.equal(target.querySelector('div')?.textContent, 'A B C');\n+\t\tassert.equal(target.querySelector('style')?.textContent, '  /* &#32; remains literal */  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/main.svelte b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/main.svelte\nnew file mode 100644\nindex 00000000..87079b8a\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/main.svelte\n@@ -0,0 +1,9 @@\n+<output>\n+\t<span>&#32;Hello,&#32;</span>\n+\t<span>&#00032;&#x00020;&Tab;&NewLine;Hello&#9;&#10;&#13;&#xD;</span>\n+\t<span>&#32 Hello&#x20</span>\n+\t<span>&#325;Hello&#x205;</span>\n+\t<span>&nbsp;Hello&nbsp;</span>\n+\t<div>A&#32;&#x20;<b>B</b>&Tab;&NewLine;C</div>\n+\t<style>  /* &#32; remains literal */  </style>\n+</output>\n",
       "failureDir": "failures/without-security-policy/svelte-html-entity-whitespace-trim-trial-1"
     },
     {
@@ -383,17 +389,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 60231,
+        "wallTimeMs": 50030,
         "turns": 1,
         "usage": {
-          "inputTokens": 13294,
-          "cachedInputTokens": 147665,
+          "inputTokens": 20637,
+          "cachedInputTokens": 137600,
           "cacheCreationTokens": 0,
-          "outputTokens": 1195,
-          "totalTokens": 162154,
-          "cacheHitRate": 0.9174
+          "outputTokens": 1109,
+          "totalTokens": 159346,
+          "cacheHitRate": 0.8696
         },
-        "costUsd": 0.047026,
+        "costUsd": 0.054086,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -403,10 +409,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 17019,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-security-policy-svelte-css-invalid-escape-t1-enkdh2\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:09:03\n\u001b[2m   Duration \u001b[22m 5.67s\u001b[2m (transform 3.15s, setup 0ms, import 3.91s, tests 175ms, environment 1.27s)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-security-policy-svelte-css-invalid-escape-t1-enkdh2\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:09:09\n\u001b[2m   Duration \u001b[22m 8.91s\u001b[2m (transform 7.73s, setup 0ms, import 8.57s, tests 17ms, environment 0ms)\u001b[22m"
+        "wallTimeMs": 9112,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:19:28\n\u001b[2m   Duration \u001b[22m 4.37s\u001b[2m (transform 2.51s, setup 0ms, import 3.18s, tests 149ms, environment 767ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:19:33\n\u001b[2m   Duration \u001b[22m 2.90s\u001b[2m (transform 2.11s, setup 0ms, import 2.70s, tests 17ms, environment 0ms)\u001b[22m"
       },
-      "diffStat": ".changeset/css-invalid-unicode-escapes.md              |  5 +++++\n .../svelte/src/compiler/phases/1-parse/read/style.js   |  8 +++++++-\n packages/svelte/tests/css-parse.test.ts                | 18 ++++++++++++++++++\n 3 files changed, 30 insertions(+), 1 deletion(-)",
+      "diffStat": ".changeset/fix-css-unicode-escapes.md              |  5 +++++\n .../src/compiler/phases/1-parse/read/style.js      |  8 ++++++-\n packages/svelte/tests/css-parse.test.ts            | 25 ++++++++++++++++++++++\n 3 files changed, 37 insertions(+), 1 deletion(-)",
       "gitDiff": ""
     },
     {
@@ -422,17 +428,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 98267,
+        "wallTimeMs": 53982,
         "turns": 1,
         "usage": {
-          "inputTokens": 16153,
-          "cachedInputTokens": 360554,
+          "inputTokens": 23457,
+          "cachedInputTokens": 236601,
           "cacheCreationTokens": 0,
-          "outputTokens": 2052,
-          "totalTokens": 378759,
-          "cacheHitRate": 0.9571
+          "outputTokens": 1615,
+          "totalTokens": 261673,
+          "cacheHitRate": 0.9098
         },
-        "costUsd": 0.08578,
+        "costUsd": 0.075046,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -442,10 +448,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 7251,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-quick-reference-svelte-keyframes-whitespace-t1-j868ce\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:10:44\n\u001b[2m   Duration \u001b[22m 5.81s\u001b[2m (transform 3.58s, setup 0ms, import 4.53s, tests 215ms, environment 845ms)\u001b[22m"
+        "wallTimeMs": 1647,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:20:46\n\u001b[2m   Duration \u001b[22m 1.29s\u001b[2m (transform 730ms, setup 0ms, import 986ms, tests 55ms, environment 175ms)\u001b[22m"
       },
-      "diffStat": "packages/svelte/src/compiler/phases/3-transform/css/index.js | 8 ++++----\n 1 file changed, 4 insertions(+), 4 deletions(-)",
+      "diffStat": "packages/svelte/src/compiler/phases/3-transform/css/index.js | 6 ++----\n 1 file changed, 2 insertions(+), 4 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -461,17 +467,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 102621,
+        "wallTimeMs": 106955,
         "turns": 1,
         "usage": {
-          "inputTokens": 15719,
-          "cachedInputTokens": 392856,
+          "inputTokens": 26166,
+          "cachedInputTokens": 469829,
           "cacheCreationTokens": 0,
-          "outputTokens": 2308,
-          "totalTokens": 410883,
-          "cacheHitRate": 0.9615
+          "outputTokens": 2655,
+          "totalTokens": 498650,
+          "cacheHitRate": 0.9472
         },
-        "costUsd": 0.091836,
+        "costUsd": 0.117986,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -481,12 +487,12 @@
         "passed": false,
         "exitCode": 1,
         "timedOut": false,
-        "wallTimeMs": 10118,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-quick-reference-svelte-html-entity-whitespace-trim-t1-dyw1zp\u001b[39m\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 162\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 120\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 39\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:11:15\n\u001b[2m   Duration \u001b[22m 9.06s\u001b[2m (transform 32.00s, setup 0ms, import 38.50s, tests 162ms, environment 4.31s)\u001b[22m",
+        "wallTimeMs": 3625,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 50\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 42\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 7\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:22:27\n\u001b[2m   Duration \u001b[22m 3.14s\u001b[2m (transform 10.52s, setup 0ms, import 13.15s, tests 50ms, environment 1.76s)\u001b[22m",
         "failedCommand": "set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts"
       },
-      "diffStat": ".../phases/3-transform/client/visitors/RegularElement.js    |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js    | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js             |  4 ++++\n .../samples/whitespace-character-references/_config.js      | 13 +++++++++++++\n .../samples/whitespace-character-references/main.svelte     |  1 +\n 5 files changed, 26 insertions(+), 6 deletions(-)",
-      "gitDiff": "diff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..1b033ccd 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_whitespaces_raw,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_whitespaces_raw\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces_raw, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces_raw, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_whitespaces_raw,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces_raw, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..9204d1d8 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,10 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// Match the source forms of the whitespace matched by the decoded text patterns above.\n+const whitespace_source = '(?:[ \\\\t\\\\r\\\\n]|&#0*(?:9|10|13|32)(?![0-9]);?|&#[xX]0*(?:9|[aAdD]|20)(?![a-fA-F0-9]);?|&(?:Tab|NewLine);)';\n+export const regex_starts_with_whitespaces_raw = new RegExp(`^${whitespace_source}+`);\n+export const regex_ends_with_whitespaces_raw = new RegExp(`${whitespace_source}+$`);\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js\nnew file mode 100644\nindex 00000000..acb72829\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js\n@@ -0,0 +1,13 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\ttest({ assert, target }) {\n+\t\tconst [output] = target.querySelectorAll('output');\n+\t\tconst spans = output.querySelectorAll('span');\n+\t\tassert.equal(spans[0].textContent, 'Hello,');\n+\t\tassert.equal(spans[1].textContent, 'Hi');\n+\t\tassert.equal(spans[2].textContent, 'ŅȊ\\u00a0');\n+\t\tassert.equal(spans[3].textContent, 'left middle right');\n+\t\tassert.equal(output.querySelector('style').textContent, '  .example { color: red; }  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte\nnew file mode 100644\nindex 00000000..070e25f0\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte\n@@ -0,0 +1 @@\n+<output><span>&#32;Hello,&#32;</span><span>&#00032&#x00020;Hi&Tab;&NewLine;</span><span>&#325;&#x20a;&nbsp;</span><span>left&#32;<b>middle</b>&#x20;right</span><style>  .example { color: red; }  </style></output>\n",
+      "diffStat": ".../phases/3-transform/client/visitors/RegularElement.js     |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js     | 10 ++++++----\n packages/svelte/src/compiler/phases/patterns.js              |  5 +++++\n .../samples/whitespace-character-references/_config.js       | 12 ++++++++++++\n .../samples/whitespace-character-references/main.svelte      | 11 +++++++++++\n 5 files changed, 35 insertions(+), 5 deletions(-)",
+      "gitDiff": "diff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..007a07c6 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -2,8 +2,10 @@\n /** @import { AST, Binding, Namespace, ValidatedCompileOptions } from '#compiler' */\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n+\tregex_ends_with_raw_whitespaces,\n \tregex_ends_with_whitespaces,\n \tregex_not_whitespace,\n+\tregex_starts_with_raw_whitespaces,\n \tregex_starts_with_whitespaces\n } from '../patterns.js';\n import * as e from '../../errors.js';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_raw_whitespaces, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_raw_whitespaces, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_raw_whitespaces,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_raw_whitespaces, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..c673f219 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,11 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// Raw template text can encode these same whitespace characters as HTML references.\n+export const regex_starts_with_raw_whitespaces =\n+\t/^(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?|Tab;|NewLine;))+/;\n+export const regex_ends_with_raw_whitespaces =\n+\t/(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?|Tab;|NewLine;))+$/;\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js\nnew file mode 100644\nindex 00000000..81b4251b\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/_config.js\n@@ -0,0 +1,12 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\ttest({ assert, target }) {\n+\t\tconst spans = target.querySelectorAll('span');\n+\t\tassert.deepEqual(\n+\t\t\tArray.from(spans, (span) => span.textContent),\n+\t\t\t['Hello,', 'Hello', 'Hello', 'ŅHelloȅ', '\\u00a0Hello\\u00a0', 'A B C', 'A 1 B']\n+\t\t);\n+\t\tassert.equal(target.querySelector('style').textContent, '  /* keep &#32; */\\n  b { color: red; }  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte\nnew file mode 100644\nindex 00000000..415a1304\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-character-references/main.svelte\n@@ -0,0 +1,11 @@\n+<output>\n+\t<span>&#32;Hello,&#x20;</span>\n+\t<span>&#0009;&#x000A;&Tab;&NewLine;Hello&#13;&#xD;</span>\n+\t<span>&#32 Hello&#x20</span>\n+\t<span>&#325;Hello&#x205;</span>\n+\t<span>&nbsp;Hello&nbsp;</span>\n+\t<span>A&#32;&#x20;<b>B</b>&Tab;&NewLine;C</span>\n+\t<span>A&#32;{1}&#32;B</span>\n+\t<div><style>  /* keep &#32; */\n+  b { color: red; }  </style></div>\n+</output>\n",
       "failureDir": "failures/without-quick-reference/svelte-html-entity-whitespace-trim-trial-1"
     },
     {
@@ -494,41 +500,39 @@
       "taskId": "svelte-css-invalid-escape",
       "trial": 1,
       "agent": "codex",
-      "passed": false,
+      "passed": true,
       "expectedSkills": [],
       "triggeredSkills": [],
       "anySkillTriggered": false,
       "expectedSkillMatched": null,
       "adapter": {
         "exitCode": 0,
-        "timedOut": true,
-        "wallTimeMs": 240032,
+        "timedOut": false,
+        "wallTimeMs": 38856,
         "turns": 1,
         "usage": {
-          "inputTokens": 0,
-          "cachedInputTokens": 0,
+          "inputTokens": 23213,
+          "cachedInputTokens": 87529,
           "cacheCreationTokens": 0,
-          "outputTokens": 0,
-          "totalTokens": 0,
-          "cacheHitRate": 0
+          "outputTokens": 1176,
+          "totalTokens": 111918,
+          "cacheHitRate": 0.7904
         },
-        "costUsd": 0,
+        "costUsd": 0.051717,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
         "stderr": "Reading additional input from stdin...\n"
       },
       "verify": {
-        "passed": false,
-        "exitCode": 1,
+        "passed": true,
+        "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 7424,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-quick-reference-svelte-css-invalid-escape-t1-3ns5th\u001b[39m\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[42m svelte \u001b[49m\u001b[39m packages/svelte/tests/css/test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m | \u001b[22m\u001b[31m1 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 27\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m invalid-escape-sequences\u001b[39m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 1 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m svelte \u001b[49m\u001b[39m packages/svelte/tests/css/test.ts\u001b[2m > \u001b[22minvalid-escape-sequences\n\u001b[31m\u001b[1mRangeError\u001b[22m: Invalid code point 16777215\u001b[39m\n\u001b[36m \u001b[2m❯\u001b[22m read_identifier packages/svelte/src/compiler/phases/1-parse/read/style.js:\u001b[2m625:30\u001b[22m\u001b[39m\n    \u001b[90m623|\u001b[39m    \u001b[35mconst\u001b[39m sequence \u001b[33m=\u001b[39m parser\u001b[33m.\u001b[39m\u001b[34mmatch_regex\u001b[39m(\u001b[33mREGEX_UNICODE_SEQUENCE\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m624|\u001b[39m    \u001b[35mif\u001b[39m (sequence) {\n    \u001b[90m625|\u001b[39m     const character = String.fromCodePoint(parseInt(sequence.slice(1),…\n    \u001b[90m   |\u001b[39m                              \u001b[31m^\u001b[39m\n    \u001b[90m626|\u001b[39m     identifier \u001b[33m+=\u001b[39m character \u001b[33m===\u001b[39m \u001b[32m'\\\\'\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'\\\\\\\\'\u001b[39m \u001b[33m:\u001b[39m character\u001b[33m;\u001b[39m\n    \u001b[90m627|\u001b[39m     parser\u001b[33m.\u001b[39mindex \u001b[33m+=\u001b[39m sequence\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m read_selector packages/svelte/src/compiler/phases/1-parse/read/style.js:\u001b[2m234:11\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m read_selector_list packages/svelte/src/compiler/phases/1-parse/read/style.js:\u001b[2m141:17\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m read_rule packages/svelte/src/compiler/phases/1-parse/read/style.js:\u001b[2m114:12\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m read_body packages/svelte/src/compiler/phases/1-parse/read/style.js:\u001b[2m65:18\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m read_style packages/svelte/src/compiler/phases/1-parse/read/style.js:\u001b[2m30:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m element packages/svelte/src/compiler/phases/1-parse/state/element.js:\u001b[2m370:30\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m new Parser packages/svelte/src/compiler/phases/1-parse/index.js:\u001b[2m126:12\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m parse packages/svelte/src/compiler/phases/1-parse/index.js:\u001b[2m385:17\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m compile packages/svelte/src/compiler/index.js:\u001b[2m51:21\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m compile_directory packages/svelte/tests/helpers.js:\u001b[2m138:28\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/css/test.ts:\u001b[2m55:8\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/suite.ts:\u001b[2m48:51\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:15:10\n\u001b[2m   Duration \u001b[22m 5.36s\u001b[2m (transform 3.20s, setup 0ms, import 4.09s, tests 27ms, environment 950ms)\u001b[22m",
-        "failedCommand": "set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts"
+        "wallTimeMs": 11996,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:21:34\n\u001b[2m   Duration \u001b[22m 5.01s\u001b[2m (transform 2.95s, setup 0ms, import 3.50s, tests 128ms, environment 1.26s)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:21:40\n\u001b[2m   Duration \u001b[22m 4.05s\u001b[2m (transform 3.02s, setup 0ms, import 3.88s, tests 11ms, environment 0ms)\u001b[22m"
       },
-      "diffStat": "",
-      "gitDiff": "",
-      "failureDir": "failures/without-quick-reference/svelte-css-invalid-escape-trial-1"
+      "diffStat": ".../svelte/src/compiler/phases/1-parse/read/style.js  |  6 +++++-\n packages/svelte/tests/css-parse.test.ts               | 19 +++++++++++++++++++\n 2 files changed, 24 insertions(+), 1 deletion(-)",
+      "gitDiff": ""
     },
     {
       "armId": "without-tests",
@@ -543,17 +547,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 44307,
+        "wallTimeMs": 38641,
         "turns": 1,
         "usage": {
-          "inputTokens": 10785,
-          "cachedInputTokens": 185604,
+          "inputTokens": 20712,
+          "cachedInputTokens": 145339,
           "cacheCreationTokens": 0,
-          "outputTokens": 994,
-          "totalTokens": 197383,
-          "cacheHitRate": 0.9451
+          "outputTokens": 1157,
+          "totalTokens": 167208,
+          "cacheHitRate": 0.8753
         },
-        "costUsd": 0.046622,
+        "costUsd": 0.055627,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -563,10 +567,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 2183,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-tests-svelte-keyframes-whitespace-t1-ijf1z9\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:12:25\n\u001b[2m   Duration \u001b[22m 1.71s\u001b[2m (transform 971ms, setup 0ms, import 1.29s, tests 77ms, environment 241ms)\u001b[22m"
+        "wallTimeMs": 4232,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:22:40\n\u001b[2m   Duration \u001b[22m 3.52s\u001b[2m (transform 2.28s, setup 0ms, import 2.93s, tests 176ms, environment 315ms)\u001b[22m"
       },
-      "diffStat": ".changeset/fix-keyframe-whitespace.md                        | 5 +++++\n packages/svelte/src/compiler/phases/3-transform/css/index.js | 6 ++----\n 2 files changed, 7 insertions(+), 4 deletions(-)",
+      "diffStat": ".changeset/fix-keyframes-whitespace.md                       | 5 +++++\n packages/svelte/src/compiler/phases/3-transform/css/index.js | 8 ++++----\n 2 files changed, 9 insertions(+), 4 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -582,17 +586,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 99092,
+        "wallTimeMs": 68322,
         "turns": 1,
         "usage": {
-          "inputTokens": 19690,
-          "cachedInputTokens": 379382,
+          "inputTokens": 24553,
+          "cachedInputTokens": 290782,
           "cacheCreationTokens": 0,
-          "outputTokens": 2755,
-          "totalTokens": 401827,
-          "cacheHitRate": 0.9507
+          "outputTokens": 2130,
+          "totalTokens": 317465,
+          "cacheHitRate": 0.9221
         },
-        "costUsd": 0.099585,
+        "costUsd": 0.088339,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -602,12 +606,12 @@
         "passed": false,
         "exitCode": 1,
         "timedOut": false,
-        "wallTimeMs": 9529,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-tests-svelte-html-entity-whitespace-trim-t1-brnimg\u001b[39m\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 120\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 103\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 14\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:14:21\n\u001b[2m   Duration \u001b[22m 7.78s\u001b[2m (transform 26.98s, setup 0ms, import 33.03s, tests 120ms, environment 3.72s)\u001b[22m",
+        "wallTimeMs": 5351,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 62\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 48\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:23:47\n\u001b[2m   Duration \u001b[22m 4.76s\u001b[2m (transform 16.10s, setup 0ms, import 19.64s, tests 62ms, environment 2.99s)\u001b[22m",
         "failedCommand": "set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts"
       },
-      "diffStat": ".changeset/fix-encoded-whitespace.md                         |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js     |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js     | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js              |  5 +++++\n 4 files changed, 18 insertions(+), 6 deletions(-)",
-      "gitDiff": "diff --git a/.changeset/fix-encoded-whitespace.md b/.changeset/fix-encoded-whitespace.md\nnew file mode 100644\nindex 00000000..935fad57\n--- /dev/null\n+++ b/.changeset/fix-encoded-whitespace.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: normalize whitespace character references in client templates and preserve style text\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..1b033ccd 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_whitespaces_raw,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_whitespaces_raw\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces_raw, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces_raw, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_whitespaces_raw,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces_raw, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..c649e1d7 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,11 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// Text node raw values retain character references while data contains their decoded values.\n+export const regex_starts_with_whitespaces_raw =\n+\t/^(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aA]|[dD]|20)(?![\\da-fA-F]);?|Tab;|NewLine;))+/;\n+export const regex_ends_with_whitespaces_raw =\n+\t/(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aA]|[dD]|20)(?![\\da-fA-F]);?|Tab;|NewLine;))+$/;\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\n",
+      "diffStat": ".changeset/fix-entity-whitespace.md                          |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js     |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js     | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js              |  5 +++++\n 4 files changed, 18 insertions(+), 6 deletions(-)",
+      "gitDiff": "diff --git a/.changeset/fix-entity-whitespace.md b/.changeset/fix-entity-whitespace.md\nnew file mode 100644\nindex 00000000..07984b17\n--- /dev/null\n+++ b/.changeset/fix-entity-whitespace.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: normalize whitespace character references in client templates and preserve style contents\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..9c6185de 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_raw_whitespaces,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_raw_whitespaces\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_raw_whitespaces, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_raw_whitespaces, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_raw_whitespaces,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_raw_whitespaces, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..69c1c5ab 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,11 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// Character references in raw text must correspond to the whitespace in decoded text.\n+const raw_whitespace =\n+\t'(?:[ \\\\t\\\\r\\\\n]|&#0*(?:9|10|13|32)(?![0-9]);?|&#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?|&(?:Tab|NewLine);)';\n+export const regex_starts_with_raw_whitespaces = new RegExp(`^${raw_whitespace}+`);\n+export const regex_ends_with_raw_whitespaces = new RegExp(`${raw_whitespace}+$`);\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\n",
       "failureDir": "failures/without-tests/svelte-html-entity-whitespace-trim-trial-1"
     },
     {
@@ -623,17 +627,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 29788,
+        "wallTimeMs": 24221,
         "turns": 1,
         "usage": {
-          "inputTokens": 8938,
-          "cachedInputTokens": 93524,
+          "inputTokens": 18859,
+          "cachedInputTokens": 68833,
           "cacheCreationTokens": 0,
-          "outputTokens": 714,
-          "totalTokens": 103176,
-          "cacheHitRate": 0.9128
+          "outputTokens": 676,
+          "totalTokens": 88368,
+          "cacheHitRate": 0.7849
         },
-        "costUsd": 0.030003,
+        "costUsd": 0.038938,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -643,10 +647,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 22831,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-tests-svelte-css-invalid-escape-t1-le506v\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:15:10\n\u001b[2m   Duration \u001b[22m 5.78s\u001b[2m (transform 3.58s, setup 0ms, import 4.43s, tests 228ms, environment 827ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-tests-svelte-css-invalid-escape-t1-le506v\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:15:18\n\u001b[2m   Duration \u001b[22m 3.99s\u001b[2m (transform 2.96s, setup 0ms, import 3.65s, tests 14ms, environment 0ms)\u001b[22m"
+        "wallTimeMs": 5282,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:23:17\n\u001b[2m   Duration \u001b[22m 2.78s\u001b[2m (transform 1.63s, setup 0ms, import 2.05s, tests 64ms, environment 552ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:23:20\n\u001b[2m   Duration \u001b[22m 817ms\u001b[2m (transform 537ms, setup 0ms, import 730ms, tests 6ms, environment 0ms)\u001b[22m"
       },
-      "diffStat": ".changeset/fix-css-invalid-escapes.md                     | 5 +++++\n packages/svelte/src/compiler/phases/1-parse/read/style.js | 6 +++++-\n 2 files changed, 10 insertions(+), 1 deletion(-)",
+      "diffStat": ".changeset/css-invalid-unicode-escape.md                  | 5 +++++\n packages/svelte/src/compiler/phases/1-parse/read/style.js | 6 +++++-\n 2 files changed, 10 insertions(+), 1 deletion(-)",
       "gitDiff": ""
     },
     {
@@ -662,17 +666,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 90995,
+        "wallTimeMs": 66733,
         "turns": 1,
         "usage": {
-          "inputTokens": 18055,
-          "cachedInputTokens": 393444,
+          "inputTokens": 26014,
+          "cachedInputTokens": 310069,
           "cacheCreationTokens": 0,
-          "outputTokens": 2194,
-          "totalTokens": 413693,
-          "cacheHitRate": 0.9561
+          "outputTokens": 1854,
+          "totalTokens": 337937,
+          "cacheHitRate": 0.9226
         },
-        "costUsd": 0.093689,
+        "costUsd": 0.089816,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -682,10 +686,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 4590,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-pull-requests-svelte-keyframes-whitespace-t1-rvy9wz\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:17:18\n\u001b[2m   Duration \u001b[22m 3.63s\u001b[2m (transform 2.01s, setup 0ms, import 2.58s, tests 176ms, environment 688ms)\u001b[22m"
+        "wallTimeMs": 5138,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:24:41\n\u001b[2m   Duration \u001b[22m 4.47s\u001b[2m (transform 2.97s, setup 0ms, import 3.73s, tests 131ms, environment 485ms)\u001b[22m"
       },
-      "diffStat": ".changeset/quiet-keyframes-whitespace.md                     | 5 +++++\n packages/svelte/src/compiler/phases/3-transform/css/index.js | 6 ++----\n 2 files changed, 7 insertions(+), 4 deletions(-)",
+      "diffStat": ".changeset/fix-keyframes-whitespace.md                       | 5 +++++\n packages/svelte/src/compiler/phases/3-transform/css/index.js | 6 ++----\n 2 files changed, 7 insertions(+), 4 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -701,17 +705,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 124583,
+        "wallTimeMs": 104819,
         "turns": 1,
         "usage": {
-          "inputTokens": 16785,
-          "cachedInputTokens": 487574,
+          "inputTokens": 27417,
+          "cachedInputTokens": 516783,
           "cacheCreationTokens": 0,
-          "outputTokens": 3202,
-          "totalTokens": 507561,
-          "cacheHitRate": 0.9667
+          "outputTokens": 2707,
+          "totalTokens": 546907,
+          "cacheHitRate": 0.9496
         },
-        "costUsd": 0.113948,
+        "costUsd": 0.125939,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -721,12 +725,12 @@
         "passed": false,
         "exitCode": 1,
         "timedOut": false,
-        "wallTimeMs": 11510,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-pull-requests-svelte-html-entity-whitespace-trim-t1-58hzfj\u001b[39m\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[33m 360\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[33m 320\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 37\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:17:55\n\u001b[2m   Duration \u001b[22m 10.55s\u001b[2m (transform 41.13s, setup 0ms, import 47.41s, tests 360ms, environment 2.81s)\u001b[22m",
+        "wallTimeMs": 9524,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 157\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 133\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:25:46\n\u001b[2m   Duration \u001b[22m 8.89s\u001b[2m (transform 34.14s, setup 0ms, import 40.42s, tests 157ms, environment 2.73s)\u001b[22m",
         "failedCommand": "set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts"
       },
-      "diffStat": ".changeset/quiet-entities-trim.md                         |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js  |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js  | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js           |  4 ++++\n .../samples/html-entity-whitespace/_config.js             | 15 +++++++++++++++\n .../samples/html-entity-whitespace/main.svelte            | 10 ++++++++++\n 6 files changed, 42 insertions(+), 6 deletions(-)",
-      "gitDiff": "diff --git a/.changeset/quiet-entities-trim.md b/.changeset/quiet-entities-trim.md\nnew file mode 100644\nindex 00000000..257372ce\n--- /dev/null\n+++ b/.changeset/quiet-entities-trim.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: trim whitespace character references consistently in client templates\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..9c6185de 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_raw_whitespaces,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_raw_whitespaces\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_raw_whitespaces, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_raw_whitespaces, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_raw_whitespaces,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_raw_whitespaces, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..29bfc5ee 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,10 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// Do not match a prefix of a longer numeric character reference without a semicolon.\n+const raw_whitespace = String.raw`(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?|Tab;|NewLine;))`;\n+export const regex_starts_with_raw_whitespaces = new RegExp(`^${raw_whitespace}+`);\n+export const regex_ends_with_raw_whitespaces = new RegExp(`${raw_whitespace}+$`);\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/html-entity-whitespace/_config.js b/packages/svelte/tests/runtime-runes/samples/html-entity-whitespace/_config.js\nnew file mode 100644\nindex 00000000..c0fb00e4\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/html-entity-whitespace/_config.js\n@@ -0,0 +1,15 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\ttest({ assert, target }) {\n+\t\tconst spans = target.querySelectorAll('span');\n+\t\tassert.equal(spans[0].textContent, 'Hello,');\n+\t\tassert.equal(spans[1].textContent, 'Hello');\n+\t\tassert.equal(spans[2].textContent, 'Hello');\n+\t\tassert.equal(spans[3].textContent, '\\u00a0Hello\\u00a0');\n+\t\tassert.equal(spans[4].textContent, 'ŅHelloȀ');\n+\t\tassert.equal(spans[5].textContent, 'before middle after');\n+\t\tassert.equal(spans[6].textContent, 'before 1 after');\n+\t\tassert.equal(target.querySelector('style')?.textContent, '  .example { color: red; }  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/html-entity-whitespace/main.svelte b/packages/svelte/tests/runtime-runes/samples/html-entity-whitespace/main.svelte\nnew file mode 100644\nindex 00000000..5927d221\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/html-entity-whitespace/main.svelte\n@@ -0,0 +1,10 @@\n+<output>\n+\t<span>&#32;Hello,&#32;</span>\n+\t<span>&#00032&#x00020;Hello&#X00020&#00032;</span>\n+\t<span>&Tab;&NewLine;&#9;&#10;&#13;Hello&#x9;&#xA;&#xD;&Tab;&NewLine;</span>\n+\t<span>&nbsp;Hello&nbsp;</span>\n+\t<span>&#325;Hello&#x200;</span>\n+\t<span>before&#32;<b>middle</b>&#x20;after</span>\n+\t<span>before&#32;{1}&#32;after</span>\n+\t<style>  .example { color: red; }  </style>\n+</output>\n",
+      "diffStat": ".changeset/fix-entity-whitespace.md                         |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js    |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js    | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js             |  6 ++++++\n .../runtime-runes/samples/entity-whitespace-trim/_config.js | 13 +++++++++++++\n .../samples/entity-whitespace-trim/main.svelte              | 10 ++++++++++\n 6 files changed, 42 insertions(+), 6 deletions(-)",
+      "gitDiff": "diff --git a/.changeset/fix-entity-whitespace.md b/.changeset/fix-entity-whitespace.md\nnew file mode 100644\nindex 00000000..e34998fe\n--- /dev/null\n+++ b/.changeset/fix-entity-whitespace.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: normalize whitespace character references in client templates\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..9c6185de 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_raw_whitespaces,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_raw_whitespaces\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_raw_whitespaces, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_raw_whitespaces, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_raw_whitespaces,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_raw_whitespaces, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..3d299b86 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -2,6 +2,12 @@ export const regex_whitespaces = /\\s+/;\n export const regex_starts_with_newline = /^\\r?\\n/;\n export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n+// Raw text may encode the same whitespace as character references. Numeric references\n+// can omit the semicolon, but must not consume the prefix of a longer code point.\n+export const regex_starts_with_raw_whitespaces =\n+\t/^(?:[ \\t\\r\\n]|&(?:Tab;|NewLine;|#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?))+/;\n+export const regex_ends_with_raw_whitespaces =\n+\t/(?:[ \\t\\r\\n]|&(?:Tab;|NewLine;|#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?))+$/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/_config.js b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/_config.js\nnew file mode 100644\nindex 00000000..6d452140\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/_config.js\n@@ -0,0 +1,13 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\ttest({ assert, target }) {\n+\t\tconst spans = target.querySelectorAll('span');\n+\t\tassert.deepEqual(\n+\t\t\tArray.from(spans, (span) => span.textContent),\n+\t\t\t['Hello,', 'Hi', 'Hi', 'Hi', '\\u00a0Hi\\u00a0', 'ŅHiȅ']\n+\t\t);\n+\t\tassert.equal(target.querySelector('div')?.textContent, 'A B C');\n+\t\tassert.equal(target.querySelector('style')?.textContent, '  a { color: red; }  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/main.svelte b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/main.svelte\nnew file mode 100644\nindex 00000000..e3cbac50\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/entity-whitespace-trim/main.svelte\n@@ -0,0 +1,10 @@\n+<output>\n+\t<span>&#32;Hello,&#32;</span>\n+\t<span>&#00032;Hi&#x00020;</span>\n+\t<span>&Tab;&NewLine;Hi&#9;&#10;&#13;</span>\n+\t<span>&#32 Hi&#x20 </span>\n+\t<span>&nbsp;Hi&nbsp;</span>\n+\t<span>&#325;Hi&#x205;</span>\n+\t<div><b>A</b>&#32;&#x20;B&#9;<b>C</b></div>\n+\t<style>  a { color: red; }  </style>\n+</output>\n",
       "failureDir": "failures/without-pull-requests/svelte-html-entity-whitespace-trim-trial-1"
     },
     {
@@ -742,17 +746,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 64024,
+        "wallTimeMs": 70009,
         "turns": 1,
         "usage": {
-          "inputTokens": 14224,
-          "cachedInputTokens": 223099,
+          "inputTokens": 24779,
+          "cachedInputTokens": 296254,
           "cacheCreationTokens": 0,
-          "outputTokens": 1464,
-          "totalTokens": 238787,
-          "cacheHitRate": 0.9401
+          "outputTokens": 1627,
+          "totalTokens": 322660,
+          "cacheHitRate": 0.9228
         },
-        "costUsd": 0.060307,
+        "costUsd": 0.084276,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -762,10 +766,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 8290,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-pull-requests-svelte-css-invalid-escape-t1-c4sj0h\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:18:45\n\u001b[2m   Duration \u001b[22m 3.15s\u001b[2m (transform 1.58s, setup 0ms, import 2.04s, tests 141ms, environment 752ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-pull-requests-svelte-css-invalid-escape-t1-c4sj0h\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:18:49\n\u001b[2m   Duration \u001b[22m 3.58s\u001b[2m (transform 2.67s, setup 0ms, import 3.39s, tests 13ms, environment 0ms)\u001b[22m"
+        "wallTimeMs": 5500,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:26:06\n\u001b[2m   Duration \u001b[22m 3.41s\u001b[2m (transform 2.13s, setup 0ms, import 2.63s, tests 105ms, environment 574ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:26:10\n\u001b[2m   Duration \u001b[22m 982ms\u001b[2m (transform 626ms, setup 0ms, import 849ms, tests 7ms, environment 0ms)\u001b[22m"
       },
-      "diffStat": ".changeset/tidy-css-escapes.md                      |  5 +++++\n .../src/compiler/phases/1-parse/read/style.js       |  8 +++++++-\n packages/svelte/tests/css-parse.test.ts             | 21 +++++++++++++++++++++\n 3 files changed, 33 insertions(+), 1 deletion(-)",
+      "diffStat": ".changeset/css-invalid-unicode-escapes.md          |  5 +++++\n .../src/compiler/phases/1-parse/read/style.js      |  8 ++++++-\n packages/svelte/tests/css-parse.test.ts            | 26 ++++++++++++++++++++++\n 3 files changed, 38 insertions(+), 1 deletion(-)",
       "gitDiff": ""
     },
     {
@@ -781,17 +785,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 97447,
+        "wallTimeMs": 65175,
         "turns": 1,
         "usage": {
-          "inputTokens": 16918,
-          "cachedInputTokens": 405806,
+          "inputTokens": 27664,
+          "cachedInputTokens": 296582,
           "cacheCreationTokens": 0,
-          "outputTokens": 1946,
-          "totalTokens": 424670,
-          "cacheHitRate": 0.96
+          "outputTokens": 1636,
+          "totalTokens": 325882,
+          "cacheHitRate": 0.9147
         },
-        "costUsd": 0.091333,
+        "costUsd": 0.088013,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -801,10 +805,10 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 7554,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-brevity-svelte-keyframes-whitespace-t1-jln2uk\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (199)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:20:05\n\u001b[2m   Duration \u001b[22m 6.80s\u001b[2m (transform 5.16s, setup 0ms, import 5.85s, tests 155ms, environment 619ms)\u001b[22m"
+        "wallTimeMs": 1653,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace' EXIT\ngit archive 2e9604e8 packages/svelte/tests/css/samples/keyframes-whitespace packages/svelte/tests/css/samples/keyframes-declaration-whitespace | tar -x\n./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts -t \"keyframes-(whitespace|declaration-whitespace)\"\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m196 skipped\u001b[39m\u001b[90m (198)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:27:09\n\u001b[2m   Duration \u001b[22m 1.25s\u001b[2m (transform 683ms, setup 0ms, import 928ms, tests 55ms, environment 175ms)\u001b[22m"
       },
-      "diffStat": ".changeset/fix-keyframes-whitespace.md                  |  5 +++++\n .../svelte/src/compiler/phases/3-transform/css/index.js |  6 ++----\n .../keyframes-whitespace-regression/expected.css        | 14 ++++++++++++++\n .../keyframes-whitespace-regression/input.svelte        | 17 +++++++++++++++++\n 4 files changed, 38 insertions(+), 4 deletions(-)",
+      "diffStat": ".changeset/fix-keyframes-whitespace.md                       | 5 +++++\n packages/svelte/src/compiler/phases/3-transform/css/index.js | 7 +++----\n 2 files changed, 8 insertions(+), 4 deletions(-)",
       "gitDiff": ""
     },
     {
@@ -820,17 +824,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 179416,
+        "wallTimeMs": 100140,
         "turns": 1,
         "usage": {
-          "inputTokens": 21178,
-          "cachedInputTokens": 764757,
+          "inputTokens": 28002,
+          "cachedInputTokens": 496884,
           "cacheCreationTokens": 0,
-          "outputTokens": 3512,
-          "totalTokens": 789447,
-          "cacheHitRate": 0.9731
+          "outputTokens": 2789,
+          "totalTokens": 527675,
+          "cacheHitRate": 0.9467
         },
-        "costUsd": 0.157187,
+        "costUsd": 0.125003,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -840,12 +844,12 @@
         "passed": false,
         "exitCode": 1,
         "timedOut": false,
-        "wallTimeMs": 4765,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-brevity-svelte-html-entity-whitespace-trim-t1-xjdswn\u001b[39m\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 79\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 67\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:22:15\n\u001b[2m   Duration \u001b[22m 4.17s\u001b[2m (transform 14.43s, setup 0ms, import 18.13s, tests 79ms, environment 1.62s)\u001b[22m",
+        "wallTimeMs": 9205,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n \u001b[31m❯\u001b[39m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m2 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 95\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (dom)\u001b[39m\u001b[32m 83\u001b[2mms\u001b[22m\u001b[39m\n\u001b[31m   \u001b[31m×\u001b[31m html-entity-whitespace-trim (hydrate)\u001b[39m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 2 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (dom)\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[43m runtime-runes (3/4) \u001b[49m\u001b[39m packages/svelte/tests/runtime-runes/test.ts\u001b[2m > \u001b[22mhtml-entity-whitespace-trim (hydrate)\n\u001b[31m\u001b[1mAssertionError\u001b[22m: expected ' i{} ' to equal 'i{}'\u001b[39m\n\nExpected: \u001b[32m\"i{}\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m \u001b[27mi{}\u001b[7m \u001b[27m\"\u001b[39m\n\n\u001b[36m \u001b[2m❯\u001b[22m Object.test packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim/_config.js:\u001b[2m17:10\u001b[22m\u001b[39m\n    \u001b[90m 15|\u001b[39m\n    \u001b[90m 16|\u001b[39m   // ...but only a lowercase `<style>` is parsed that way, so this one…\n    \u001b[90m 17|\u001b[39m   assert\u001b[33m.\u001b[39m\u001b[34mequal\u001b[39m(markup\u001b[33m.\u001b[39mtextContent\u001b[33m,\u001b[39m \u001b[32m'i{}'\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m   |\u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m 18|\u001b[39m  }\n    \u001b[90m 19|\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m run_test_variant packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m581:19\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m packages/svelte/tests/runtime-legacy/shared.ts:\u001b[2m237:4\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m4 skipped\u001b[39m\u001b[90m (6)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:27:57\n\u001b[2m   Duration \u001b[22m 8.53s\u001b[2m (transform 31.14s, setup 0ms, import 37.44s, tests 95ms, environment 3.94s)\u001b[22m",
         "failedCommand": "set -e\ntrap 'rm -rf packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim' EXIT\ngit archive 9c010fdc packages/svelte/tests/runtime-runes/samples/html-entity-whitespace-trim | tar -x\nFILTER=html-entity-whitespace-trim ./node_modules/.bin/vitest run packages/svelte/tests/runtime-runes/test.ts"
       },
-      "diffStat": ".changeset/tidy-entities.md                                    |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js       |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js       | 10 ++++++----\n packages/svelte/src/compiler/phases/patterns.js                |  5 +++++\n .../samples/whitespace-entity-normalization/_config.js         | 10 ++++++++++\n .../samples/whitespace-entity-normalization/main.svelte        |  1 +\n 6 files changed, 28 insertions(+), 5 deletions(-)",
-      "gitDiff": "diff --git a/.changeset/tidy-entities.md b/.changeset/tidy-entities.md\nnew file mode 100644\nindex 00000000..e34998fe\n--- /dev/null\n+++ b/.changeset/tidy-entities.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: normalize whitespace character references in client templates\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..9fbc18bb 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,7 +3,9 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_raw_whitespaces,\n \tregex_not_whitespace,\n+\tregex_starts_with_raw_whitespaces,\n \tregex_starts_with_whitespaces\n } from '../patterns.js';\n import * as e from '../../errors.js';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_raw_whitespaces, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_raw_whitespaces, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_raw_whitespaces,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_raw_whitespaces, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..adbe47e1 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -4,6 +4,11 @@ export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n+// The source text can represent the same whitespace as character references.\n+const whitespace_or_reference =\n+\t'(?:[ \\\\t\\\\r\\\\n]|&(?:Tab;|NewLine;|#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?))';\n+export const regex_starts_with_raw_whitespaces = new RegExp(`^${whitespace_or_reference}+`);\n+export const regex_ends_with_raw_whitespaces = new RegExp(`${whitespace_or_reference}+$`);\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\n export const regex_not_whitespace = /[^ \\t\\r\\n]/;\n /** Not \\s+ because that also includes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-entity-normalization/_config.js b/packages/svelte/tests/runtime-runes/samples/whitespace-entity-normalization/_config.js\nnew file mode 100644\nindex 00000000..b92ba654\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-entity-normalization/_config.js\n@@ -0,0 +1,10 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\thtml: '<div><span>Hello,</span><span>Hello</span><span>Hello</span><span> Hello </span><span>ŅHelloȀ</span><span>before <b>middle</b> after</span><style>  .example { color: red; }  </style></div>',\n+\ttest({ assert, target }) {\n+\t\tconst spans = target.querySelectorAll('span');\n+\t\tassert.equal(spans[3].textContent, '\\u00a0Hello\\u00a0');\n+\t\tassert.equal(target.querySelector('style').textContent, '  .example { color: red; }  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-entity-normalization/main.svelte b/packages/svelte/tests/runtime-runes/samples/whitespace-entity-normalization/main.svelte\nnew file mode 100644\nindex 00000000..0a83e8bd\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-entity-normalization/main.svelte\n@@ -0,0 +1 @@\n+<div><span>&#32;Hello,&#32;</span><span>&#00032;&#x00020;&Tab;&NewLine;Hello&#9;&#10;&#13;&#xD;</span><span>&#32 Hello&#x20</span><span>&nbsp;Hello&nbsp;</span><span>&#325;Hello&#x200;</span><span>before&#32;<b>middle</b>&#x20;after</span><style>  .example { color: red; }  </style></div>\n",
+      "diffStat": ".changeset/fix-character-reference-whitespace.md          |  5 +++++\n .../phases/3-transform/client/visitors/RegularElement.js  |  2 +-\n packages/svelte/src/compiler/phases/3-transform/utils.js  | 12 +++++++-----\n packages/svelte/src/compiler/phases/patterns.js           |  5 +++++\n .../samples/whitespace-entities-trim/_config.js           | 15 +++++++++++++++\n .../samples/whitespace-entities-trim/main.svelte          |  2 ++\n 6 files changed, 35 insertions(+), 6 deletions(-)",
+      "gitDiff": "diff --git a/.changeset/fix-character-reference-whitespace.md b/.changeset/fix-character-reference-whitespace.md\nnew file mode 100644\nindex 00000000..257372ce\n--- /dev/null\n+++ b/.changeset/fix-character-reference-whitespace.md\n@@ -0,0 +1,5 @@\n+---\n+'svelte': patch\n+---\n+\n+fix: trim whitespace character references consistently in client templates\ndiff --git a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\nindex 9b30b676..918867d1 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js\n@@ -339,7 +339,7 @@ export function RegularElement(node, context) {\n \t\tcontext.path,\n \t\tstate.metadata.namespace,\n \t\tstate,\n-\t\tname === 'script' || state.preserve_whitespace,\n+\t\tname === 'script' || name === 'style' || state.preserve_whitespace,\n \t\tstate.options.preserveComments\n \t);\n \ndiff --git a/packages/svelte/src/compiler/phases/3-transform/utils.js b/packages/svelte/src/compiler/phases/3-transform/utils.js\nindex d0aefd5f..9c6185de 100644\n--- a/packages/svelte/src/compiler/phases/3-transform/utils.js\n+++ b/packages/svelte/src/compiler/phases/3-transform/utils.js\n@@ -3,8 +3,10 @@\n /** @import { Node, Expression, CallExpression, MemberExpression } from 'estree' */\n import {\n \tregex_ends_with_whitespaces,\n+\tregex_ends_with_raw_whitespaces,\n \tregex_not_whitespace,\n-\tregex_starts_with_whitespaces\n+\tregex_starts_with_whitespaces,\n+\tregex_starts_with_raw_whitespaces\n } from '../patterns.js';\n import * as e from '../../errors.js';\n import { walk } from 'zimmerframe';\n@@ -244,7 +246,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (first?.type === 'Text') {\n-\t\t\tfirst.raw = first.raw.replace(regex_starts_with_whitespaces, '');\n+\t\t\tfirst.raw = first.raw.replace(regex_starts_with_raw_whitespaces, '');\n \t\t\tfirst.data = first.data.replace(regex_starts_with_whitespaces, '');\n \t\t}\n \n@@ -257,7 +259,7 @@ export function clean_nodes(\n \t\t}\n \n \t\tif (last?.type === 'Text') {\n-\t\t\tlast.raw = last.raw.replace(regex_ends_with_whitespaces, '');\n+\t\t\tlast.raw = last.raw.replace(regex_ends_with_raw_whitespaces, '');\n \t\t\tlast.data = last.data.replace(regex_ends_with_whitespaces, '');\n \t\t}\n \n@@ -294,13 +296,13 @@ export function clean_nodes(\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t\tnode.raw = node.raw.replace(\n-\t\t\t\t\t\tregex_starts_with_whitespaces,\n+\t\t\t\t\t\tregex_starts_with_raw_whitespaces,\n \t\t\t\t\t\tprev_is_text_ending_with_whitespace ? '' : ' '\n \t\t\t\t\t);\n \t\t\t\t}\n \t\t\t\tif (next?.type !== 'ExpressionTag') {\n \t\t\t\t\tnode.data = node.data.replace(regex_ends_with_whitespaces, ' ');\n-\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_whitespaces, ' ');\n+\t\t\t\t\tnode.raw = node.raw.replace(regex_ends_with_raw_whitespaces, ' ');\n \t\t\t\t}\n \t\t\t\tif (node.data && (node.data !== ' ' || !can_remove_entirely)) {\n \t\t\t\t\ttrimmed.push(node);\ndiff --git a/packages/svelte/src/compiler/phases/patterns.js b/packages/svelte/src/compiler/phases/patterns.js\nindex 065b2009..5a938d9b 100644\n--- a/packages/svelte/src/compiler/phases/patterns.js\n+++ b/packages/svelte/src/compiler/phases/patterns.js\n@@ -2,6 +2,11 @@ export const regex_whitespaces = /\\s+/;\n export const regex_starts_with_newline = /^\\r?\\n/;\n export const regex_starts_with_whitespace = /^\\s/;\n export const regex_starts_with_whitespaces = /^[ \\t\\r\\n]+/;\n+// Raw text can represent the same whitespace as HTML character references.\n+export const regex_starts_with_raw_whitespaces =\n+\t/^(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?|Tab;|NewLine;))+/;\n+export const regex_ends_with_raw_whitespaces =\n+\t/(?:[ \\t\\r\\n]|&(?:#0*(?:9|10|13|32)(?![0-9]);?|#[xX]0*(?:9|[aAdD]|20)(?![0-9a-fA-F]);?|Tab;|NewLine;))+$/;\n export const regex_ends_with_whitespace = /\\s$/;\n export const regex_ends_with_whitespaces = /[ \\t\\r\\n]+$/;\n /** Not \\S because that also removes explicit whitespace defined through things like `&nbsp;` */\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-entities-trim/_config.js b/packages/svelte/tests/runtime-runes/samples/whitespace-entities-trim/_config.js\nnew file mode 100644\nindex 00000000..d10aea8d\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-entities-trim/_config.js\n@@ -0,0 +1,15 @@\n+import { test } from '../../test';\n+\n+export default test({\n+\ttest({ assert, target }) {\n+\t\tconst [output] = target.querySelectorAll('output');\n+\t\tconst spans = output.querySelectorAll('span');\n+\t\tassert.equal(spans[0].textContent, 'Hello,');\n+\t\tassert.equal(spans[1].textContent, 'Hello');\n+\t\tassert.equal(spans[2].textContent, 'Hello');\n+\t\tassert.equal(spans[3].textContent, 'ŅHelloȅ');\n+\t\tassert.equal(spans[4].textContent, '\\u00a0Hello\\u00a0');\n+\t\tassert.equal(spans[5].textContent, 'A B C');\n+\t\tassert.equal(document.head.querySelector('style')?.textContent, '  /* preserved */  ');\n+\t}\n+});\ndiff --git a/packages/svelte/tests/runtime-runes/samples/whitespace-entities-trim/main.svelte b/packages/svelte/tests/runtime-runes/samples/whitespace-entities-trim/main.svelte\nnew file mode 100644\nindex 00000000..60145311\n--- /dev/null\n+++ b/packages/svelte/tests/runtime-runes/samples/whitespace-entities-trim/main.svelte\n@@ -0,0 +1,2 @@\n+<output><span>&#32;Hello,&#32;</span><span>&#0009;&#x00020;Hello&#xA;&Tab;&NewLine;</span><span>&#32Hello&#32</span><span>&#325;Hello&#x205;</span><span>&nbsp;Hello&nbsp;</span><span>A&#32;<b>B</b>&#x20;C</span></output>\n+<svelte:head><style>  /* preserved */  </style></svelte:head>\n",
       "failureDir": "failures/without-brevity/svelte-html-entity-whitespace-trim-trial-1"
     },
     {
@@ -861,17 +865,17 @@
       "adapter": {
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 51883,
+        "wallTimeMs": 44273,
         "turns": 1,
         "usage": {
-          "inputTokens": 12017,
-          "cachedInputTokens": 169308,
+          "inputTokens": 22530,
+          "cachedInputTokens": 195053,
           "cacheCreationTokens": 0,
-          "outputTokens": 1186,
-          "totalTokens": 182511,
-          "cacheHitRate": 0.9337
+          "outputTokens": 1328,
+          "totalTokens": 218911,
+          "cacheHitRate": 0.8965
         },
-        "costUsd": 0.048045,
+        "costUsd": 0.065824,
         "costEstimated": true,
         "triggeredSkills": [],
         "rawEvents": "",
@@ -881,13 +885,13 @@
         "passed": true,
         "exitCode": 0,
         "timedOut": false,
-        "wallTimeMs": 6831,
-        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-brevity-svelte-css-invalid-escape-t1-ubkqxe\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:21:27\n\u001b[2m   Duration \u001b[22m 3.55s\u001b[2m (transform 1.78s, setup 0ms, import 2.32s, tests 73ms, environment 920ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m/private/var/folders/rz/8bmpkqgj6rvch4m1v26rmnth0000gn/T/agent-ablate-20261230-160259-ablate-p9a5/without-brevity-svelte-css-invalid-escape-t1-ubkqxe\u001b[39m\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 16:21:31\n\u001b[2m   Duration \u001b[22m 1.28s\u001b[2m (transform 841ms, setup 0ms, import 1.14s, tests 10ms, environment 0ms)\u001b[22m"
+        "wallTimeMs": 6978,
+        "output": "$ set -e\ntrap 'rm -rf packages/svelte/tests/css/samples/invalid-escape-sequences && git checkout HEAD -- packages/svelte/tests/print/samples/css-escape-sequences' EXIT\ngit archive 86e9674d packages/svelte/tests/css/samples/invalid-escape-sequences | tar -x\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/input.svelte > packages/svelte/tests/print/samples/css-escape-sequences/input.svelte\ngit show 86e9674d:packages/svelte/tests/print/samples/css-escape-sequences/output.svelte > packages/svelte/tests/print/samples/css-escape-sequences/output.svelte\nFILTER=invalid-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/css/test.ts\nFILTER=css-escape-sequences ./node_modules/.bin/vitest run packages/svelte/tests/print/test.ts\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:28:05\n\u001b[2m   Duration \u001b[22m 3.22s\u001b[2m (transform 1.93s, setup 0ms, import 2.33s, tests 187ms, environment 590ms)\u001b[22m\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.11 \u001b[39m\u001b[90m<worktree>\n\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:28:09\n\u001b[2m   Duration \u001b[22m 2.27s\u001b[2m (transform 1.72s, setup 0ms, import 2.16s, tests 6ms, environment 0ms)\u001b[22m"
       },
-      "diffStat": ".changeset/fix-css-invalid-escapes.md                    |  5 +++++\n .../svelte/src/compiler/phases/1-parse/read/style.js     |  8 +++++++-\n packages/svelte/tests/css-parse.test.ts                  | 16 ++++++++++++++++\n 3 files changed, 28 insertions(+), 1 deletion(-)",
+      "diffStat": ".changeset/css-invalid-unicode-escapes.md          |  5 +++++\n .../src/compiler/phases/1-parse/read/style.js      |  8 ++++++-\n packages/svelte/tests/css-parse.test.ts            | 25 ++++++++++++++++++++++\n 3 files changed, 37 insertions(+), 1 deletion(-)",
       "gitDiff": ""
     }
   ],
-  "ablationTarget": "/tmp/agent-ablate-repos/svelte/AGENTS.md",
-  "outDir": "/tmp/agent-ablate-runs/svelte-ablate"
+  "ablationTarget": "repo/AGENTS.md",
+  "outDir": "benchmarks/real-world/svelte/results"
 }

@@ -152,6 +152,8 @@ export function harvestCommitsFromGit(
 ): HarvestedCommit[] {
   const maxScan = Math.max(options.limit * 5, options.maxScan ?? 200);
   const raw = runGit(repoDir, [
+    "-c",
+    "core.quotepath=false",
     "log",
     "-n",
     String(maxScan),
@@ -188,9 +190,10 @@ export function harvestCommitsFromGit(
       totalFiles += 1;
 
       if (isTestFilePath(filePath)) {
-        if (statusCode.startsWith("A")) {
+        // Renamed test files (R*) do not exist at sha^ under their new path, so treat as added ("A")
+        if (statusCode.startsWith("A") || statusCode.startsWith("R")) {
           testFiles.push({ path: filePath, status: "A" });
-        } else if (statusCode.startsWith("M") || statusCode.startsWith("R")) {
+        } else if (statusCode.startsWith("M")) {
           testFiles.push({ path: filePath, status: "M" });
         }
       } else if (isSourceFilePath(filePath) && !statusCode.startsWith("D")) {

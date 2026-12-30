@@ -1,4 +1,4 @@
-# Holes Digest — `real-colinhacks-zod` (20261230-133203-run-tjaq)
+# Holes Digest — `real-colinhacks-zod` (20261230-210447-run-byl2)
 
 Deterministic failure harvest: **6** failed trial(s) out of **20** total.
 
@@ -16,7 +16,7 @@ bun scripts/check-comments.ts
 trap 'git checkout HEAD -- packages/zod/src/v4/classic/tests/intersection.test.ts' EXIT
 git show c2f7775:packages/zod/src/v4/classic/tests/intersection.test.ts > packages/zod/src/v4/classic/tests/intersection.test.ts
 ./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/intersection.test.ts --project zod`
-- **Artifacts:** `failures/baseline-claude/zod-intersection-stopped-trial-1`
+- **Artifacts:** `failures/baseline/zod-intersection-stopped-trial-1`
 
 **Verifier output (tail):**
 ```text
@@ -27,156 +27,6 @@ git show c2f7775:packages/zod/src/v4/classic/tests/intersection.test.ts > packag
 [2m    "refine",[22m
 [32m-   "invalid_key invalid_key",[39m
 [31m+   "ok ok",[39m
-[2m  ][22m
-
-[36m [2m❯[22m src/v4/classic/tests/intersection.test.ts:[2m420:80[22m[39m
-    [90m418|[39m       for (const schema of [z.intersection(wrap(s), z.looseObject({}))…
-    [90m419|[39m         [35mconst[39m inputs [33m=[39m [[32m"x"[39m[33m,[39m [32m"y"[39m][33m.[39m[34mmap[39m((a) [33m=>[39m ({ a[33m,[39m role[33m:[39m [32m"admin"[39m }))[33m;[39m
-    [90m420|[39m         expect([name, inputs.map((v) => code(schema.safeParse(v))).joi…
-    [90m   |[39m                                                                                [31m^[39m
-    [90m421|[39m         const async = await Promise.all(inputs.map((v) => schema.safeP…
-    [90m422|[39m         expect([name, async.map(code).join(" ")]).toEqual([name, table…
-
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
-
-[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/intersection.test.ts[2m > [22ma union that adopts no option fails its intersection rather than merging the input
-[31m[1mError[22m: Unmergable intersection. Error path: ["b"][39m
-[36m [2m❯[22m handleIntersectionResults src/v4/core/schemas.ts:[2m3030:11[22m[39m
-    [90m3028|[39m   if (!merged.valid) {
-    [90m3029|[39m     if (util.aborted(result)) return result;
-    [90m3030|[39m     throw new Error(`Unmergable intersection. Error path: ` + `${JSON.…
-    [90m   |[39m           [31m^[39m
-    [90m3031|[39m   }
-    [90m3032|[39m
-[90m [2m❯[22m Internals.inst._zod.parse src/v4/core/schemas.ts:[2m2905:14[22m[39m
-[90m [2m❯[22m Module.<anonymous> src/v4/core/parse.ts:[2m73:30[22m[39m
-[90m [2m❯[22m _.safeParse src/v4/classic/schemas.ts:[2m304:20[22m[39m
-[90m [2m❯[22m src/v4/classic/tests/intersection.test.ts:[2m445:17[22m[39m
-
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
-
-
-[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
-[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m44 passed[39m[22m[90m (46)[39m
-[2mType Errors [22m [2mno errors[22m
-[2m   Start at [22m 13:40:29
-[2m   Duration [22m 18.02s[2m (transform 1.58s, setup 57ms, import 1.78s, tests 82ms, environment 0ms, typecheck 15.86s)[22m
-```
-
-**Agent diff stat:**
-```text
-packages/zod/src/v4/classic/tests/pipe.test.ts | 16 ++++++++++++
- packages/zod/src/v4/core/schemas.ts            | 34 ++++++++++++++++++--------
- 2 files changed, 40 insertions(+), 10 deletions(-)
-```
-
-**Agent diff excerpt:**
-```diff
-diff --git a/packages/zod/src/v4/classic/tests/pipe.test.ts b/packages/zod/src/v4/classic/tests/pipe.test.ts
-index 58efe8b..2e6ac67 100644
---- a/packages/zod/src/v4/classic/tests/pipe.test.ts
-+++ b/packages/zod/src/v4/classic/tests/pipe.test.ts
-@@ -99,3 +99,19 @@ test("reverse parsing with pipe", () => {
-   // should throw
-   expect(() => z.encode(schema, 1234)).toThrow();
- });
-+
-+test("a pipe stops when its input already stopped on an unrecognized key", () => {
-+  let calls = 0;
-+  const codec = z.codec(z.strictObject({ a: z.string() }), z.object({ a: z.number() }), {
-+    decode: (v) => ({ a: Number(v.a) }),
-+    encode: (v) => ({ a: String(v.a) }),
-+  });
-+  const schema = codec.transform((v) => {
-+    calls++;
-+    return v.a.toFixed(2);
-+  });
-+
-+  expect(schema.parse({ a: "1" })).toBe("1.00");
-+  expect(schema.safeParse({ a: "1", b: 2 }).error?.issues).toMatchObject([{ code: "unrecognized_keys", keys: ["b"] }]);
-+  expect(calls).toBe(1);
-+});
-diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
-index f647105..7ab415d 100644
---- a/packages/zod/src/v4/core/schemas.ts
-+++ b/packages/zod/src/v4/core/schemas.ts
-@@ -2953,6 +2953,13 @@ export function mergeValues(
-   return { valid: true, data: merged };
- }
- 
-+// a rejection of the input's own keys, which the other side of an intersection may accept
-+function isKeyRejection(iss: errors.$ZodRawIssue): boolean {
-+  return iss.code === "unrecognized_keys"
-+    ? !iss.path?.length
-+    : iss.code === "invalid_key" && iss.origin === "record" && iss.path?.length === 1;
-+}
-+
- function handleIntersectionResults(
-   result: ParsePayload,
-   left: ParsePayload,
-@@ -2966,16 +2973,14 @@ function handleIntersectionResults(
- 
-   const collect = (iss: errors.$ZodRawIssue, side: "l" | "r"): boolean => {
-     let keys: string[];
--    if (independent) return false;
--    if (iss.code === "unrecognized_keys" && !iss.path?.length) {
-+    if (!isKeyRejection(iss)) return false;
-+    if (iss.code === "unrecognized_keys") {
-       unrecIssue ??= iss;
-       keys = iss.keys as string[];
--    } else if (iss.code === "invalid_key" && iss.origin === "record" && iss.path?.length === 1) {
--      const k = String(iss.path[0]);
-+    } else {
-+      const k = String(iss.path![0]);
-       if (!keyIssues.has(k)) keyIssues.set(k, iss);
-       keys = [k];
--    } else {
--      return false;
-     }
-     for (const k of keys) {
-       let flags = unrecKeys.get(k);
-@@ -2990,12 +2995,16 @@ function handleIntersectionResults(
-     return true;
-   };
- 
-+  // a side stopped by key rejections alone has no finished value, so they are reported rather than reconciled
-+  const keepLeft = independent || (left.aborted && left.issues.every(isKeyRejection));
-+  const keepRight = independent || (right.aborted && right.issues.every(isKeyRejection));
-+
-   for (const iss of left.issues) {
--    if (!collect(iss, "l")) result.issues.push(iss);
-+    if (keepLeft || !collect(iss, "l")) result.issues.push(iss);
-   }
- 
-   for 
-... (truncated 1544 chars; see full git.diff)
-```
-
-### Arm `agents-md-claude` — trial 1 (claude:claude-opus-5-6)
-
-- **Verifier:** exit 1 on `set -e
-bun scripts/check-comments.ts
-trap 'git checkout HEAD -- packages/zod/src/v4/classic/tests/intersection.test.ts' EXIT
-git show c2f7775:packages/zod/src/v4/classic/tests/intersection.test.ts > packages/zod/src/v4/classic/tests/intersection.test.ts
-./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/intersection.test.ts --project zod`
-- **Artifacts:** `failures/agents-md-claude/zod-intersection-stopped-trial-1`
-
-**Verifier output (tail):**
-```text
-... (45 earlier lines omitted)
-
-[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
-
-[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/intersection.test.ts[2m > [22man operand that stops before finishing keeps its key rejection
-[31m[1mAssertionError[22m: expected [ 'refine', 'ok custom' ] to deeply equal [ 'refine', 'invalid_key invalid_key' ][39m
-
-[32m- Expected[39m
-[31m+ Received[39m
-
-[2m  [[22m
-[2m    "refine",[22m
-[32m-   "invalid_key invalid_key",[39m
-[31m+   "ok custom",[39m
 [2m  ][22m
 
 [36m [2m❯[22m src/v4/classic/tests/intersection.test.ts:[2m420:80[22m[39m
@@ -204,77 +54,150 @@ git show c2f7775:packages/zod/src/v4/classic/tests/intersection.test.ts > packag
 [90m [2m❯[22m src/v4/classic/tests/intersection.test.ts:[2m445:17[22m[39m
 
 [31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m44 passed[39m[22m[90m (46)[39m
+[2mType Errors [22m [2mno errors[22m
+[2m   Start at [22m 21:19:31
+[2m   Duration [22m 25.67s[2m (transform 1.09s, setup 95ms, import 1.22s, tests 118ms, environment 0ms, typecheck 23.98s)[22m
 ```
 
 **Agent diff stat:**
 ```text
-packages/zod/src/v4/core/schemas.ts | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+packages/zod/src/v4/core/schemas.ts | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 ```
 
 **Agent diff excerpt:**
 ```diff
 diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
-index f647105..26461fb 100644
+index f647105..94ea5a1 100644
 --- a/packages/zod/src/v4/core/schemas.ts
 +++ b/packages/zod/src/v4/core/schemas.ts
-@@ -2963,6 +2963,7 @@ function handleIntersectionResults(
-   const unrecKeys = new Map<string, { l?: true; r?: true; u?: true }>();
-   let unrecIssue: errors.$ZodRawIssue | undefined;
-   const keyIssues = new Map<string, errors.$ZodRawIssue>();
-+  const start = result.issues.length;
- 
-   const collect = (iss: errors.$ZodRawIssue, side: "l" | "r"): boolean => {
-     let keys: string[];
-@@ -3009,6 +3010,15 @@ function handleIntersectionResults(
+@@ -3009,6 +3009,16 @@ function handleIntersectionResults(
    if (aggregated.length) result.issues.push({ ...unrecIssue!, keys: aggregated });
    for (const iss of rejected) result.issues.push(iss);
  
-+  // a stopped operand has no finished value to merge, so a key rejection that stopped it stands
++  // a stopped side has no finished value to merge, so with nothing else reported the key issues that stopped it stand
 +  if (left.aborted || right.aborted) {
-+    result.aborted = true;
-+    if (result.issues.length === start) {
-+      for (const side of [left, right]) if (side.aborted) for (const iss of side.issues) result.issues.push(iss);
++    if (!result.issues.length) {
++      if (left.aborted) for (const iss of left.issues) result.issues.push(iss);
++      if (right.aborted) for (const iss of right.issues) result.issues.push(iss);
 +    }
++    result.aborted = true;
 +    return result;
 +  }
 +
    const merged = mergeValues(left.value, right.value);
  
    if (!merged.valid) {
-@@ -3334,7 +3344,7 @@ export const $ZodRecord: core.$constructor<$ZodRecord> = /*@__PURE__*/ core.$con
-       return payload;
-     }
- 
--    // no guard in either loop below: a record's invalid_key aborts but an enclosing intersection can reconcile it, so a stopped loop hides keys the sibling does not own and the intersection then rejects nothing
-+    // no guard in either loop below: an enclosing intersection can reconcile a record's invalid_key, so a stopped loop hides keys the sibling does not own and the intersection then rejects nothing
-     const proms: Promise<any>[] = [];
- 
-     const values = def.keyType._zod.values;
-@@ -3358,6 +3368,7 @@ export const $ZodRecord: core.$constructor<$ZodRecord> = /*@__PURE__*/ core.$con
-               input: key,
-               path: [key],
-               inst,
-+              continue: true,
-             });
-             continue;
-           }
-@@ -3446,6 +3457,7 @@ export const $ZodRecord: core.$constructor<$ZodRecord> = /*@__PURE__*/ core.$con
-               input: key,
-               path: [key],
-               inst,
-+              continue: true,
-             });
-           }
-           continue;
-@@ -4533,7 +4545,7 @@ export const $ZodPipe: core.$constructor<$ZodPipe> = /*@__PURE__*/ core.$constru
+@@ -4532,8 +4542,8 @@ export const $ZodPipe: core.$constructor<$ZodPipe> = /*@__PURE__*/ core.$constru
+ });
  
  function handlePipeResult(left: ParsePayload, next: $ZodType, ctx: ParseContextInternal) {
-   // Any issue stops the pipe, so a failing refinement never feeds its transform. An unrecognized key is the exception: it describes the input's extra properties, not the value being piped, and an enclosing intersection may yet reconcile it.
+-  // Any issue stops the pipe, so a failing refinement never feeds its transform. An unrecognized key is the exception: it describes the input's extra properties, not the value being piped, and an enclosing intersection may yet reconcile it.
 -  if (left.issues.some((iss) => iss.code !== "unrecognized_keys")) {
++  // Any issue stops the pipe, so a failing refinement never feeds its transform. An unrecognized key is the exception: it describes the input's extra properties, not the value being piped, and an enclosing intersection may yet reconcile it, unless it already stopped a schema inside.
 +  if (left.aborted || left.issues.some((iss) => iss.code !== "unrecognized_keys")) {
-     // prevent f
-... (truncated 57 chars; see full git.diff)
+     // prevent further checks
+     left.aborted = true;
+     return left;
+```
+
+### Arm `agents-md-claude` — trial 1 (claude:claude-opus-5-6)
+
+- **Verifier:** exit 1 on `set -e
+bun scripts/check-comments.ts
+trap 'git checkout HEAD -- packages/zod/src/v4/classic/tests/intersection.test.ts' EXIT
+git show c2f7775:packages/zod/src/v4/classic/tests/intersection.test.ts > packages/zod/src/v4/classic/tests/intersection.test.ts
+./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/intersection.test.ts --project zod`
+- **Artifacts:** `failures/agents-md/zod-intersection-stopped-trial-1`
+
+**Verifier output (tail):**
+```text
+... (45 earlier lines omitted)
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "refine",[22m
+[32m-   "invalid_key invalid_key",[39m
+[31m+   "ok ok",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/v4/classic/tests/intersection.test.ts:[2m420:80[22m[39m
+    [90m418|[39m       for (const schema of [z.intersection(wrap(s), z.looseObject({}))…
+    [90m419|[39m         [35mconst[39m inputs [33m=[39m [[32m"x"[39m[33m,[39m [32m"y"[39m][33m.[39m[34mmap[39m((a) [33m=>[39m ({ a[33m,[39m role[33m:[39m [32m"admin"[39m }))[33m;[39m
+    [90m420|[39m         expect([name, inputs.map((v) => code(schema.safeParse(v))).joi…
+    [90m   |[39m                                                                                [31m^[39m
+    [90m421|[39m         const async = await Promise.all(inputs.map((v) => schema.safeP…
+    [90m422|[39m         expect([name, async.map(code).join(" ")]).toEqual([name, table…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m zod [49m[39m src/v4/classic/tests/intersection.test.ts[2m > [22ma union that adopts no option fails its intersection rather than merging the input
+[31m[1mError[22m: Unmergable intersection. Error path: ["b"][39m
+[36m [2m❯[22m handleIntersectionResults src/v4/core/schemas.ts:[2m3025:11[22m[39m
+    [90m3023|[39m   if (!merged.valid) {
+    [90m3024|[39m     if (util.aborted(result)) return result;
+    [90m3025|[39m     throw new Error(`Unmergable intersection. Error path: ` + `${JSON.…
+    [90m   |[39m           [31m^[39m
+    [90m3026|[39m   }
+    [90m3027|[39m
+[90m [2m❯[22m Internals.inst._zod.parse src/v4/core/schemas.ts:[2m2905:14[22m[39m
+[90m [2m❯[22m Module.<anonymous> src/v4/core/parse.ts:[2m73:30[22m[39m
+[90m [2m❯[22m _.safeParse src/v4/classic/schemas.ts:[2m304:20[22m[39m
+[90m [2m❯[22m src/v4/classic/tests/intersection.test.ts:[2m445:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m44 passed[39m[22m[90m (46)[39m
+[2mType Errors [22m [2mno errors[22m
+[2m   Start at [22m 21:29:58
+[2m   Duration [22m 19.14s[2m (transform 1.39s, setup 21ms, import 1.55s, tests 73ms, environment 0ms, typecheck 17.38s)[22m
+```
+
+**Agent diff stat:**
+```text
+packages/zod/src/v4/core/schemas.ts | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+```
+
+**Agent diff excerpt:**
+```diff
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index f647105..c1aadec 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -3009,6 +3009,15 @@ function handleIntersectionResults(
+   if (aggregated.length) result.issues.push({ ...unrecIssue!, keys: aggregated });
+   for (const iss of rejected) result.issues.push(iss);
+ 
++  if (left.aborted || right.aborted) {
++    result.aborted = true;
++    // a stopped operand has no output to merge, so the keys that stopped it stand once nothing else explains the failure
++    if (!result.issues.length) {
++      for (const side of [left, right]) if (side.aborted) result.issues.push(...side.issues);
++    }
++    if (result.issues.length) return result;
++  }
++
+   const merged = mergeValues(left.value, right.value);
+ 
+   if (!merged.valid) {
+@@ -4532,8 +4541,8 @@ export const $ZodPipe: core.$constructor<$ZodPipe> = /*@__PURE__*/ core.$constru
+ });
+ 
+ function handlePipeResult(left: ParsePayload, next: $ZodType, ctx: ParseContextInternal) {
+-  // Any issue stops the pipe, so a failing refinement never feeds its transform. An unrecognized key is the exception: it describes the input's extra properties, not the value being piped, and an enclosing intersection may yet reconcile it.
+-  if (left.issues.some((iss) => iss.code !== "unrecognized_keys")) {
++  // Any issue stops the pipe, so a failing refinement never feeds its transform. An unrecognized key is the exception: it describes the input's extra properties, not the value being piped, and an enclosing intersection may yet reconcile it, unless it already stopped something inside.
++  if (left.issues.some((iss) => left.aborted || iss.code !== "unrecognized_keys")) {
+     // prevent further checks
+     left.aborted = true;
+     return left;
 ```
 
 ### Arm `baseline-codex` — trial 1 (codex)

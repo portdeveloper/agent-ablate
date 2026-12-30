@@ -3,10 +3,19 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { sanitizeSlug } from "./config.js";
+import {
+  killAllActiveChildProcesses,
+  killProcessTree,
+  registerChildProcess,
+  unregisterChildProcess,
+} from "./process-group.js";
 
 export interface WorktreeHandle {
   repo: string;
+  /** Effective working directory (subdirectory inside worktreeRoot when repo is a subpath). */
   dir: string;
+  /** Root directory of the git worktree checkout. */
+  worktreeRoot: string;
   symlinksCreated: string[];
   cleanup: () => void;
 }
@@ -77,6 +86,7 @@ function installCleanupHandlers(): void {
   signalHandlersInstalled = true;
 
   const onSignal = (signal: NodeJS.Signals) => {
+    killAllActiveChildProcesses();
     cleanupAllWorktrees();
     process.exit(signal === "SIGINT" ? 130 : 143);
   };
@@ -118,14 +128,19 @@ export async function createWorktree(params: {
   installCleanupHandlers();
 
   const dirName = `${sanitizeSlug(params.label)}-${Math.random().toString(36).slice(2, 8)}`;
-  const worktreeDir = path.join(params.rootDir, dirName);
+  const worktreeRootDir = path.join(params.rootDir, dirName);
   fs.mkdirSync(params.rootDir, { recursive: true });
 
-  runGit(params.repo, ["worktree", "add", "--detach", worktreeDir, params.commitSha]);
+  const realRepo = fs.realpathSync(params.repo);
+  const gitTopLevel = fs.realpathSync(runGit(params.repo, ["rev-parse", "--show-toplevel"]));
+  const subPath = path.relative(gitTopLevel, realRepo);
+  const worktreeDir = subPath ? path.join(worktreeRootDir, subPath) : worktreeRootDir;
+
+  runGit(params.repo, ["worktree", "add", "--detach", worktreeRootDir, params.commitSha]);
 
   const symlinksCreated: string[] = [];
-  const entry: ActiveEntry = { repo: params.repo, dir: worktreeDir, symlinksCreated };
-  activeWorktrees.set(worktreeDir, entry);
+  const entry: ActiveEntry = { repo: params.repo, dir: worktreeRootDir, symlinksCreated };
+  activeWorktrees.set(worktreeRootDir, entry);
 
   try {
     // Symlink fast untracked dependencies (e.g. node_modules) from source repo
@@ -141,22 +156,23 @@ export async function createWorktree(params: {
 
     // Optional setup command inside worktree
     if (params.setupCommand) {
-      await runShellSetup(worktreeDir, params.setupCommand, params.setupTimeoutMs ?? 120_000);
+      await runShellSetup(worktreeDir, params.setupCommand, params.setupTimeoutMs ?? 180_000);
     }
   } catch (err) {
     forceCleanupEntry(entry);
-    activeWorktrees.delete(worktreeDir);
+    activeWorktrees.delete(worktreeRootDir);
     throw err;
   }
 
   return {
     repo: params.repo,
     dir: worktreeDir,
+    worktreeRoot: worktreeRootDir,
     symlinksCreated,
     cleanup: () => {
-      if (!activeWorktrees.has(worktreeDir)) return;
+      if (!activeWorktrees.has(worktreeRootDir)) return;
       forceCleanupEntry(entry);
-      activeWorktrees.delete(worktreeDir);
+      activeWorktrees.delete(worktreeRootDir);
     },
   };
 }
@@ -165,8 +181,10 @@ function runShellSetup(cwd: string, command: string, timeoutMs: number): Promise
   return new Promise((resolve, reject) => {
     const child = spawn("/bin/sh", ["-c", command], {
       cwd,
+      detached: process.platform !== "win32",
       stdio: ["ignore", "pipe", "pipe"],
     });
+    registerChildProcess(child);
     let output = "";
     child.stdout.on("data", (d: Buffer) => {
       output += d.toString("utf8");
@@ -176,17 +194,20 @@ function runShellSetup(cwd: string, command: string, timeoutMs: number): Promise
     });
 
     const timer = setTimeout(() => {
-      child.kill("SIGKILL");
+      killProcessTree(child, "SIGTERM");
+      setTimeout(() => killProcessTree(child, "SIGKILL"), 2_000).unref();
       reject(new Error(`Worktree setup command timed out after ${timeoutMs}ms: ${command}`));
     }, timeoutMs);
 
     child.on("error", (err) => {
       clearTimeout(timer);
+      unregisterChildProcess(child);
       reject(err);
     });
 
     child.on("close", (code) => {
       clearTimeout(timer);
+      unregisterChildProcess(child);
       if (code === 0) {
         resolve();
       } else {
@@ -211,7 +232,7 @@ export function captureWorktreeDiff(
         .filter((p) => p.length > 0),
     ),
   );
-  const pathspecs = [".", ...uniqueExcludes.map((p) => `:!${p}`)];
+  const pathspecs = [".", ...uniqueExcludes.map((p) => `:(exclude,literal)${p}`)];
 
   try {
     // Mark untracked agent files with intent-to-add so `git diff` includes them

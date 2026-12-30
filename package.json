@@ -1,6 +1,6 @@
 {
   "name": "agent-ablate",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Deterministic, cross-agent A/B and ablation eval CLI for AGENTS.md and SKILL.md files",
   "author": "portdeveloper",
   "license": "MIT",

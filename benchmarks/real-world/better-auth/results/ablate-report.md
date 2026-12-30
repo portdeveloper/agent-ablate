@@ -1,19 +1,19 @@
 # agent-ablate ablate report — `real-better-auth`
 
-- **Run ID:** `20261230-160720-ablate-guv3`
-- **Timestamp:** 2026-12-30T13:35:57.589Z
-- **Suite:** `/tmp/agent-ablate-runs/better-auth-suite.yaml`
-- **Ablation target:** `/tmp/agent-ablate-repos/better-auth/AGENTS.md`
+- **Run ID:** `20261230-213841-ablate-uldr`
+- **Timestamp:** 2026-12-30T18:56:44.353Z
+- **Suite:** `benchmarks/real-world/better-auth/agent-ablate.yaml`
+- **Ablation target:** `repo/AGENTS.md`
 
-| Arm | Agent | Pass Rate | Delta | Skill Trigger | Avg Tokens | Cache Hit % | Avg Turns | Avg Wall | Total Cost | Verdict |
+| Arm | Agent | Pass Rate | Delta | Skill Trigger | Avg Tokens | Cache Hit % | Avg Turns | Avg Wall | Avg Cost | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| full (AGENTS.md) | codex | 2/2 (100.0%) | control | — | 914.8k | 97.4% | 1.0 | 238.0s | $0.3481 | **control** |
-| without "Project Structure" | codex | 2/2 (100.0%) | 0.0pp | — | 1.07M | 97.7% | 1.0 | 239.5s | $0.4071 | **DEAD WEIGHT** |
-| without "Commands" | codex | 2/2 (100.0%) | 0.0pp | — | 776.0k | 96.4% | 1.0 | 204.4s | $0.1658 | **DEAD WEIGHT** |
-| without "Writing Code" | codex | 2/2 (100.0%) | 0.0pp | — | 980.4k | 97.6% | 1.0 | 198.3s | $0.3707 | **DEAD WEIGHT** |
-| without "Issue Triage and Architecture" | codex | 2/2 (100.0%) | 0.0pp | — | 677.5k | 97.0% | 1.0 | 205.1s | $0.1443 | **DEAD WEIGHT** |
-| without "Testing" | codex | 2/2 (100.0%) | 0.0pp | — | 759.3k | 96.7% | 1.0 | 149.6s | $0.3122 | **DEAD WEIGHT** |
-| without "Important Development Notes" | codex | 2/2 (100.0%) | 0.0pp | — | 366.3k | 94.9% | 1.0 | 69.5s | $0.1840 | **DEAD WEIGHT** |
+| full (AGENTS.md) | codex | 2/2 (100.0%) | control | — | 816.7k | 95.9% | 1.0 | 144.2s | $0.1738 | **control** |
+| without "Project Structure" | codex | 2/2 (100.0%) | 0.0pp | — | 778.3k | 95.5% | 1.0 | 131.4s | $0.1698 | **DEAD WEIGHT** |
+| without "Commands" | codex | 2/2 (100.0%) | 0.0pp | — | 877.1k | 95.9% | 1.0 | 145.6s | $0.1837 | **DEAD WEIGHT** |
+| without "Writing Code" | codex | 2/2 (100.0%) | 0.0pp | — | 860.8k | 96.1% | 1.0 | 142.6s | $0.1779 | **DEAD WEIGHT** |
+| without "Issue Triage and Architecture" | codex | 2/2 (100.0%) | 0.0pp | — | 814.0k | 95.8% | 1.0 | 143.5s | $0.1739 | **DEAD WEIGHT** |
+| without "Testing" | codex | 2/2 (100.0%) | 0.0pp | — | 786.7k | 95.6% | 1.0 | 131.8s | $0.1690 | **DEAD WEIGHT** |
+| without "Important Development Notes" | codex | 2/2 (100.0%) | 0.0pp | — | 296.9k | 91.0% | 1.0 | 53.8s | $0.0921 | **HARMFUL** |
 
 ## Per-Task Results
 
@@ -26,5 +26,5 @@
 
 - **Essential (0):** none
 - **Helpful / Efficiency (0):** none
-- **Dead weight (6):** `Project Structure`, `Commands`, `Writing Code`, `Issue Triage and Architecture`, `Testing`, `Important Development Notes`
-- **Harmful (0):** none
+- **Dead weight (5):** `Project Structure`, `Commands`, `Writing Code`, `Issue Triage and Architecture`, `Testing`
+- **Harmful (1):** `Important Development Notes`

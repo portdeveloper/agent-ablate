@@ -142,3 +142,37 @@ test("CLI executes when invoked through a symlinked bin (npx / global install)",
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("initSuiteFromCommits treats renamed test files as added and CLI rejects multi-agent ablate/compare", async () => {
+  const repo = createSampleGitRepo({ pnpmWorkspace: false, runner: "vitest" });
+  const outPath = path.join(repo, "agent-ablate.yaml");
+  try {
+    // Commit with a renamed test file (R100) + source fix
+    fs.writeFileSync(path.join(repo, "src", "math.ts"), "export const add = (a: number, b: number) => a + b + 0;\n");
+    fs.mkdirSync(path.join(repo, "test", "unit"), { recursive: true });
+    execFileSync("git", ["mv", "test/math.test.ts", "test/unit/math.test.ts"], { cwd: repo });
+    execFileSync("git", ["add", "."], { cwd: repo });
+    execFileSync("git", ["commit", "-q", "-m", "fix(math): handle edge case with relocated test"], { cwd: repo });
+
+    const harvested = harvestCommitsFromGit(repo, { limit: 1 });
+    assert.equal(harvested.length, 1);
+    assert.equal(harvested[0].testFiles[0].path, "test/unit/math.test.ts");
+    assert.equal(harvested[0].testFiles[0].status, "A");
+
+    initSuiteFromCommits({ repoDir: repo, outPath, fromCommits: 1 });
+    const loaded = loadSuiteConfig(outPath);
+    assert.match(loaded.tasks[0].verify[0], /rm -f test\/unit\/math\.test\.ts/);
+    assert.match(loaded.tasks[0].verify[0], /mkdir -p test\/unit/);
+
+    await assert.rejects(
+      () => main(["ablate", outPath, "--target", "AGENTS.md", "--agent", "claude,codex"], repo),
+      /supports a single `--agent`/,
+    );
+    await assert.rejects(
+      () => main(["compare", outPath, "--a", "baseline", "--b", "agents-md", "--agent", "claude,codex"], repo),
+      /takes a single default `--agent`/,
+    );
+  } finally {
+    fs.rmSync(repo, { recursive: true, force: true });
+  }
+});

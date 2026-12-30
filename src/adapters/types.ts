@@ -1,4 +1,9 @@
 import { spawn } from "node:child_process";
+import {
+  killProcessTree,
+  registerChildProcess,
+  unregisterChildProcess,
+} from "../process-group.js";
 import type { AdapterId, AdapterRunResult, ModelPricing, TokenUsage } from "../types.js";
 
 export interface AdapterExecParams {
@@ -58,14 +63,17 @@ export function spawnAdapterProcess(
   args: string[],
   cwd: string,
   timeoutMs: number,
+  extraEnv: NodeJS.ProcessEnv = {},
 ): Promise<{ stdout: string; stderr: string; exitCode: number; timedOut: boolean; wallTimeMs: number; error?: string }> {
   return new Promise((resolve) => {
     const start = Date.now();
     const child = spawn(command, args, {
       cwd,
-      env: { ...process.env, FORCE_COLOR: "0" },
+      detached: process.platform !== "win32",
+      env: { ...process.env, ...extraEnv, FORCE_COLOR: "0" },
       stdio: ["ignore", "pipe", "pipe"],
     });
+    registerChildProcess(child);
 
     let stdout = "";
     let stderr = "";
@@ -80,12 +88,13 @@ export function spawnAdapterProcess(
 
     const timer = setTimeout(() => {
       timedOut = true;
-      child.kill("SIGTERM");
-      setTimeout(() => child.kill("SIGKILL"), 3_000).unref();
+      killProcessTree(child, "SIGTERM");
+      setTimeout(() => killProcessTree(child, "SIGKILL"), 3_000).unref();
     }, timeoutMs);
 
     child.on("error", (err) => {
       clearTimeout(timer);
+      unregisterChildProcess(child);
       resolve({
         stdout,
         stderr,
@@ -98,6 +107,7 @@ export function spawnAdapterProcess(
 
     child.on("close", (code) => {
       clearTimeout(timer);
+      unregisterChildProcess(child);
       resolve({
         stdout,
         stderr,

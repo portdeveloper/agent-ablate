@@ -1,15 +1,15 @@
 # agent-ablate run report — `real-better-auth`
 
-- **Run ID:** `20261230-155808-run-n3km`
-- **Timestamp:** 2026-12-30T13:35:57.291Z
-- **Suite:** `/tmp/agent-ablate-runs/better-auth-suite.yaml`
+- **Run ID:** `20261230-212206-run-18u2`
+- **Timestamp:** 2026-12-30T18:37:39.819Z
+- **Suite:** `benchmarks/real-world/better-auth/agent-ablate.yaml`
 
-| Arm | Agent | Pass Rate | Delta | Skill Trigger | Avg Tokens | Cache Hit % | Avg Turns | Avg Wall | Total Cost |
+| Arm | Agent | Pass Rate | Delta | Skill Trigger | Avg Tokens | Cache Hit % | Avg Turns | Avg Wall | Avg Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline (claude) | claude | 5/5 (100.0%) | control | — | 293.9k | 86.1% | 8.8 | 152.3s | $2.73 |
-| agents-md (claude) | claude | 5/5 (100.0%) | 0.0pp | — | 249.2k | 84.0% | 6.6 | 239.2s | $4.07 |
-| baseline (codex) | codex | 5/5 (100.0%) | control | — | 323.7k | 94.7% | 1.0 | 78.6s | $0.3992 |
-| agents-md (codex) | codex | 5/5 (100.0%) | 0.0pp | — | 811.1k | 97.3% | 1.0 | 170.2s | $0.7872 |
+| baseline (claude) | claude (`claude-opus-5-6`) | 5/5 (100.0%) | control | — | 359.3k | 87.8% | 12.0 | 143.1s | $0.5201 |
+| agents-md (claude) | claude (`claude-opus-5-6`) | 5/5 (100.0%) | 0.0pp | — | 373.7k | 87.8% | 13.6 | 157.4s | $0.5448 |
+| baseline (codex) | codex | 5/5 (100.0%) | control | — | 323.7k | 94.7% | 1.0 | 78.6s | $0.0798 |
+| agents-md (codex) | codex | 5/5 (100.0%) | 0.0pp | — | 811.1k | 97.3% | 1.0 | 170.2s | $0.1574 |
 
 ## Per-Task Results
 

@@ -1,4 +1,4 @@
-# Holes Digest — `real-vitest-dev-vitest` (20261230-155704-run-vb24)
+# Holes Digest — `real-vitest-dev-vitest` (20261230-212207-run-dgnp)
 
 Deterministic failure harvest: **2** failed trial(s) out of **20** total.
 

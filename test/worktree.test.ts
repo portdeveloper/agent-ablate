@@ -13,10 +13,10 @@ import {
 } from "../src/worktree.js";
 
 function initTempGitRepo(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "skilldiff-wt-repo-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-wt-repo-"));
   execFileSync("git", ["init", "-q"], { cwd: dir });
-  execFileSync("git", ["config", "user.email", "test@skilldiff.dev"], { cwd: dir });
-  execFileSync("git", ["config", "user.name", "skilldiff test"], { cwd: dir });
+  execFileSync("git", ["config", "user.email", "test@agent-ablate.dev"], { cwd: dir });
+  execFileSync("git", ["config", "user.name", "agent-ablate test"], { cwd: dir });
   fs.writeFileSync(path.join(dir, "app.ts"), "export const v = 1;\n", "utf8");
   fs.writeFileSync(path.join(dir, "AGENTS.md"), "# Committed stale instructions\n", "utf8");
   fs.writeFileSync(path.join(dir, ".gitignore"), "node_modules/\n", "utf8");
@@ -89,6 +89,59 @@ test("worktree isolation symlinks deps, excludes injected instructions from diff
     assert.equal(count, 1, "Only main repo worktree should remain after cleanup");
     // Original repo node_modules untouched
     assert.equal(fs.existsSync(path.join(repo, "node_modules", "fake-pkg", "index.js")), true);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+    fs.rmSync(repo, { recursive: true, force: true });
+  }
+});
+
+test("createWorktree supports repo pointing to a subdirectory of a git repo and strips ancestor AGENTS.md", async () => {
+  const repo = initTempGitRepo();
+  const subDir = path.join(repo, "benchmarks", "demo", "fixture");
+  fs.mkdirSync(subDir, { recursive: true });
+  fs.writeFileSync(path.join(repo, "benchmarks", "demo", "AGENTS.md"), "# Parent Benchmark AGENTS\n");
+  fs.writeFileSync(path.join(subDir, "index.ts"), "export const x = 1;\n");
+  execFileSync("git", ["add", "."], { cwd: repo });
+  execFileSync("git", ["commit", "-q", "-m", "add fixture subdir"], { cwd: repo });
+  fs.mkdirSync(path.join(subDir, "node_modules", "pkg"), { recursive: true });
+  fs.writeFileSync(path.join(subDir, "node_modules", "pkg", "index.js"), "module.exports = 1;\n");
+
+  const root = createWorktreeRoot("wt-sub-test");
+  try {
+    const sha = resolveGitCommit(subDir, "HEAD");
+    const wt = await createWorktree({
+      repo: subDir,
+      commitSha: sha,
+      rootDir: root,
+      label: "subdir-trial",
+      symlinkPaths: ["node_modules"],
+    });
+    try {
+      assert.ok(wt.dir.endsWith(path.join("benchmarks", "demo", "fixture")));
+      assert.equal(fs.existsSync(path.join(wt.dir, "index.ts")), true);
+      assert.equal(fs.existsSync(path.join(wt.dir, "node_modules", "pkg", "index.js")), true);
+
+      injectArmIntoWorktree(
+        wt.dir,
+        { id: "baseline", label: "baseline", agent: "codex", skills: [] },
+        { rawPaths: false, worktreeRoot: wt.worktreeRoot },
+      );
+
+      // Ancestor AGENTS.md files must be stripped inside the throwaway worktree
+      assert.equal(fs.existsSync(path.join(wt.worktreeRoot, "AGENTS.md")), false);
+      assert.equal(fs.existsSync(path.join(wt.worktreeRoot, "benchmarks", "demo", "AGENTS.md")), false);
+
+      // Diff stays scoped to the fixture subdirectory
+      fs.writeFileSync(path.join(wt.dir, "index.ts"), "export const x = 2;\n");
+      const { gitDiff } = captureWorktreeDiff(wt.dir, ["node_modules"]);
+      assert.match(gitDiff, /index\.ts/);
+      assert.doesNotMatch(gitDiff, /AGENTS\.md/);
+    } finally {
+      wt.cleanup();
+    }
+    // Original repo files untouched
+    assert.equal(fs.existsSync(path.join(repo, "AGENTS.md")), true);
+    assert.equal(fs.existsSync(path.join(repo, "benchmarks", "demo", "AGENTS.md")), true);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
     fs.rmSync(repo, { recursive: true, force: true });

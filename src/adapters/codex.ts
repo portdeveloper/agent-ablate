@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { sanitizeSlug } from "../config.js";
 import { estimateCostUsd } from "../pricing.js";
 import type { AdapterRunResult, TokenUsage } from "../types.js";
@@ -164,9 +167,12 @@ export class CodexAdapter implements AgentAdapter {
     const costUsd = nativeCostUsd !== null ? nativeCostUsd : estimated;
     const costEstimated = nativeCostUsd === null && estimated !== null;
 
+    // Clear timeout race if process exited cleanly after completing at least one turn
+    const effectiveTimedOut = context.timedOut && !(context.exitCode === 0 && completedTurns > 0);
+
     return {
       exitCode: context.exitCode,
-      timedOut: context.timedOut,
+      timedOut: effectiveTimedOut,
       wallTimeMs: context.wallTimeMs,
       turns: completedTurns > 0 ? completedTurns : startedTurns,
       usage,
@@ -182,18 +188,62 @@ export class CodexAdapter implements AgentAdapter {
 
   async run(params: AdapterExecParams): Promise<AdapterRunResult> {
     const { command, args } = this.buildInvocation(params);
-    const proc = await spawnAdapterProcess(command, args, params.worktreeDir, params.timeoutMs);
-    const parsed = this.parseOutput(proc.stdout, proc.stderr, {
-      exitCode: proc.exitCode,
-      timedOut: proc.timedOut,
-      wallTimeMs: proc.wallTimeMs,
-      requestedModel: params.model,
-      injectedSkillPaths: params.injectedSkillPaths,
-      pricing: params.pricing,
-    });
-    if (proc.error && !parsed.error) {
-      parsed.error = proc.error;
+    let isolatedHomeDir: string | null = null;
+    const extraEnv: NodeJS.ProcessEnv = {};
+
+    if (!params.allowUserConfig) {
+      // Codex discovers user skills under $HOME/.agents/skills/ even with --ignore-user-config.
+      // Isolate HOME and CODEX_HOME to a clean temp dir while preserving only auth.json so
+      // host user skills cannot leak into hermetic A/B or ablation runs.
+      isolatedHomeDir = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-codex-home-"));
+      const isolatedCodexHome = path.join(isolatedHomeDir, ".codex");
+      fs.mkdirSync(isolatedCodexHome, { recursive: true });
+      const realCodexHome = process.env.CODEX_HOME || path.join(os.homedir(), ".codex");
+      const realAuthJson = path.join(realCodexHome, "auth.json");
+      if (fs.existsSync(realAuthJson)) {
+        try {
+          fs.symlinkSync(realAuthJson, path.join(isolatedCodexHome, "auth.json"));
+        } catch {
+          // Fall back to copy if symlink fails (e.g. restricted FS)
+          try {
+            fs.copyFileSync(realAuthJson, path.join(isolatedCodexHome, "auth.json"));
+          } catch {
+            // Ignore if unreadable (e.g. OPENAI_API_KEY auth)
+          }
+        }
+      }
+      extraEnv.HOME = isolatedHomeDir;
+      extraEnv.CODEX_HOME = isolatedCodexHome;
     }
-    return parsed;
+
+    try {
+      const proc = await spawnAdapterProcess(
+        command,
+        args,
+        params.worktreeDir,
+        params.timeoutMs,
+        extraEnv,
+      );
+      const parsed = this.parseOutput(proc.stdout, proc.stderr, {
+        exitCode: proc.exitCode,
+        timedOut: proc.timedOut,
+        wallTimeMs: proc.wallTimeMs,
+        requestedModel: params.model,
+        injectedSkillPaths: params.injectedSkillPaths,
+        pricing: params.pricing,
+      });
+      if (proc.error && !parsed.error) {
+        parsed.error = proc.error;
+      }
+      return parsed;
+    } finally {
+      if (isolatedHomeDir) {
+        try {
+          fs.rmSync(isolatedHomeDir, { recursive: true, force: true });
+        } catch {
+          // Ignore cleanup errors
+        }
+      }
+    }
   }
 }

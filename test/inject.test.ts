@@ -7,7 +7,7 @@ import { injectArmIntoWorktree } from "../src/inject.js";
 import type { ArmSpec } from "../src/types.js";
 
 test("injectArmIntoWorktree strips existing repo instructions and maps to Claude native paths", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "skilldiff-inj-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-inj-"));
   const wt = path.join(tmp, "wt");
   const srcSkillDir = path.join(tmp, "src-skill");
   try {
@@ -53,7 +53,7 @@ test("injectArmIntoWorktree strips existing repo instructions and maps to Claude
 });
 
 test("injectArmIntoWorktree maps to Codex native paths and supports --raw-paths", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "skilldiff-inj-codex-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-inj-codex-"));
   const wtCodex = path.join(tmp, "wt-codex");
   const wtRaw = path.join(tmp, "wt-raw");
   const agentsSrc = path.join(tmp, "AGENTS.md");
@@ -82,6 +82,52 @@ test("injectArmIntoWorktree maps to Codex native paths and supports --raw-paths"
     assert.equal(fs.existsSync(path.join(wtRaw, "AGENTS.md")), true);
     assert.equal(fs.existsSync(path.join(wtRaw, "CLAUDE.md")), false);
     assert.equal(fs.existsSync(path.join(wtRaw, ".agents", "skills", "drizzle", "SKILL.md")), true);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("injectArmIntoWorktree strips dangling CLAUDE.md -> AGENTS.md symlinks and nested instruction files", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-inj-sym-"));
+  const wt = path.join(tmp, "wt");
+  try {
+    fs.mkdirSync(path.join(wt, "docs"), { recursive: true });
+    fs.mkdirSync(path.join(wt, "test", "e2e"), { recursive: true });
+    fs.mkdirSync(path.join(wt, ".claude", "rules"), { recursive: true });
+    fs.mkdirSync(path.join(wt, "node_modules", "some-pkg"), { recursive: true });
+
+    fs.writeFileSync(path.join(wt, "AGENTS.md"), "# Root AGENTS\n", "utf8");
+    // Better Auth pattern: CLAUDE.md is a symlink to AGENTS.md
+    fs.symlinkSync("AGENTS.md", path.join(wt, "CLAUDE.md"));
+    fs.writeFileSync(path.join(wt, "docs", "AGENTS.md"), "# Nested docs AGENTS\n", "utf8");
+    fs.writeFileSync(path.join(wt, "test", "e2e", "CLAUDE.md"), "# Nested e2e CLAUDE\n", "utf8");
+    fs.writeFileSync(path.join(wt, ".claude", "rules", "extra.md"), "# Rule\n", "utf8");
+    fs.writeFileSync(path.join(wt, "node_modules", "some-pkg", "AGENTS.md"), "# Dep AGENTS\n", "utf8");
+
+    const arm: ArmSpec = {
+      id: "claude-arm",
+      label: "claude-arm",
+      agent: "claude",
+      agentsMdContent: "# Fresh Claude Rules\n",
+      skills: [],
+    };
+
+    const res = injectArmIntoWorktree(wt, arm, { rawPaths: false });
+
+    // Dangling symlink must be unlinked, not followed!
+    assert.equal(fs.existsSync(path.join(wt, "AGENTS.md")), false);
+    assert.equal(fs.lstatSync(path.join(wt, "CLAUDE.md")).isSymbolicLink(), false);
+    assert.equal(fs.readFileSync(path.join(wt, "CLAUDE.md"), "utf8"), "# Fresh Claude Rules\n");
+    assert.ok(res.strippedPaths.includes("AGENTS.md"));
+    assert.ok(res.strippedPaths.includes("CLAUDE.md"));
+    assert.ok(res.strippedPaths.includes("docs/AGENTS.md"));
+    assert.ok(res.strippedPaths.includes("test/e2e/CLAUDE.md"));
+    assert.ok(res.strippedPaths.includes(".claude/rules"));
+    assert.equal(fs.existsSync(path.join(wt, "docs", "AGENTS.md")), false);
+    assert.equal(fs.existsSync(path.join(wt, "test", "e2e", "CLAUDE.md")), false);
+    assert.equal(fs.existsSync(path.join(wt, ".claude", "rules")), false);
+    // node_modules should NOT be touched
+    assert.equal(fs.existsSync(path.join(wt, "node_modules", "some-pkg", "AGENTS.md")), true);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

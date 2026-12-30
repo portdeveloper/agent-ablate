@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 import { ClaudeCodeAdapter } from "../src/adapters/claude.js";
 import { CodexAdapter } from "../src/adapters/codex.js";
@@ -168,4 +171,77 @@ test("Adapters build hermetic invocations by default and honor allowUserConfig",
   assert.ok(xHermetic.args.includes("--ignore-user-config"));
   assert.ok(xHermetic.args.includes("--ignore-rules"));
   assert.ok(xHermetic.args.includes("--ephemeral"));
+});
+
+test("ClaudeCodeAdapter surfaces permissionDenials and clears timeout race on clean result", () => {
+  const adapter = new ClaudeCodeAdapter();
+  const stdout = [
+    JSON.stringify({ type: "system", subtype: "permission_denied", tool_name: "Bash" }),
+    JSON.stringify({
+      type: "result",
+      subtype: "success",
+      num_turns: 2,
+      total_cost_usd: 0.05,
+      permission_denials: [{ tool_name: "Bash" }, { tool_name: "Bash" }],
+      usage: {
+        input_tokens: 100,
+        cache_read_input_tokens: 900,
+        cache_creation_input_tokens: 0,
+        output_tokens: 50,
+      },
+    }),
+  ].join("\n");
+
+  const parsed = adapter.parseOutput(stdout, "", {
+    exitCode: 0,
+    timedOut: true, // race: timer fired just as process exited 0 with final result
+    wallTimeMs: 5000,
+    injectedSkillPaths: {},
+    pricing: {},
+  });
+
+  assert.equal(parsed.timedOut, false);
+  assert.equal(parsed.permissionDenials, 2);
+});
+
+test("CodexAdapter isolates HOME and CODEX_HOME when allowUserConfig is false", async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-codex-iso-"));
+  const fakeBin = path.join(tmp, "fake-codex.mjs");
+  const dumpFile = path.join(tmp, "env-dump.json");
+  fs.writeFileSync(
+    fakeBin,
+    `#!/usr/bin/env node
+import fs from "node:fs";
+fs.writeFileSync(${JSON.stringify(dumpFile)}, JSON.stringify({ HOME: process.env.HOME, CODEX_HOME: process.env.CODEX_HOME }));
+console.log(JSON.stringify({ type: "turn.started" }));
+console.log(JSON.stringify({ type: "turn.completed", usage: { input_tokens: 100, cached_input_tokens: 0, output_tokens: 10 } }));
+`,
+    "utf8",
+  );
+  fs.chmodSync(fakeBin, 0o755);
+
+  const prevBin = process.env.AGENT_ABLATE_CODEX_BIN;
+  process.env.AGENT_ABLATE_CODEX_BIN = fakeBin;
+  try {
+    const adapter = new CodexAdapter();
+    await adapter.run({
+      worktreeDir: tmp,
+      prompt: "test",
+      timeoutMs: 10_000,
+      allowUserConfig: false,
+      injectedSkillPaths: {},
+      pricing: {},
+    });
+
+    const dumped = JSON.parse(fs.readFileSync(dumpFile, "utf8")) as { HOME: string; CODEX_HOME: string };
+    assert.notEqual(dumped.HOME, os.homedir());
+    assert.ok(dumped.HOME.includes("agent-ablate-codex-home-"));
+    assert.equal(dumped.CODEX_HOME, path.join(dumped.HOME, ".codex"));
+    // Isolated temp dir must be cleaned up after run
+    assert.equal(fs.existsSync(dumped.HOME), false);
+  } finally {
+    if (prevBin === undefined) delete process.env.AGENT_ABLATE_CODEX_BIN;
+    else process.env.AGENT_ABLATE_CODEX_BIN = prevBin;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

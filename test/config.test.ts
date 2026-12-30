@@ -6,7 +6,7 @@ import test from "node:test";
 import { loadSuiteConfig, parseCompareArmSpec } from "../src/config.js";
 
 test("loadSuiteConfig parses YAML suite with promptFile, variants, and defaults", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "skilldiff-cfg-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-cfg-"));
   try {
     fs.writeFileSync(path.join(tmp, "AGENTS.md"), "# Guide\n", "utf8");
     fs.mkdirSync(path.join(tmp, "skills", "zod-v4"), { recursive: true });
@@ -17,7 +17,7 @@ test("loadSuiteConfig parses YAML suite with promptFile, variants, and defaults"
     );
     fs.writeFileSync(path.join(tmp, "p1.md"), "Migrate schema to Zod v4.", "utf8");
 
-    const yamlPath = path.join(tmp, "skilldiff.yaml");
+    const yamlPath = path.join(tmp, "agent-ablate.yaml");
     fs.writeFileSync(
       yamlPath,
       [
@@ -73,7 +73,7 @@ test("loadSuiteConfig parses YAML suite with promptFile, variants, and defaults"
 });
 
 test("loadSuiteConfig also parses JSON suites and rejects duplicate task ids", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "skilldiff-json-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-json-"));
   try {
     const jsonPath = path.join(tmp, "suite.json");
     fs.writeFileSync(
@@ -89,6 +89,39 @@ test("loadSuiteConfig also parses JSON suites and rejects duplicate task ids", (
     );
     assert.throws(() => loadSuiteConfig(jsonPath), /Duplicate task id/);
   } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("loadSuiteConfig warns when symlinkPaths includes node_modules inside a pnpm workspace", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-pnpm-warn-"));
+  let captured = "";
+  const origWrite = process.stderr.write.bind(process.stderr);
+  process.stderr.write = ((chunk: string | Uint8Array) => {
+    captured += String(chunk);
+    return true;
+  }) as typeof process.stderr.write;
+
+  try {
+    fs.writeFileSync(path.join(tmp, "pnpm-workspace.yaml"), "packages:\n  - packages/*\n", "utf8");
+    const yamlPath = path.join(tmp, "suite.yaml");
+    fs.writeFileSync(
+      yamlPath,
+      [
+        "name: pnpm-warn-test",
+        "repo: .",
+        "symlinkPaths: [node_modules]",
+        "tasks:",
+        "  - id: t1",
+        "    prompt: 'hi'",
+        "    verify: 'true'",
+      ].join("\n"),
+      "utf8",
+    );
+    loadSuiteConfig(yamlPath);
+    assert.match(captured, /symlinks node_modules inside a pnpm workspace/);
+  } finally {
+    process.stderr.write = origWrite;
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
