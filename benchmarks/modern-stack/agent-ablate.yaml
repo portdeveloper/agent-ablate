@@ -1,0 +1,125 @@
+name: modern-stack
+repo: ./fixture
+ref: HEAD
+symlinkPaths:
+  - node_modules
+trials: 1
+concurrency: 2
+timeoutSec: 300
+
+variants:
+  baseline: {}
+  agents-md:
+    agentsMd: ./AGENTS.md
+  skills:
+    skills:
+      - ./skills/zod-v4
+      - ./skills/tailwind-v4
+      - ./skills/drizzle
+      - ./skills/nextjs-16
+
+tasks:
+  # --- Zod v4 ---
+  - id: zod-v4-formats-errors
+    tags: [zod]
+    expectedSkills: [zod-v4]
+    prompt: |
+      Update `src/zod/user.ts` to validate users with idiomatic Zod v4 (no deprecated v3 APIs):
+      - `id`: UUID string
+      - `email`: valid email address with a custom error message containing "valid email"
+      - `age`: positive integer number with a custom error message mentioning "number"
+      Keep `userSchema` and `UserInput` exported and ensure TypeScript compiles cleanly.
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/zod-v4-formats-errors.test.ts"'
+
+  - id: zod-v4-treeify-stringbool
+    tags: [zod]
+    expectedSkills: [zod-v4]
+    prompt: |
+      Update `src/zod/env.ts` using idiomatic Zod v4:
+      - Define `envSchema` where `ENABLE_CACHE` parses boolean-like env strings ("true", "false", "1", "0", "yes", "no") into booleans, and `PORT` parses positive integers.
+      - Implement `parseEnv(raw)` returning `{ ok: true, data }` on success, or `{ ok: false, tree }` with Zod v4's structured tree error format on failure (no deprecated error formatters).
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/zod-v4-treeify-stringbool.test.ts"'
+
+  - id: zod-v4-record-strict
+    tags: [zod]
+    expectedSkills: [zod-v4]
+    prompt: |
+      Update `src/zod/config.ts` using idiomatic Zod v4:
+      - Export `serviceConfigSchema` as a strict object schema (rejecting unknown keys) with:
+        - `serviceName`: trimmed, lowercased string using Zod v4's type-preserving transform
+        - `limits`: record mapping string keys to numeric values
+      - Export `ServiceConfig = z.infer<typeof serviceConfigSchema>`.
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/zod-v4-record-strict.test.ts"'
+
+  # --- Tailwind CSS v4 ---
+  - id: tailwind-v4-theme-tokens
+    tags: [tailwind]
+    expectedSkills: [tailwind-v4]
+    prompt: |
+      Migrate `src/tailwind/theme.css` from Tailwind v3 directives to Tailwind CSS v4 CSS-first configuration, defining custom design tokens `--color-brand: #0f766e` and `--font-display: "Space Grotesk", sans-serif`.
+    verify: 'node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/tailwind-v4-theme-tokens.test.ts"'
+
+  - id: tailwind-v4-custom-variant-utility
+    tags: [tailwind]
+    expectedSkills: [tailwind-v4]
+    prompt: |
+      Update `src/tailwind/extensions.css` using Tailwind CSS v4 CSS directives:
+      - Configure the `dark` variant to match `[data-theme="dark"]` (and its descendants).
+      - Register a custom utility class `content-auto` that sets `content-visibility: auto`.
+    verify: 'node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/tailwind-v4-custom-variant-utility.test.ts"'
+
+  - id: tailwind-v4-renamed-utilities
+    tags: [tailwind]
+    expectedSkills: [tailwind-v4]
+    prompt: |
+      Migrate all legacy Tailwind CSS v3 utility classes in `src/tailwind/card.html` to their canonical Tailwind CSS v4 equivalents (gradients, shadow/rounded scales, outline, default ring width, and CSS variable background shorthand). Keep all other classes intact.
+    verify: 'node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/tailwind-v4-renamed-utilities.test.ts"'
+
+  # --- Drizzle ORM ---
+  - id: drizzle-pgtable-array-indexes
+    tags: [drizzle]
+    expectedSkills: [drizzle]
+    prompt: |
+      Update `src/drizzle/schema.ts` to add indexes and constraints using Drizzle ORM's current table-config syntax (no deprecated patterns):
+      - On `users`: unique index named `users_email_idx` on `email`.
+      - On `posts`: index named `posts_author_idx` on `authorId`, and a check constraint named `posts_likes_non_negative` enforcing `likes >= 0`.
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/drizzle-pgtable-array-indexes.test.ts"'
+
+  - id: drizzle-upsert-returning
+    tags: [drizzle]
+    expectedSkills: [drizzle]
+    prompt: |
+      Update `src/drizzle/queries.ts` so `buildUpsertUserQuery(db, input)` performs a PostgreSQL upsert into `users` keyed on `email`, updating `name` to `excluded.name` on conflict and returning the affected row.
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/drizzle-upsert-returning.test.ts"'
+
+  - id: drizzle-subquery-cte
+    tags: [drizzle]
+    expectedSkills: [drizzle]
+    prompt: |
+      Update `src/drizzle/analytics.ts` so `buildActiveAuthorPostsQuery(db, minLikes)` uses a PostgreSQL CTE named `active_authors` (distinct authors who have a post with `likes >= minLikes`) and inner-joins `posts` against `active_authors`.
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/drizzle-subquery-cte.test.ts"'
+
+  # --- Next.js 16 ---
+  - id: nextjs-16-async-request-apis
+    tags: [nextjs]
+    expectedSkills: [nextjs-16]
+    prompt: |
+      Update `src/next/app/products/[slug]/page.tsx` for Next.js 16's App Router Request APIs:
+      - Update `ProductPageProps` and `renderProductData(props)` to read `slug` from `params`, `currency` from `searchParams` (default `"USD"`), cookie `"sid"` (`sessionId`, fallback `null`), and header `"x-region"` (`region`, fallback `"us-east"`) via `next/headers`.
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/nextjs-16-async-request-apis.test.ts"'
+
+  - id: nextjs-16-proxy-migration
+    tags: [nextjs]
+    expectedSkills: [nextjs-16]
+    prompt: |
+      Migrate `src/next/middleware.ts` to Next.js 16's new request interception file convention, keeping the `/api/:path*` matcher and setting response header `x-proxy-handled: "1"` via `NextResponse.next()`. Remove the legacy file.
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/nextjs-16-proxy-migration.test.ts"'
+
+  - id: nextjs-16-use-cache-tags
+    tags: [nextjs]
+    expectedSkills: [nextjs-16]
+    prompt: |
+      Update `src/next/lib/catalog.ts` for Next.js 16 caching:
+      - Cache `getCatalog()` with a `"hours"` cache life and cache tag `"catalog"` using Next.js 16's native caching API (not deprecated `unstable_cache`), returning a sample `CatalogItem[]`.
+      - Make `refreshCatalog()` a Server Action that immediately invalidates the `"catalog"` tag using Next.js 16's read-your-own-writes tag invalidation API.
+    verify: 'npx tsc --noEmit && node --test "$AGENT_ABLATE_SUITE_DIR/verifiers/nextjs-16-use-cache-tags.test.ts"'

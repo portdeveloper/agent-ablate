@@ -1,0 +1,4 @@
+/* Legacy Tailwind v3 directives — migrate to Tailwind CSS v4 @import + @theme */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

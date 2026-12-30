@@ -1,0 +1,1169 @@
+{
+  "version": "0.1.0",
+  "command": "ablate",
+  "runId": "20261230-123155-ablate-as54",
+  "timestamp": "2026-12-30T09:34:06.305Z",
+  "suiteName": "modern-stack",
+  "suitePath": "/Users/port/.gemini/antigravity/scratch/skilldiff/benchmarks/modern-stack/skilldiff.yaml",
+  "controlArmId": "full",
+  "arms": [
+    {
+      "armId": "full",
+      "label": "full (AGENTS.md)",
+      "agent": "codex",
+      "hasSkills": false,
+      "totalTrials": 4,
+      "passedTrials": 4,
+      "passRate": 1,
+      "skillTriggerCount": 1,
+      "skillTriggerRate": null,
+      "expectedSkillMatchRate": null,
+      "avgInputTokens": 8117.75,
+      "avgOutputTokens": 466,
+      "avgCachedInputTokens": 67451,
+      "avgTotalTokens": 76034.75,
+      "cacheHitRate": 0.8925779505417253,
+      "avgTurns": 1,
+      "avgWallTimeMs": 19654.75,
+      "totalCostUsd": 0.092954,
+      "avgCostUsd": 0.023239
+    },
+    {
+      "armId": "without-zod-v4",
+      "label": "without \"Zod v4\"",
+      "agent": "codex",
+      "hasSkills": false,
+      "totalTrials": 4,
+      "passedTrials": 3,
+      "passRate": 0.75,
+      "skillTriggerCount": 0,
+      "skillTriggerRate": null,
+      "expectedSkillMatchRate": null,
+      "avgInputTokens": 7568.75,
+      "avgOutputTokens": 469.75,
+      "avgCachedInputTokens": 61246.25,
+      "avgTotalTokens": 69284.75,
+      "cacheHitRate": 0.8900130785439221,
+      "avgTurns": 1,
+      "avgWallTimeMs": 18279.25,
+      "totalCostUsd": 0.087257,
+      "avgCostUsd": 0.021814,
+      "ablationUnit": "Zod v4",
+      "ablationKind": "section",
+      "deltaPassRate": -0.25,
+      "deltaTokens": -6750,
+      "deltaCostUsd": -0.001425,
+      "ablationVerdict": "essential"
+    },
+    {
+      "armId": "without-tailwind-css-v4",
+      "label": "without \"Tailwind CSS v4\"",
+      "agent": "codex",
+      "hasSkills": false,
+      "totalTrials": 4,
+      "passedTrials": 4,
+      "passRate": 1,
+      "skillTriggerCount": 1,
+      "skillTriggerRate": null,
+      "expectedSkillMatchRate": null,
+      "avgInputTokens": 8474.75,
+      "avgOutputTokens": 532.25,
+      "avgCachedInputTokens": 67661.5,
+      "avgTotalTokens": 76668.5,
+      "cacheHitRate": 0.8886896846114696,
+      "avgTurns": 1,
+      "avgWallTimeMs": 21007.25,
+      "totalCostUsd": 0.097494,
+      "avgCostUsd": 0.024373,
+      "ablationUnit": "Tailwind CSS v4",
+      "ablationKind": "section",
+      "deltaPassRate": 0,
+      "deltaTokens": 633.75,
+      "deltaCostUsd": 0.001134,
+      "ablationVerdict": "dead-weight"
+    },
+    {
+      "armId": "without-drizzle-orm",
+      "label": "without \"Drizzle ORM\"",
+      "agent": "codex",
+      "hasSkills": false,
+      "totalTrials": 4,
+      "passedTrials": 4,
+      "passRate": 1,
+      "skillTriggerCount": 0,
+      "skillTriggerRate": null,
+      "expectedSkillMatchRate": null,
+      "avgInputTokens": 7683.5,
+      "avgOutputTokens": 476,
+      "avgCachedInputTokens": 71326,
+      "avgTotalTokens": 79485.5,
+      "cacheHitRate": 0.9027522006847278,
+      "avgTurns": 1,
+      "avgWallTimeMs": 19555.25,
+      "totalCostUsd": 0.093121,
+      "avgCostUsd": 0.02328,
+      "ablationUnit": "Drizzle ORM",
+      "ablationKind": "section",
+      "deltaPassRate": 0,
+      "deltaTokens": 3450.75,
+      "deltaCostUsd": 0.000041,
+      "ablationVerdict": "dead-weight"
+    },
+    {
+      "armId": "without-next.js-16",
+      "label": "without \"Next.js 16\"",
+      "agent": "codex",
+      "hasSkills": false,
+      "totalTrials": 4,
+      "passedTrials": 4,
+      "passRate": 1,
+      "skillTriggerCount": 1,
+      "skillTriggerRate": null,
+      "expectedSkillMatchRate": null,
+      "avgInputTokens": 8259,
+      "avgOutputTokens": 427.25,
+      "avgCachedInputTokens": 56993,
+      "avgTotalTokens": 65679.25,
+      "cacheHitRate": 0.8734291669220867,
+      "avgTurns": 1,
+      "avgWallTimeMs": 17891.5,
+      "totalCostUsd": 0.08688,
+      "avgCostUsd": 0.02172,
+      "ablationUnit": "Next.js 16",
+      "ablationKind": "section",
+      "deltaPassRate": 0,
+      "deltaTokens": -10355.5,
+      "deltaCostUsd": -0.001519,
+      "ablationVerdict": "dead-weight"
+    },
+    {
+      "armId": "without-general-code-style",
+      "label": "without \"General Code Style\"",
+      "agent": "codex",
+      "hasSkills": false,
+      "totalTrials": 4,
+      "passedTrials": 4,
+      "passRate": 1,
+      "skillTriggerCount": 0,
+      "skillTriggerRate": null,
+      "expectedSkillMatchRate": null,
+      "avgInputTokens": 7709.75,
+      "avgOutputTokens": 477.75,
+      "avgCachedInputTokens": 56598.25,
+      "avgTotalTokens": 64785.75,
+      "cacheHitRate": 0.8801121166884369,
+      "avgTurns": 1,
+      "avgWallTimeMs": 17956.25,
+      "totalCostUsd": 0.085957,
+      "avgCostUsd": 0.021489,
+      "ablationUnit": "General Code Style",
+      "ablationKind": "section",
+      "deltaPassRate": 0,
+      "deltaTokens": -11249,
+      "deltaCostUsd": -0.00175,
+      "ablationVerdict": "dead-weight"
+    }
+  ],
+  "trials": [
+    {
+      "armId": "full",
+      "taskId": "zod-v4-record-strict",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "zod-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 16870,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7517,
+          "cachedInputTokens": 51509,
+          "cacheCreationTokens": 0,
+          "outputTokens": 326,
+          "totalTokens": 59352,
+          "cacheHitRate": 0.8726
+        },
+        "costUsd": 0.019095,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1199,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/zod-v4-record-strict.test.ts\"\nTAP version 13\n# Subtest: zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\nok 1 - zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\n  ---\n  duration_ms: 32.88\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 131.556333"
+      },
+      "diffStat": "src/zod/config.ts | 7 +++----\n 1 file changed, 3 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "full",
+      "taskId": "tailwind-v4-renamed-utilities",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "tailwind-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 15214,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 6246,
+          "cachedInputTokens": 48908,
+          "cacheCreationTokens": 0,
+          "outputTokens": 315,
+          "totalTokens": 55469,
+          "cacheHitRate": 0.8868
+        },
+        "costUsd": 0.017071,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 238,
+        "output": "$ node --test \"$SKILLDIFF_SUITE_DIR/verifiers/tailwind-v4-renamed-utilities.test.ts\"\nTAP version 13\n# Subtest: tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\nok 1 - tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\n  ---\n  duration_ms: 71.421292\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 171.242125"
+      },
+      "diffStat": "src/tailwind/card.html | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "full",
+      "taskId": "drizzle-pgtable-array-indexes",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "drizzle"
+      ],
+      "triggeredSkills": [
+        "drizzle-orm"
+      ],
+      "anySkillTriggered": true,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 20623,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 10518,
+          "cachedInputTokens": 77182,
+          "cacheCreationTokens": 0,
+          "outputTokens": 515,
+          "totalTokens": 88215,
+          "cacheHitRate": 0.8801
+        },
+        "costUsd": 0.027945,
+        "costEstimated": true,
+        "triggeredSkills": [
+          "drizzle-orm"
+        ],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1440,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/drizzle-pgtable-array-indexes.test.ts\"\nTAP version 13\n# Subtest: drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\nok 1 - drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\n  ---\n  duration_ms: 240.819333\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 344.002458"
+      },
+      "diffStat": "src/drizzle/schema.ts | 11 +++++++----\n 1 file changed, 7 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "full",
+      "taskId": "nextjs-16-async-request-apis",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "nextjs-16"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 25912,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 8190,
+          "cachedInputTokens": 92205,
+          "cacheCreationTokens": 0,
+          "outputTokens": 708,
+          "totalTokens": 101103,
+          "cacheHitRate": 0.9184
+        },
+        "costUsd": 0.028843,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1437,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/nextjs-16-async-request-apis.test.ts\"\nTAP version 13\n# Subtest: nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\nok 1 - nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\n  ---\n  duration_ms: 243.296834\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 345.133833"
+      },
+      "diffStat": "src/next/app/products/[slug]/page.tsx | 21 +++++++++++++++------\n 1 file changed, 15 insertions(+), 6 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-zod-v4",
+      "taskId": "zod-v4-record-strict",
+      "trial": 1,
+      "agent": "codex",
+      "passed": false,
+      "expectedSkills": [
+        "zod-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 17097,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7450,
+          "cachedInputTokens": 51236,
+          "cacheCreationTokens": 0,
+          "outputTokens": 472,
+          "totalTokens": 59158,
+          "cacheHitRate": 0.8731
+        },
+        "costUsd": 0.020437,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": false,
+        "exitCode": 1,
+        "timedOut": false,
+        "wallTimeMs": 1228,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/zod-v4-record-strict.test.ts\"\nTAP version 13\n# Subtest: zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\nnot ok 1 - zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\n  ---\n  duration_ms: 0.903375\n  type: 'test'\n  location: '/Users/port/.gemini/antigravity/scratch/skilldiff/benchmarks/modern-stack/verifiers/zod-v4-record-strict.test.ts:7:1'\n  failureType: 'testCodeFailure'\n  error: 'Expected Zod v4 .overwrite()'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  actual: |-\n    import { z } from \"zod\";\n    \n    export const serviceConfigSchema = z.strictObject({\n      serviceName: z.string().trim().toLowerCase(),\n      limits: z.record(z.string(), z.number()),\n    });\n    \n    export type ServiceConfig = z.infer<typeof serviceConfigSchema>;\n    \n  operator: 'match'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/port/.gemini/antigravity/scratch/skilldiff/benchmarks/modern-stack/verifiers/zod-v4-record-strict.test.ts:11:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 96.368125",
+        "failedCommand": "npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/zod-v4-record-strict.test.ts\""
+      },
+      "diffStat": "src/zod/config.ts | 7 +++----\n 1 file changed, 3 insertions(+), 4 deletions(-)",
+      "gitDiff": "diff --git a/src/zod/config.ts b/src/zod/config.ts\nindex 99a1f48..e832bfd 100644\n--- a/src/zod/config.ts\n+++ b/src/zod/config.ts\n@@ -1,9 +1,8 @@\n import { z } from \"zod\";\n \n-// TODO: Implement strict config schema with normalized serviceName and numeric limits map.\n-export const serviceConfigSchema = z.object({\n-  serviceName: z.string(),\n-  limits: z.object({}),\n+export const serviceConfigSchema = z.strictObject({\n+  serviceName: z.string().trim().toLowerCase(),\n+  limits: z.record(z.string(), z.number()),\n });\n \n export type ServiceConfig = z.infer<typeof serviceConfigSchema>;\n",
+      "failureDir": "failures/without-zod-v4/zod-v4-record-strict-trial-1"
+    },
+    {
+      "armId": "without-zod-v4",
+      "taskId": "tailwind-v4-renamed-utilities",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "tailwind-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 14762,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7278,
+          "cachedInputTokens": 50965,
+          "cacheCreationTokens": 0,
+          "outputTokens": 335,
+          "totalTokens": 58578,
+          "cacheHitRate": 0.875
+        },
+        "costUsd": 0.018818,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 228,
+        "output": "$ node --test \"$SKILLDIFF_SUITE_DIR/verifiers/tailwind-v4-renamed-utilities.test.ts\"\nTAP version 13\n# Subtest: tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\nok 1 - tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\n  ---\n  duration_ms: 70.26425\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 168.283375"
+      },
+      "diffStat": "src/tailwind/card.html | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-zod-v4",
+      "taskId": "drizzle-pgtable-array-indexes",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "drizzle"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 17385,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7565,
+          "cachedInputTokens": 51274,
+          "cacheCreationTokens": 0,
+          "outputTokens": 391,
+          "totalTokens": 59230,
+          "cacheHitRate": 0.8714
+        },
+        "costUsd": 0.019776,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1488,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/drizzle-pgtable-array-indexes.test.ts\"\nTAP version 13\n# Subtest: drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\nok 1 - drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\n  ---\n  duration_ms: 245.75475\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 374.879667"
+      },
+      "diffStat": "src/drizzle/schema.ts | 11 +++++++----\n 1 file changed, 7 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-zod-v4",
+      "taskId": "nextjs-16-async-request-apis",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "nextjs-16"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 23873,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7982,
+          "cachedInputTokens": 91510,
+          "cacheCreationTokens": 0,
+          "outputTokens": 681,
+          "totalTokens": 100173,
+          "cacheHitRate": 0.9198
+        },
+        "costUsd": 0.028226,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1434,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/nextjs-16-async-request-apis.test.ts\"\nTAP version 13\n# Subtest: nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\nok 1 - nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\n  ---\n  duration_ms: 246.726875\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 351.21325"
+      },
+      "diffStat": "src/next/app/products/[slug]/page.tsx | 23 +++++++++++++++++------\n 1 file changed, 17 insertions(+), 6 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-tailwind-css-v4",
+      "taskId": "zod-v4-record-strict",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "zod-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 18814,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7378,
+          "cachedInputTokens": 51231,
+          "cacheCreationTokens": 0,
+          "outputTokens": 377,
+          "totalTokens": 58986,
+          "cacheHitRate": 0.8741
+        },
+        "costUsd": 0.019396,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1248,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/zod-v4-record-strict.test.ts\"\nTAP version 13\n# Subtest: zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\nok 1 - zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\n  ---\n  duration_ms: 33.230084\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 127.08325"
+      },
+      "diffStat": "src/zod/config.ts | 7 +++----\n 1 file changed, 3 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-tailwind-css-v4",
+      "taskId": "tailwind-v4-renamed-utilities",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "tailwind-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 15306,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7329,
+          "cachedInputTokens": 51021,
+          "cacheCreationTokens": 0,
+          "outputTokens": 356,
+          "totalTokens": 58706,
+          "cacheHitRate": 0.8744
+        },
+        "costUsd": 0.019099,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 226,
+        "output": "$ node --test \"$SKILLDIFF_SUITE_DIR/verifiers/tailwind-v4-renamed-utilities.test.ts\"\nTAP version 13\n# Subtest: tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\nok 1 - tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\n  ---\n  duration_ms: 66.884084\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 159.354875"
+      },
+      "diffStat": "src/tailwind/card.html | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-tailwind-css-v4",
+      "taskId": "drizzle-pgtable-array-indexes",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "drizzle"
+      ],
+      "triggeredSkills": [
+        "drizzle-orm"
+      ],
+      "anySkillTriggered": true,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 26379,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 10872,
+          "cachedInputTokens": 96736,
+          "cacheCreationTokens": 0,
+          "outputTokens": 675,
+          "totalTokens": 108283,
+          "cacheHitRate": 0.899
+        },
+        "costUsd": 0.032432,
+        "costEstimated": true,
+        "triggeredSkills": [
+          "drizzle-orm"
+        ],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1507,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/drizzle-pgtable-array-indexes.test.ts\"\nTAP version 13\n# Subtest: drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\nok 1 - drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\n  ---\n  duration_ms: 267.762541\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 367.184917"
+      },
+      "diffStat": "src/drizzle/schema.ts | 11 +++++++----\n 1 file changed, 7 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-tailwind-css-v4",
+      "taskId": "nextjs-16-async-request-apis",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "nextjs-16"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 23530,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 8320,
+          "cachedInputTokens": 71658,
+          "cacheCreationTokens": 0,
+          "outputTokens": 721,
+          "totalTokens": 80699,
+          "cacheHitRate": 0.896
+        },
+        "costUsd": 0.026567,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1448,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/nextjs-16-async-request-apis.test.ts\"\nTAP version 13\n# Subtest: nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\nok 1 - nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\n  ---\n  duration_ms: 244.734334\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 344.857416"
+      },
+      "diffStat": "src/next/app/products/[slug]/page.tsx | 21 +++++++++++++++------\n 1 file changed, 15 insertions(+), 6 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-drizzle-orm",
+      "taskId": "zod-v4-record-strict",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "zod-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 21655,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7828,
+          "cachedInputTokens": 91214,
+          "cacheCreationTokens": 0,
+          "outputTokens": 508,
+          "totalTokens": 99550,
+          "cacheHitRate": 0.921
+        },
+        "costUsd": 0.026267,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1236,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/zod-v4-record-strict.test.ts\"\nTAP version 13\n# Subtest: zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\nok 1 - zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\n  ---\n  duration_ms: 35.607042\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 128.626958"
+      },
+      "diffStat": "src/zod/config.ts | 7 +++----\n 1 file changed, 3 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-drizzle-orm",
+      "taskId": "tailwind-v4-renamed-utilities",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "tailwind-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 14832,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7307,
+          "cachedInputTokens": 51034,
+          "cacheCreationTokens": 0,
+          "outputTokens": 264,
+          "totalTokens": 58605,
+          "cacheHitRate": 0.8748
+        },
+        "costUsd": 0.018153,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 240,
+        "output": "$ node --test \"$SKILLDIFF_SUITE_DIR/verifiers/tailwind-v4-renamed-utilities.test.ts\"\nTAP version 13\n# Subtest: tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\nok 1 - tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\n  ---\n  duration_ms: 84.510875\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 185.951833"
+      },
+      "diffStat": "src/tailwind/card.html | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-drizzle-orm",
+      "taskId": "drizzle-pgtable-array-indexes",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "drizzle"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 18718,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7620,
+          "cachedInputTokens": 51390,
+          "cacheCreationTokens": 0,
+          "outputTokens": 476,
+          "totalTokens": 59486,
+          "cacheHitRate": 0.8709
+        },
+        "costUsd": 0.020709,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1495,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/drizzle-pgtable-array-indexes.test.ts\"\nTAP version 13\n# Subtest: drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\nok 1 - drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\n  ---\n  duration_ms: 242.490667\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 343.293333"
+      },
+      "diffStat": "src/drizzle/schema.ts | 11 +++++++----\n 1 file changed, 7 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-drizzle-orm",
+      "taskId": "nextjs-16-async-request-apis",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "nextjs-16"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 23016,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7979,
+          "cachedInputTokens": 91666,
+          "cacheCreationTokens": 0,
+          "outputTokens": 656,
+          "totalTokens": 100301,
+          "cacheHitRate": 0.9199
+        },
+        "costUsd": 0.027992,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1587,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/nextjs-16-async-request-apis.test.ts\"\nTAP version 13\n# Subtest: nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\nok 1 - nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\n  ---\n  duration_ms: 239.423916\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 330.73525"
+      },
+      "diffStat": "src/next/app/products/[slug]/page.tsx | 23 +++++++++++++++++------\n 1 file changed, 17 insertions(+), 6 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-next.js-16",
+      "taskId": "zod-v4-record-strict",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "zod-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 15930,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7410,
+          "cachedInputTokens": 51295,
+          "cacheCreationTokens": 0,
+          "outputTokens": 314,
+          "totalTokens": 59019,
+          "cacheHitRate": 0.8738
+        },
+        "costUsd": 0.018814,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1234,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/zod-v4-record-strict.test.ts\"\nTAP version 13\n# Subtest: zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\nok 1 - zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\n  ---\n  duration_ms: 33.70625\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 135.742791"
+      },
+      "diffStat": "src/zod/config.ts | 7 +++----\n 1 file changed, 3 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-next.js-16",
+      "taskId": "tailwind-v4-renamed-utilities",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "tailwind-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 16378,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7321,
+          "cachedInputTokens": 51066,
+          "cacheCreationTokens": 0,
+          "outputTokens": 324,
+          "totalTokens": 58711,
+          "cacheHitRate": 0.8746
+        },
+        "costUsd": 0.018774,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 226,
+        "output": "$ node --test \"$SKILLDIFF_SUITE_DIR/verifiers/tailwind-v4-renamed-utilities.test.ts\"\nTAP version 13\n# Subtest: tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\nok 1 - tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\n  ---\n  duration_ms: 77.005791\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 166.465083"
+      },
+      "diffStat": "src/tailwind/card.html | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-next.js-16",
+      "taskId": "drizzle-pgtable-array-indexes",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "drizzle"
+      ],
+      "triggeredSkills": [
+        "drizzle-orm"
+      ],
+      "anySkillTriggered": true,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 19070,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 10448,
+          "cachedInputTokens": 54155,
+          "cacheCreationTokens": 0,
+          "outputTokens": 534,
+          "totalTokens": 65137,
+          "cacheHitRate": 0.8383
+        },
+        "costUsd": 0.025169,
+        "costEstimated": true,
+        "triggeredSkills": [
+          "drizzle-orm"
+        ],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1466,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/drizzle-pgtable-array-indexes.test.ts\"\nTAP version 13\n# Subtest: drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\nok 1 - drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\n  ---\n  duration_ms: 252.113667\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 345.072833"
+      },
+      "diffStat": "src/drizzle/schema.ts | 11 +++++++----\n 1 file changed, 7 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-next.js-16",
+      "taskId": "nextjs-16-async-request-apis",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "nextjs-16"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 20188,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7857,
+          "cachedInputTokens": 71456,
+          "cacheCreationTokens": 0,
+          "outputTokens": 537,
+          "totalTokens": 79850,
+          "cacheHitRate": 0.9009
+        },
+        "costUsd": 0.024123,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1421,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/nextjs-16-async-request-apis.test.ts\"\nTAP version 13\n# Subtest: nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\nok 1 - nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\n  ---\n  duration_ms: 232.720959\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 326.436959"
+      },
+      "diffStat": "src/next/app/products/[slug]/page.tsx | 29 +++++++++++++++++------------\n 1 file changed, 17 insertions(+), 12 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-general-code-style",
+      "taskId": "zod-v4-record-strict",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "zod-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 19316,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7756,
+          "cachedInputTokens": 51682,
+          "cacheCreationTokens": 0,
+          "outputTokens": 532,
+          "totalTokens": 59970,
+          "cacheHitRate": 0.8695
+        },
+        "costUsd": 0.021475,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1256,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/zod-v4-record-strict.test.ts\"\nTAP version 13\n# Subtest: zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\nok 1 - zod-v4-record-strict: uses z.strictObject, 2-arg z.record, and .overwrite()\n  ---\n  duration_ms: 34.847084\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 140.841083"
+      },
+      "diffStat": "src/zod/config.ts | 7 +++----\n 1 file changed, 3 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-general-code-style",
+      "taskId": "tailwind-v4-renamed-utilities",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "tailwind-v4"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 14255,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7449,
+          "cachedInputTokens": 51321,
+          "cacheCreationTokens": 0,
+          "outputTokens": 322,
+          "totalTokens": 59092,
+          "cacheHitRate": 0.8733
+        },
+        "costUsd": 0.018946,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 212,
+        "output": "$ node --test \"$SKILLDIFF_SUITE_DIR/verifiers/tailwind-v4-renamed-utilities.test.ts\"\nTAP version 13\n# Subtest: tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\nok 1 - tailwind-v4-renamed-utilities: migrates v3 classes to Tailwind v4 canonical utilities\n  ---\n  duration_ms: 68.561\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 157.940625"
+      },
+      "diffStat": "src/tailwind/card.html | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-general-code-style",
+      "taskId": "drizzle-pgtable-array-indexes",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "drizzle"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 20241,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7777,
+          "cachedInputTokens": 71703,
+          "cacheCreationTokens": 0,
+          "outputTokens": 487,
+          "totalTokens": 79967,
+          "cacheHitRate": 0.9022
+        },
+        "costUsd": 0.023554,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1420,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/drizzle-pgtable-array-indexes.test.ts\"\nTAP version 13\n# Subtest: drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\nok 1 - drizzle-pgtable-array-indexes: defines indexes and check constraint using modern array 3rd-arg syntax\n  ---\n  duration_ms: 244.713375\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 340.56875"
+      },
+      "diffStat": "src/drizzle/schema.ts | 11 +++++++----\n 1 file changed, 7 insertions(+), 4 deletions(-)",
+      "gitDiff": ""
+    },
+    {
+      "armId": "without-general-code-style",
+      "taskId": "nextjs-16-async-request-apis",
+      "trial": 1,
+      "agent": "codex",
+      "passed": true,
+      "expectedSkills": [
+        "nextjs-16"
+      ],
+      "triggeredSkills": [],
+      "anySkillTriggered": false,
+      "expectedSkillMatched": null,
+      "adapter": {
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 18013,
+        "turns": 1,
+        "usage": {
+          "inputTokens": 7857,
+          "cachedInputTokens": 51687,
+          "cacheCreationTokens": 0,
+          "outputTokens": 570,
+          "totalTokens": 60114,
+          "cacheHitRate": 0.868
+        },
+        "costUsd": 0.021982,
+        "costEstimated": true,
+        "triggeredSkills": [],
+        "rawEvents": "",
+        "stderr": "Reading additional input from stdin...\n"
+      },
+      "verify": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "wallTimeMs": 1435,
+        "output": "$ npx tsc --noEmit && node --test \"$SKILLDIFF_SUITE_DIR/verifiers/nextjs-16-async-request-apis.test.ts\"\nTAP version 13\n# Subtest: nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\nok 1 - nextjs-16-async-request-apis: awaits params, searchParams, cookies(), and headers()\n  ---\n  duration_ms: 244.267292\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 340.54775"
+      },
+      "diffStat": "src/next/app/products/[slug]/page.tsx | 22 ++++++++++++++++------\n 1 file changed, 16 insertions(+), 6 deletions(-)",
+      "gitDiff": ""
+    }
+  ],
+  "ablationTarget": "benchmarks/modern-stack/AGENTS.md",
+  "outDir": "/Users/port/.gemini/antigravity/scratch/skilldiff/.skilldiff/runs/modern-stack-ablate"
+}

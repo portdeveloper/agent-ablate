@@ -1,0 +1,78 @@
+# Reproducible PR-replay eval suite for modelcontextprotocol/typescript-sdk (Dec 2026 commits).
+# Setup:
+#   git clone --depth=120 https://github.com/modelcontextprotocol/typescript-sdk.git ./repo
+#   cd repo && pnpm install --frozen-lockfile
+# Note: pnpm workspaces use `setup: pnpm install --offline --prefer-offline` per worktree so
+# workspace:* links point to the worktree rather than the source repository.
+name: real-mcp-typescript-sdk
+repo: ./repo
+ref: HEAD
+setup: "pnpm install --offline --prefer-offline --ignore-scripts"
+trials: 1
+concurrency: 2
+timeoutSec: 240
+
+variants:
+  baseline: {}
+  claude-md:
+    agentsMd: ./repo/CLAUDE.md
+
+tasks:
+  - id: mcp-uri-template-multi
+    ref: 5b47fd0^
+    prompt: |
+      Bug report: `UriTemplate.match()` in `packages/core-internal/src/shared/uriTemplate.ts` does not extract all variables from multi-variable simple expressions such as `{a,b,c}`, `{a,b}/{c}`, `{a,b}{?q}`, `{a,b},{c*}` (including partial/empty values like `x,y` or `x,` while rejecting `,y`, `x,y,z` for `{a,b}`, or `x/y`). Also, when expanding `{a,b}` (simple unexploded multi-variable expressions), commas inside variable values must be percent-encoded (`%2C`) so round-trip `match()` splits variables unambiguously.
+      Fix `packages/core-internal/src/shared/uriTemplate.ts` while keeping all existing URI template tests passing.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/core-internal/test/shared/uriTemplate.test.ts' EXIT
+      git show 5b47fd0:packages/core-internal/test/shared/uriTemplate.test.ts > packages/core-internal/test/shared/uriTemplate.test.ts
+      (cd packages/core-internal && ../../node_modules/.bin/vitest run test/shared/uriTemplate.test.ts)
+
+  - id: mcp-ajv-leak
+    ref: 3e9a061^
+    prompt: |
+      Bug report: `AjvJsonSchemaValidator.getValidator(schema)` in `packages/core-internal/src/validators/ajvProvider.ts` compiles schemas without an `$id` directly into the shared `Ajv` instance, causing a memory leak because compiled anonymous schemas are retained forever in Ajv's internal cache.
+      Fix `packages/core-internal/src/validators/ajvProvider.ts` so schemas without `$id` can be garbage-collected when no longer referenced, while still:
+      - compiling the same schema object only once (WeakMap / weak caching),
+      - resolving `$ref` pointers to another schema's registered `$id`,
+      - keeping unresolvable schemas out of the shared engine, and
+      - preserving a caller-supplied Ajv engine's configuration (such as custom formats).
+    verify: |
+      set -e
+      trap 'rm -f packages/core-internal/test/validators/ajvWithoutId.test.ts' EXIT
+      git show 3e9a061:packages/core-internal/test/validators/ajvWithoutId.test.ts > packages/core-internal/test/validators/ajvWithoutId.test.ts
+      (cd packages/core-internal && ../../node_modules/.bin/vitest run test/validators/ajvWithoutId.test.ts)
+
+  - id: mcp-elicitation-own-fields
+    ref: 877ff16^
+    prompt: |
+      Bug report: `applyElicitationDefaults` in `packages/client/src/client/client.ts` recurses into nested objects whenever `obj[key] !== undefined`, which matches inherited prototype properties (such as `toString` or `constructor`) on plain objects instead of only own fields of `content`.
+      Fix `packages/client/src/client/client.ts` so nested elicitation defaults are only applied to own properties of the content object.
+    verify: |
+      set -e
+      trap 'rm -f packages/client/test/client/elicitationDefaults.test.ts' EXIT
+      git show 877ff16:packages/client/test/client/elicitationDefaults.test.ts > packages/client/test/client/elicitationDefaults.test.ts
+      (cd packages/client && ../../node_modules/.bin/vitest run test/client/elicitationDefaults.test.ts)
+
+  - id: mcp-bearer-global-response
+    ref: 966ff0d^
+    prompt: |
+      Bug report: `bearerAuthChallengeResponse` in `packages/server/src/server/middleware/bearerAuth.ts` uses `Response.json(...)`, which breaks or returns the wrong `Response` instance when `globalThis.Response` has been replaced or subclassed (e.g., in runtimes/tests that stub `globalThis.Response`).
+      Fix `packages/server/src/server/middleware/bearerAuth.ts` to construct JSON challenge responses using `new Response(JSON.stringify(...), ...)` with a `Headers` object and `content-type: application/json`, so every status path uses the current global `Response` constructor.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/server/test/server/bearerAuth.test.ts' EXIT
+      git show 966ff0d:packages/server/test/server/bearerAuth.test.ts > packages/server/test/server/bearerAuth.test.ts
+      (cd packages/server && ../../node_modules/.bin/vitest run test/server/bearerAuth.test.ts)
+
+  - id: mcp-async-onprogress-error
+    ref: 28a0ca7^
+    prompt: |
+      Bug report: In `packages/core-internal/src/shared/protocol.ts`, if a caller provides an async `onprogress` callback that rejects, the rejection is dropped/unhandled instead of being forwarded to `protocol.onerror` (unlike synchronous throws).
+      Fix `packages/core-internal/src/shared/protocol.ts` so rejections from async `onprogress` callbacks are reported to `protocol.onerror` with the rejection as `cause`.
+    verify: |
+      set -e
+      trap 'git checkout HEAD -- packages/core-internal/test/shared/protocol.test.ts' EXIT
+      git show 28a0ca7:packages/core-internal/test/shared/protocol.test.ts > packages/core-internal/test/shared/protocol.test.ts
+      (cd packages/core-internal && ../../node_modules/.bin/vitest run test/shared/protocol.test.ts -t "async onprogress")

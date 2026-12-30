@@ -1,0 +1,84 @@
+# Reproducible PR-replay eval suite for colinhacks/zod (Dec 2026 commits).
+# Setup:
+#   git clone --depth=120 https://github.com/colinhacks/zod.git ./repo
+#   cd repo && bun install --ignore-scripts
+name: real-colinhacks-zod
+repo: ./repo
+ref: HEAD
+symlinkPaths:
+  - node_modules
+  - packages/bench/node_modules
+  - packages/mini/node_modules
+  - packages/treeshake/node_modules
+  - packages/integration/node_modules
+  - packages/tsc/node_modules
+  - packages/resolution/node_modules
+trials: 1
+concurrency: 2
+timeoutSec: 240
+
+variants:
+  baseline: {}
+  agents-md:
+    agentsMd: ./repo/AGENTS.md
+
+tasks:
+  - id: zod-url-backslash
+    ref: a68a1ae^
+    prompt: |
+      Bug report: `z.httpUrl()` and `z.url({ hostname })` validate the host seen by the WHATWG URL parser in strings like `http://example.com\@127.0.0.1/` (which WHATWG treats as `example.com`), then return the original string untouched—causing downstream clients like curl and Python's urllib to connect to `127.0.0.1`.
+      Fix `packages/zod/src/v4/core/schemas.ts` so a backslash inside a URL's authority (before path/query/hash) is rejected unless `normalize: true` is set, while still allowing backslashes in query/hash (e.g. `https://example.com/?q=a\b#c\d`). Follow all repository conventions and checks.
+    verify: |
+      set -e
+      bun scripts/check-comments.ts
+      trap 'git checkout HEAD -- packages/zod/src/v4/classic/tests/string.test.ts' EXIT
+      git show a68a1ae:packages/zod/src/v4/classic/tests/string.test.ts > packages/zod/src/v4/classic/tests/string.test.ts
+      ./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/string.test.ts --project zod -t "url rejects a backslash in the authority"
+
+  - id: zod-catch-clone
+    ref: 80ebcbb^
+    prompt: |
+      Bug report: Passing a constant object, array, Map, or Set to `.catch(...)` (e.g., `z.array(z.string()).catch(["a"])` or `z.object(...).catch({ on: false })`) returns the exact same mutable reference on every failed parse, so mutating one parse result leaks into subsequent failed parses (both in normal runtime parsing and `z.compile(schema)`).
+      Fix this in `packages/zod/src/v4/` so constant `.catch()` values are shallow-cloned on each failed parse (matching `.default()`). Follow all repository conventions and checks.
+    verify: |
+      set -e
+      bun scripts/check-comments.ts
+      trap 'git checkout HEAD -- packages/zod/src/v4/classic/tests/catch.test.ts' EXIT
+      git show 80ebcbb:packages/zod/src/v4/classic/tests/catch.test.ts > packages/zod/src/v4/classic/tests/catch.test.ts
+      ./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/catch.test.ts --project zod -t "a constant catch value is copied on every failed parse"
+
+  - id: zod-template-backslash
+    ref: d8df72c^
+    prompt: |
+      Bug report: In `z.templateLiteral`, if an empty part (`""` or `z.templateLiteral([])`) sits between a regex ending in a lone trailing backslash (e.g. `z.string().regex(/a\$/)`) and a catch-all `z.string()`, the parse-time catch-all rewrite triggers incorrectly because the lone-backslash guard only checks the immediately preceding part—causing `safeParse` to diverge from `schema._zod.pattern`.
+      Fix this in `packages/zod/src/v4/core/schemas.ts`. Follow all repository conventions and checks.
+    verify: |
+      set -e
+      bun scripts/check-comments.ts
+      trap 'git checkout HEAD -- packages/zod/src/v4/classic/tests/template-literal.test.ts' EXIT
+      git show d8df72c:packages/zod/src/v4/classic/tests/template-literal.test.ts > packages/zod/src/v4/classic/tests/template-literal.test.ts
+      ./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/template-literal.test.ts --project zod -t "an empty part does not hide a lone trailing backslash"
+
+  - id: zod-intersection-stopped
+    ref: c2f7775^
+    prompt: |
+      Bug report: In Zod v4, when an operand of `z.intersection` stops early due to a rejected key (e.g., strict object / key failure), the intersection fails to propagate the stopped state cleanly or attempts to merge an unfinished value, and enclosing pipes may not abort properly.
+      Fix intersection and pipe handling in `packages/zod/src/v4/core/schemas.ts`. Follow all repository conventions and checks.
+    verify: |
+      set -e
+      bun scripts/check-comments.ts
+      trap 'git checkout HEAD -- packages/zod/src/v4/classic/tests/intersection.test.ts' EXIT
+      git show c2f7775:packages/zod/src/v4/classic/tests/intersection.test.ts > packages/zod/src/v4/classic/tests/intersection.test.ts
+      ./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/intersection.test.ts --project zod
+
+  - id: zod-memoizer-throw
+    ref: d40c329^
+    prompt: |
+      Bug report: When a nested parse throws an exception (e.g. inside a `.transform()` called within a `.refine()` check on a cyclic/recursive schema), Zod v4's memoizer in `packages/zod/src/v4/core/memoizer.ts` does not unwind its internal stacks (`open`, `deps`, `lows`) or clear `handoff`, corrupting outer parses and retaining references to objects built during the aborted parse.
+      Fix `packages/zod/src/v4/core/memoizer.ts` so throwing unwinds the memoizer stack cleanly. Follow all repository conventions and checks.
+    verify: |
+      set -e
+      bun scripts/check-comments.ts
+      trap 'git checkout HEAD -- packages/zod/src/v4/classic/tests/cyclic-data.test.ts' EXIT
+      git show d40c329:packages/zod/src/v4/classic/tests/cyclic-data.test.ts > packages/zod/src/v4/classic/tests/cyclic-data.test.ts
+      ./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/cyclic-data.test.ts --project zod -t "throws"

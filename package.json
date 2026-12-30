@@ -1,0 +1,56 @@
+{
+  "name": "agent-ablate",
+  "version": "0.1.0",
+  "description": "Deterministic, cross-agent A/B and ablation eval CLI for AGENTS.md and SKILL.md files",
+  "author": "portdeveloper",
+  "license": "MIT",
+  "homepage": "https://github.com/portdeveloper/agent-ablate#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/portdeveloper/agent-ablate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/portdeveloper/agent-ablate/issues"
+  },
+  "type": "module",
+  "bin": {
+    "agent-ablate": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "clean": "rm -rf dist dist-test"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "keywords": [
+    "agents-md",
+    "skill-md",
+    "claude-code",
+    "codex",
+    "eval",
+    "ablation",
+    "benchmark",
+    "ai-agents"
+  ]
+}

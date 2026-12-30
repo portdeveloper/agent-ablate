@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-test/
+.agent-ablate/
+.skilldiff/
+*.log
+.DS_Store
+benchmarks/*/fixture/node_modules/
+benchmarks/*/fixture/.next/
