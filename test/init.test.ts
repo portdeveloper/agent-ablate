@@ -127,3 +127,18 @@ test("CLI `agent-ablate init` works end-to-end with --from-commits, --out, and -
     fs.rmSync(repo, { recursive: true, force: true });
   }
 });
+
+test("CLI executes when invoked through a symlinked bin (npx / global install)", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agent-ablate-bin-"));
+  const cliDist = path.resolve(new URL("../../dist/cli.js", import.meta.url).pathname);
+  const symlinkBin = path.join(dir, "agent-ablate");
+  try {
+    fs.symlinkSync(cliDist, symlinkBin);
+    const out = execFileSync(process.execPath, [symlinkBin, "--version"], {
+      encoding: "utf8",
+    }).trim();
+    assert.match(out, /^agent-ablate \d+\.\d+\.\d+$/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

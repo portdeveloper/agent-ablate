@@ -1,5 +1,7 @@
 #!/usr/bin/env node
+import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { buildAblationPlan } from "./ablate.js";
 import {
@@ -15,7 +17,7 @@ import { formatTerminalReport } from "./report.js";
 import { executeSuite, generateRunId } from "./runner.js";
 import type { AdapterId, ArmSpec, RunOptions } from "./types.js";
 
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 
 const HELP_TEXT = `agent-ablate v${VERSION} — Deterministic A/B and ablation eval CLI for AGENTS.md & SKILL.md
 
@@ -359,10 +361,15 @@ export async function main(argv: string[] = process.argv.slice(2), cwd: string =
   return 0;
 }
 
-// Run when executed directly as a CLI script
-const isDirectExecution =
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+// Run when executed directly as a CLI script (resolving symlinks used by npx / npm bin)
+const isDirectExecution = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+  }
+})();
 
 if (isDirectExecution) {
   main().then(
