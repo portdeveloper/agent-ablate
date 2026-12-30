@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect x="20" y="20" width="1240" height="600" rx="20" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Top badge -->
+  <rect x="64" y="54" width="210" height="34" rx="17" fill="#1f2937" stroke="#38bdf8" stroke-width="1"/>
+  <text x="169" y="76" fill="#38bdf8" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">agent-ablate v0.2</text>
+  <text x="294" y="76" fill="#8b949e" font-size="15" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">276 isolated git worktree trials · Claude Code &amp; Codex</text>
+
+  <!-- Main headline -->
+  <text x="64" y="156" fill="#f0f6fc" font-size="52" font-weight="900" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">79% of Real AGENTS.md Sections</text>
+  <text x="64" y="216" fill="#ff7b72" font-size="52" font-weight="900" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Are Dead Weight or Harmful.</text>
+  <text x="64" y="264" fill="#c9d1d9" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">We replayed 25 merged PRs &amp; ablated 33 sections across Zod, Vitest, Better Auth, Svelte, and MCP SDK.</text>
+
+  <!-- Section ablation bar -->
+  <text x="64" y="324" fill="#8b949e" font-size="13.5" font-weight="700" letter-spacing="0.06em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">LEAVE-ONE-OUT ABLATION VERDICTS ACROSS 33 REAL ## SECTIONS  (1 ESSENTIAL · 6 HELPFUL · 22 DEAD WEIGHT · 4 HARMFUL)</text>
+  
+      <rect x="64.0" y="340" width="31.9" height="46" rx="6" fill="#3fb950" />
+      
+      <rect x="98.9" y="340" width="206.5" height="46" rx="6" fill="#38bdf8" />
+      <text x="203.6" y="369" fill="#0d1117" font-size="15" font-weight="800" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">6 Helpful</text>
+      <rect x="308.4" y="340" width="765.0" height="46" rx="6" fill="#6e7681" />
+      <text x="692.4" y="369" fill="#0d1117" font-size="15" font-weight="800" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">22 Dead Weight (67%)</text>
+      <rect x="1076.4" y="340" width="136.6" height="46" rx="6" fill="#f85149" />
+      <text x="1146.2" y="369" fill="#0d1117" font-size="15" font-weight="800" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">4 Harmful</text>
+
+  <!-- 3 Stat Cards -->
+  
+      <rect x="64" y="424" width="368" height="132" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+      <text x="88" y="468" fill="#f85149" font-size="30" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">0.0pp / -4.0pp</text>
+      <text x="88" y="500" fill="#f0f6fc" font-size="15.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Pass-rate lift across 25 real PRs</text>
+      <text x="88" y="528" fill="#8b949e" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Codex 20/25→20/25 · Claude 23/25→22/25</text>
+      <rect x="456" y="424" width="368" height="132" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+      <text x="480" y="468" fill="#38bdf8" font-size="30" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">-53% → +151%</text>
+      <text x="480" y="500" fill="#f0f6fc" font-size="15.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Token swing from AGENTS.md</text>
+      <text x="480" y="528" fill="#8b949e" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Zod -52.8% vs. Better Auth +150.5% (Codex)</text>
+      <rect x="848" y="424" width="368" height="132" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+      <text x="872" y="468" fill="#3fb950" font-size="30" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">3.4× Faster</text>
+      <text x="872" y="500" fill="#f0f6fc" font-size="15.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Dropping 1 section in Better Auth</text>
+      <text x="872" y="528" fill="#8b949e" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">238.0s → 69.5s &amp; -60% tokens at 100% pass</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">npx agent-ablate init --from-commits 5  &amp;&amp;  npx agent-ablate ablate agent-ablate.yaml --target ./AGENTS.md</text>
+  <text x="1216" y="596" fill="#58a6ff" font-size="14" font-weight="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">github.com/portdeveloper/agent-ablate</text>
+</svg>

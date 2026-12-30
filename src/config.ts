@@ -150,6 +150,16 @@ export function loadSuiteConfig(suitePathInput: string): SuiteConfig {
     ? obj.symlinkPaths.filter((s): s is string => typeof s === "string" && s.trim().length > 0)
     : [];
   const setup = typeof obj.setup === "string" && obj.setup.trim() ? obj.setup.trim() : undefined;
+  if (
+    symlinkPaths.some((p) => p.includes("node_modules")) &&
+    fs.existsSync(path.join(repo, "pnpm-workspace.yaml"))
+  ) {
+    process.stderr.write(
+      `[agent-ablate] warning: "${name}" symlinks node_modules inside a pnpm workspace (${repo}). ` +
+        `Subpackage workspace:* symlinks may resolve back to the unedited source repo; ` +
+        `prefer \`setup: "pnpm install --offline --prefer-offline --ignore-scripts"\` instead of \`symlinkPaths\`.\n`,
+    );
+  }
   const trials = typeof obj.trials === "number" && obj.trials >= 1 ? Math.floor(obj.trials) : 1;
   const concurrency =
     typeof obj.concurrency === "number" && obj.concurrency >= 1 ? Math.floor(obj.concurrency) : 2;

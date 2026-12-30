@@ -1,12 +1,22 @@
 # agent-ablate
 
-Deterministic, cross-agent A/B and ablation eval CLI for `AGENTS.md` and `SKILL.md` files.
+[![npm version](https://img.shields.io/npm/v/agent-ablate.svg)](https://www.npmjs.com/package/agent-ablate)
+[![CI](https://github.com/portdeveloper/agent-ablate/actions/workflows/ci.yml/badge.svg)](https://github.com/portdeveloper/agent-ablate/actions/workflows/ci.yml)
+[![Node.js >= 22](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Automates the **"holes & mold"** workflow:
-1. Run a clean, hermetic zero-instruction **baseline** in isolated `git worktree`s.
-2. Harvest real compiler/test failures and agent diffs into `holes.md` + `failures/`.
-3. Author a minimal `AGENTS.md` or `SKILL.md` ("mold") targeting those exact failures.
-4. Measure lift (`run` / `compare`) across **Claude Code** and **Codex**, then run **`ablate`** to drop one `##` section or skill at a time and classify each unit as **Essential**, **Helpful**, **Dead weight**, or **Harmful**.
+**Deterministic, cross-agent A/B and Leave-One-Out ablation eval CLI for `AGENTS.md` and `SKILL.md` files.**
+
+Measure whether your `AGENTS.md` or skills actually help **Claude Code** and **OpenAI Codex**—or silently burn 2× tokens—in hermetic `git worktree`s:
+
+1. **Auto-scaffold** a PR-replay eval suite from your repo's real bug-fix commits (`agent-ablate init --from-commits 5`).
+2. **A/B test** against a stripped zero-instruction baseline across Claude Code and Codex (`agent-ablate run`).
+3. **Harvest failures** into `holes.md` + `failures/<arm>/<task>/git.diff` so you fix real failure modes instead of guessing.
+4. **Ablate** one `##` section or skill at a time (`agent-ablate ablate`) to tag each unit as **ESSENTIAL**, **HELPFUL**, **DEAD WEIGHT**, or **HARMFUL**.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/portdeveloper/agent-ablate/main/assets/terminal-ablate-demo.svg" alt="agent-ablate Leave-One-Out ablation output on sveltejs/svelte showing ESSENTIAL, HELPFUL, HARMFUL, and DEAD WEIGHT verdicts" width="960" />
+</p>
 
 ---
 
@@ -15,6 +25,10 @@ Automates the **"holes & mold"** workflow:
 Before shipping `v0.1`, we ran `agent-ablate` live across **276 isolated `git worktree` trials**: **180 real-world PR-replay trials** spanning **5 major TypeScript OSS repositories** along the `AGENTS.md` size curve (`1.3 KB → 22.0 KB`, 25 real Dec 2026 merged bug-fix PRs × Claude Code & Codex + 80 Leave-One-Out section ablation trials across 33 real `##` sections), plus **96 trials** on our 12-task Modern Stack benchmark. All suites, raw JSON/Markdown reports, and `holes.md` failure digests are committed in [`benchmarks/`](./benchmarks).
 
 ### Cross-Repo A/B Summary (25 Real Dec 2026 Bug-Fix PRs, 100 Live Trials)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/portdeveloper/agent-ablate/main/assets/chart-ab-tokens.svg" alt="Real AGENTS.md impact on token usage across 5 OSS repos for Claude Code vs OpenAI Codex" width="1000" />
+</p>
 
 | Repository | Instruction File | Size (`##` secs) | Claude Pass | Claude Tokens / Wall / Cost | Codex Pass | Codex Tokens / Wall / Cost | Artifacts |
 | --- | --- | ---: | :---: | --- | :---: | --- | --- |
@@ -31,6 +45,10 @@ Before shipping `v0.1`, we ran `agent-ablate` live across **276 isolated `git wo
 
 Running `agent-ablate ablate` across all 4 multi-section `AGENTS.md` files classified **79% of real sections (26 of 33)** as **Dead weight** or **Harmful** during bug-fixing tasks:
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/portdeveloper/agent-ablate/main/assets/chart-ablation-verdicts.svg" alt="Leave-One-Out ablation verdicts across 33 real H2 sections in 4 OSS repos: 79% dead weight or harmful" width="1000" />
+</p>
+
 | Repository (`AGENTS.md`) | Sections | Essential | Helpful | Dead Weight | Harmful | Key Finding |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | `sveltejs/svelte` (4.4 KB) | 5 | **1** (`Quick Reference`) | **1** (`Brevity`) | 2 | **1** (`Tests`) | Hit all 4 verdicts: dropping `Quick Reference` crashed pass rate **-33.3pp** (`2/3 → 1/3`); dropping `Brevity` spiked tokens **+41.5%**; dropping `Tests` *cut* tokens **-28.8%** & wall **-35.5%**. |
@@ -44,6 +62,17 @@ Running `agent-ablate ablate` across all 4 multi-section `AGENTS.md` files class
 2. **Size doesn't predict cost—global check mandates do:** Better Auth's 6.5 KB `AGENTS.md` caused a **2.5× token / 2.2× wall-time** regression on Codex and **4/5 timeouts** on Claude Code because `## Important Development Notes` mandated a 52-package `pnpm typecheck` before finishing; removing that single section sped Codex up **3.4×**.
 3. **Same file, opposite effect across agents:** Both `zod` (`-52.8%` Codex vs. `+27.6%` Claude tokens) and `mcp-typescript-sdk` (`-19.0%` Codex vs. `+33.6%` Claude tokens) helped Codex while slowing or hurting Claude Code. Never ship an `AGENTS.md` after testing only one agent.
 4. **Move workflow/policy prose into lazy `SKILL.md` files:** Short command cheatsheets (`Quick Reference`, `Development Commands`, `Setup and Development`) and brevity rules earn their always-on context tokens. PR templates, issue triage, security policies, and heavy test-authoring guides belong in on-demand skills.
+
+<details>
+<summary><strong>Methodology, Isolation &amp; Limitations</strong></summary>
+
+- **Task selection:** For each repository, we selected 5 recent December 2026 merged bug-fix PRs and checked out their pre-PR parent commits (`ref: <sha>^`). Each verifier injects the PR's actual regression test via `git show` / `git archive` and runs the repo's real test suite (restoring via `trap`). Every task was verified deterministically to fail on `<sha>^` and pass on `<sha>` before running agents.
+- **Hermetic isolation:** Every `(arm, task, trial)` runs in a detached `git worktree`. Existing `AGENTS.md`, `CLAUDE.md`, `.claude/skills`, and `.agents/skills` are stripped before injecting the arm variant. Claude Code runs with `--setting-sources project --strict-mcp-config --no-session-persistence`; Codex runs with `--ephemeral --ignore-user-config --ignore-rules --sandbox workspace-write`.
+- **pnpm workspace safety:** All pnpm monorepos run per-worktree `pnpm install --offline --prefer-offline --ignore-scripts` (or `--prefer-offline` when lockfiles shift across historical commits) rather than symlinking subpackage `node_modules`.
+- **Timeout-safe averaging:** Timed-out trials (`240s` cap) that report `0` tokens are excluded from token/cost averages, and `classifyAblationVerdict` refuses to classify an arm as `HARMFUL` if either `full` or the ablated arm experienced a timeout.
+- **Limitations:** Real-world suites ran `trials=1` per task to keep 276 live trials affordable and fast, so individual task deltas contain run-to-run variance; our conclusions focus on cross-repo patterns and large effect sizes (e.g., 3.4× latency on Better Auth, 13/14 dead/harmful sections on Vitest, opposite signs across Claude vs. Codex). Multi-trial median/IQR reporting is next on the roadmap.
+
+</details>
 
 ### Modern Stack Day-1 Benchmark (Zod v4, Tailwind CSS v4, Drizzle ORM, Next.js 16)
 
@@ -65,20 +94,20 @@ Running `agent-ablate ablate` across all 4 multi-section `AGENTS.md` files class
 ## Quick Start
 
 ```bash
-npm install
-npm run build
+# 0. Auto-generate a PR-replay agent-ablate.yaml from your repo's recent bug-fix commits
+npx agent-ablate init --from-commits 5
 
-# 1. Baseline vs. AGENTS.md or SKILL.md
-npx agent-ablate run agent-ablate.yaml --agent claude --agents-md ./AGENTS.md
+# 1. Baseline vs. AGENTS.md or SKILL.md across Claude Code & Codex
+npx agent-ablate run agent-ablate.yaml --agent claude,codex --agents-md ./AGENTS.md
 npx agent-ablate run agent-ablate.yaml --agent claude,codex --skill ./skills/zod-v4
 
 # 2. Compare AGENTS.md vs. SKILL.md (or Claude vs. Codex / models)
 npx agent-ablate compare agent-ablate.yaml --a agents-md:./AGENTS.md --b skill:./skills/zod-v4
 npx agent-ablate compare agent-ablate.yaml baseline agents-md skills
 
-# 3. Leave-One-Out ablation (flags Essential, Helpful, Dead weight, or Harmful)
-npx agent-ablate ablate agent-ablate.yaml --target ./AGENTS.md --agent claude
-npx agent-ablate ablate agent-ablate.yaml --target ./skills --agent codex
+# 3. Leave-One-Out ablation (tags Essential, Helpful, Dead weight, or Harmful)
+npx agent-ablate ablate agent-ablate.yaml --target ./AGENTS.md --agent codex
+npx agent-ablate ablate agent-ablate.yaml --target ./skills --agent claude
 ```
 
 ## Suite Configuration (`agent-ablate.yaml` or `.json`)

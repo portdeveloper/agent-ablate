@@ -1,4 +1,4 @@
-# skilldiff ablate report — `real-colinhacks-zod`
+# agent-ablate ablate report — `real-colinhacks-zod`
 
 - **Run ID:** `20261230-135856-ablate-bdjt`
 - **Timestamp:** 2026-12-30T11:13:08.495Z

@@ -10,25 +10,32 @@ import {
   sanitizeSlug,
   variantToArmSpec,
 } from "./config.js";
+import { initSuiteFromCommits } from "./init.js";
 import { formatTerminalReport } from "./report.js";
 import { executeSuite, generateRunId } from "./runner.js";
 import type { AdapterId, ArmSpec, RunOptions } from "./types.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 
 const HELP_TEXT = `agent-ablate v${VERSION} — Deterministic A/B and ablation eval CLI for AGENTS.md & SKILL.md
 
 Usage:
+  agent-ablate init [repo-dir] [--from-commits <n>] [options]
   agent-ablate run <suite.yaml> [options]
   agent-ablate compare <suite.yaml> [variantNames...] [options]
   agent-ablate ablate <suite.yaml> --target <file-or-dir> [options]
 
 Commands:
+  init      Auto-generate a PR-replay agent-ablate.yaml from recent git commits
   run       Run baseline vs. AGENTS.md / SKILL.md (or declared YAML variants)
   compare   Compare two or more arms (AGENTS.md vs. SKILL.md, Claude vs. Codex, models)
   ablate    Leave-One-Out ablation by H2 section (single file) or per skill (bundle)
 
 Options:
+  --from-commits <n>      Number of recent commits to turn into tasks in 'init' (default: 5)
+  --grep <regex>          Filter commit subjects by regex in 'init'
+  --max-scan <n>          Maximum git commits to inspect in 'init' (default: 200)
+  --force                 Overwrite existing output file in 'init'
   --agent <list>          Adapter(s): claude, codex, or claude,codex (default: claude)
   --model <model>         Model override passed to the agent CLI
   --agents-md <path>      AGENTS.md / CLAUDE.md file for 'run' treatment arm
@@ -130,6 +137,10 @@ export async function main(argv: string[] = process.argv.slice(2), cwd: string =
     options: {
       agent: { type: "string" },
       model: { type: "string" },
+      "from-commits": { type: "string" },
+      grep: { type: "string" },
+      "max-scan": { type: "string" },
+      force: { type: "boolean", default: false },
       "agents-md": { type: "string" },
       skill: { type: "string", multiple: true },
       variant: { type: "string" },
@@ -165,8 +176,49 @@ export async function main(argv: string[] = process.argv.slice(2), cwd: string =
   }
 
   const command = positionals[0];
+  if (command === "init") {
+    const repoArg = positionals[1] ?? ".";
+    const fromCommits = Math.floor(
+      parseOptionalNumber(values["from-commits"] as string | undefined, "from-commits") ?? 5,
+    );
+    const maxScan = parseOptionalNumber(values["max-scan"] as string | undefined, "max-scan");
+    const outFlag = (values.out as string | undefined) ?? "agent-ablate.yaml";
+    const res = initSuiteFromCommits({
+      repoDir: path.resolve(cwd, repoArg),
+      outPath: path.resolve(cwd, outFlag),
+      fromCommits,
+      grep: values.grep as string | undefined,
+      maxScan: maxScan ? Math.floor(maxScan) : undefined,
+      force: Boolean(values.force),
+    });
+
+    if (values.json) {
+      process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
+    } else {
+      const relOut = path.relative(cwd, res.outPath) || res.outPath;
+      process.stdout.write(
+        [
+          `Created ${relOut} (${res.tasksGenerated} PR-replay task${res.tasksGenerated === 1 ? "" : "s"})`,
+          `  Repo:        ${res.repoDir}`,
+          `  Test runner: ${res.testRunner}${res.isPnpmWorkspace ? " (pnpm workspace -> offline setup)" : ""}`,
+          `  Variants:    baseline${res.instructionFiles.length ? `, ${res.instructionFiles.join(", ")}` : ""}${res.skillDirs.length ? `, skills (${res.skillDirs[0]})` : ""}`,
+          "",
+          "Next steps:",
+          `  npx agent-ablate run ${relOut} --agent claude,codex`,
+          ...(res.instructionFiles.length
+            ? [
+                `  npx agent-ablate ablate ${relOut} --target ${path.relative(cwd, path.join(res.repoDir, res.instructionFiles[0])) || res.instructionFiles[0]} --agent codex`,
+              ]
+            : []),
+          "",
+        ].join("\n"),
+      );
+    }
+    return 0;
+  }
+
   if (command !== "run" && command !== "compare" && command !== "ablate") {
-    throw new Error(`Unknown command "${command}". Expected: run, compare, or ablate.`);
+    throw new Error(`Unknown command "${command}". Expected: init, run, compare, or ablate.`);
   }
 
   const suiteArg = positionals[1];

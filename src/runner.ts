@@ -226,7 +226,7 @@ export async function executeSuite(params: ExecuteSuiteParams): Promise<ReportDa
 
   const armSummaries = aggregateArmSummaries(arms, results, controlArmId, command);
   const report: ReportData = {
-    version: "0.1.0",
+    version: "0.2.0",
     command,
     runId,
     timestamp: new Date().toISOString(),

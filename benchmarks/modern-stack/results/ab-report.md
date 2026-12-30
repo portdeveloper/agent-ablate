@@ -1,4 +1,4 @@
-# skilldiff run report — `modern-stack`
+# agent-ablate run report — `modern-stack`
 
 - **Run ID:** `20261230-122418-run-q1mi`
 - **Timestamp:** 2026-12-30T09:31:09.993Z

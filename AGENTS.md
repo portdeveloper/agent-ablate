@@ -22,9 +22,10 @@ Minimal, high-signal project guide for `agent-ablate` (keep sections short and a
 - **pnpm workspace monorepos:** Never symlink subpackage `node_modules` via `symlinkPaths` when packages use `workspace:*` references (pnpm's relative links resolve back to the source repo). Use `setup: "pnpm install --offline --prefer-offline --ignore-scripts"` per worktree instead.
 - **Mocked CLI testing (`test/fixtures/`):** Use `AGENT_ABLATE_CLAUDE_BIN` and `AGENT_ABLATE_CODEX_BIN` env overrides to test runner, parsers, isolation, and ablation deterministically without live API calls.
 
-## Roadmap (v0.2)
+## Roadmap
 
-- `agent-ablate init --from-commits <n>`: auto-generate a PR-replay `agent-ablate.yaml` from recent bug-fix commits (`ref: <sha>^` + test file).
-- Multi-trial statistics (`pass@1`, consistency %, median/IQR tokens and wall time for `--trials >= 3`).
-- Zero-backend static `report.html` (`--html`) generated from `report.json` with ablation table and expandable `git.diff`/`verify.log` drawers.
-- Additional agent adapters (Gemini CLI / OpenCode) and automatic `pnpm-workspace.yaml` `symlinkPaths` warning.
+- Shipped in `v0.2`: `agent-ablate init --from-commits <n>` (auto-generates PR-replay `agent-ablate.yaml`) and automatic `pnpm-workspace.yaml` `symlinkPaths` warning.
+- Next (`v0.3`):
+  - Multi-trial statistics (`pass@1`, consistency %, median/IQR tokens and wall time for `--trials >= 3`).
+  - Zero-backend static `report.html` (`--html`) generated from `report.json` with ablation table and expandable `git.diff`/`verify.log` drawers.
+  - Additional agent adapters (Gemini CLI / OpenCode).

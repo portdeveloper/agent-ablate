@@ -1,4 +1,4 @@
-# skilldiff run report — `real-colinhacks-zod`
+# agent-ablate run report — `real-colinhacks-zod`
 
 - **Run ID:** `20261230-133203-run-tjaq`
 - **Timestamp:** 2026-12-30T10:51:56.291Z

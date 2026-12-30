@@ -1,4 +1,4 @@
-# skilldiff ablate report — `modern-stack`
+# agent-ablate ablate report — `modern-stack`
 
 - **Run ID:** `20261230-123155-ablate-as54`
 - **Timestamp:** 2026-12-30T09:34:06.305Z

@@ -6,5 +6,6 @@ export * from "./worktree.js";
 export * from "./verifier.js";
 export * from "./adapters/index.js";
 export * from "./ablate.js";
+export * from "./init.js";
 export * from "./runner.js";
 export * from "./report.js";
