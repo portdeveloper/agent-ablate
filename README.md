@@ -27,7 +27,7 @@ We ran `agent-ablate` live across **324 isolated `git worktree` trials**: **180 
 ### Cross-Repo A/B Summary (25 Real Dec 2026 Bug-Fix PRs, 100 Live Trials)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/portdeveloper/agent-ablate/main/assets/chart-ab-tokens.svg" alt="Real AGENTS.md impact on token usage across 5 OSS repos for Claude Code vs OpenAI Codex" width="1000" />
+  <img src="https://raw.githubusercontent.com/portdeveloper/agent-ablate/main/assets/chart-ab-tokens.png" alt="Real AGENTS.md impact on token usage across 5 OSS repos for Claude Code vs OpenAI Codex" width="900" />
 </p>
 
 | Repository | Instruction File | Size (`##` secs) | Claude Pass | Claude Tokens / Wall / Avg Cost | Codex Pass | Codex Tokens / Wall / Avg Cost | Artifacts |
@@ -46,7 +46,7 @@ We ran `agent-ablate` live across **324 isolated `git worktree` trials**: **180 
 Running `agent-ablate ablate` across all 4 multi-section `AGENTS.md` files (`n=2–3` PR-replay tasks × 1 trial per arm) classified **82% of real sections (27 of 33)** as **Dead weight** or **Harmful** on bug-fix tasks—and **0 of 33** dropped pass rate when removed:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/portdeveloper/agent-ablate/main/assets/chart-ablation-verdicts.svg" alt="Leave-One-Out ablation verdicts across 33 real H2 sections in 4 OSS repos: 82% didn't help bug-fix tasks" width="1000" />
+  <img src="https://raw.githubusercontent.com/portdeveloper/agent-ablate/main/assets/chart-ablation-verdicts.png" alt="Leave-One-Out ablation verdicts across 33 real H2 sections in 4 OSS repos" width="900" />
 </p>
 
 | Repository (`AGENTS.md`) | Sections | Essential | Helpful | Dead Weight | Harmful | Key Finding |
