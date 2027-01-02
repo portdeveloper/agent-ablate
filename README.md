@@ -22,6 +22,8 @@ Measure whether your `AGENTS.md` or skills actually help **Claude Code** and **O
 
 ## Real-World Study: State of `AGENTS.md` Across 5 OSS Repos
 
+**Write-up:** [most of your AGENTS.md is dead weight](https://portdeveloper.github.io/articles/most-of-your-agents-md-is-dead-weight.html)
+
 We ran `agent-ablate` live across **324 isolated `git worktree` trials**: **180 real-world PR-replay trials** spanning **5 major TypeScript OSS repositories** along the `AGENTS.md` size curve (`1.3 KB → 22.0 KB`, 25 real Dec 2026 merged bug-fix PRs × Claude Code `claude-opus-5-6` & OpenAI Codex + 80 Leave-One-Out section ablation trials across 33 real `##` sections), plus **144 trials** on our 12-task Modern Stack Day-1 breaking-change benchmark (`322/324` completed with zero timeouts). All suites, raw JSON/Markdown reports, and `holes.md` failure digests are committed in [`benchmarks/`](./benchmarks).
 
 ### Cross-Repo A/B Summary (25 Real Dec 2026 Bug-Fix PRs, 100 Live Trials)
